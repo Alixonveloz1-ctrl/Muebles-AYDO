@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Arte y Diseños Obed – Fábrica y punto de venta de muebles artesanales en Bogotá. Salas, comedores, camas, closets. ¡Cotiza ya!"/>
+<title>Arte y Diseños Obed | Muebles Artesanales · Bogotá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#FAF8F5;--w:#FFF;--bdr:#EAE4DB;
+  --br:#2E1F14;--br2:#5C3D26;--br3:#9B7452;
+  --cr:#F0E8DC;--ac:#C4943A;--ac2:#E8D5B0;
+  --mu:#8A7A6A;--tx:#1E1410;--gn:#3A6B48;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+.topbar{background:var(--br);color:rgba(255,255,255,.6);text-align:center;padding:.5rem 1rem;font-size:.72rem;letter-spacing:.05em}
+.topbar b{color:var(--ac2)}
+
+nav{position:sticky;top:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:.9rem 5%;gap:1rem;background:rgba(250,248,245,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand-ico{width:38px;height:38px;background:var(--br);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ac2);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600}
+.brand-txt{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--br);line-height:1.1}
+.brand-txt small{display:block;font-family:'Outfit',sans-serif;font-size:.56rem;font-weight:400;color:var(--mu);letter-spacing:.09em;text-transform:uppercase}
+.nav-ul{display:flex;gap:2rem;list-style:none}
+.nav-ul a{font-size:.8rem;font-weight:500;color:var(--mu);transition:color .2s}
+.nav-ul a:hover{color:var(--br)}
+.nav-wa{display:inline-flex;align-items:center;gap:.45rem;background:var(--gn);color:#fff;padding:.5rem 1.1rem;border-radius:2rem;font-size:.77rem;font-weight:600;transition:background .25s;white-space:nowrap}
+.nav-wa:hover{background:#2d5339}
+.ham{display:none;flex-direction:column;gap:5px;padding:.3rem}
+.ham span{display:block;width:22px;height:2px;background:var(--br);border-radius:2px}
+
+.mob-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:940}
+.mob-ov.on{display:block}
+.mob{display:none;position:fixed;top:0;right:0;bottom:0;width:280px;background:var(--w);z-index:950;padding:5rem 2rem 2rem;flex-direction:column;transform:translateX(100%);transition:transform .35s;box-shadow:-8px 0 40px rgba(0,0,0,.15)}
+.mob.on{display:flex;transform:translateX(0)}
+.mob-x{position:absolute;top:1.2rem;right:1.2rem;font-size:1.3rem;color:var(--br);cursor:pointer}
+.mob a{display:block;font-size:.95rem;font-weight:500;color:var(--br);padding:.8rem 0;border-bottom:1px solid var(--bdr)}
+.mob a:last-child{border:none;color:var(--gn);font-weight:700}
+
+#hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden}
+.h-bg{position:absolute;inset:0}
+.h-bg img{filter:brightness(.42);animation:zi 18s ease-out forwards}
+@keyframes zi{from{transform:scale(1.06)}to{transform:scale(1)}}
+.h-ov{position:absolute;inset:0;background:linear-gradient(110deg,rgba(18,10,4,.88) 35%,rgba(18,10,4,.15))}
+.h-c{position:relative;z-index:2;padding:5rem 8%;max-width:660px}
+.h-badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(196,148,58,.35);background:rgba(196,148,58,.1);color:var(--ac2);padding:.32rem 1rem;border-radius:2rem;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.6rem;animation:up .9s .1s both}
+.h-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:400;color:#fff;line-height:1.05;margin-bottom:1.3rem;animation:up .9s .25s both}
+.h-h1 em{font-style:italic;color:var(--ac2)}
+.h-p{font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.85;font-weight:300;max-width:420px;margin-bottom:2.2rem;animation:up .9s .4s both}
+.h-btns{display:flex;gap:.85rem;flex-wrap:wrap;animation:up .9s .55s both}
+.btn-p{display:inline-flex;align-items:center;gap:.5rem;background:var(--ac);color:var(--br);padding:.82rem 1.9rem;border-radius:2rem;font-size:.86rem;font-weight:600;transition:all .3s;box-shadow:0 6px 24px rgba(196,148,58,.3)}
+.btn-p:hover{background:#d4a44a;transform:translateY(-2px)}
+.btn-s{display:inline-flex;align-items:center;gap:.5rem;border:1.5px solid rgba(255,255,255,.28);color:#fff;padding:.82rem 1.9rem;border-radius:2rem;font-size:.86rem;font-weight:500;transition:all .3s}
+.btn-s:hover{border-color:var(--ac);color:var(--ac)}
+.h-scr{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,.25);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;z-index:2;animation:up .9s .9s both}
+.scr-d{width:5px;height:5px;border-radius:50%;background:var(--ac);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.trust{background:var(--w);border-bottom:1px solid var(--bdr);display:flex;flex-wrap:wrap;justify-content:center}
+.ti{display:flex;align-items:center;gap:.6rem;padding:1rem 2.2rem;border-right:1px solid var(--bdr);font-size:.77rem;font-weight:500;color:var(--br2)}
+.ti:last-child{border:none}
+
+.sec{padding:5.5rem 5%}
+.lbl{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--br3);margin-bottom:.55rem}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:400;color:var(--br);line-height:1.15}
+.h2 em{font-style:italic;color:var(--br3)}
+.para{font-size:.88rem;color:var(--mu);line-height:1.85;margin-top:.65rem}
+.btn-ol{display:inline-flex;align-items:center;gap:.5rem;border:1.5px solid var(--br);color:var(--br);padding:.62rem 1.6rem;border-radius:2rem;font-size:.8rem;font-weight:600;transition:all .3s}
+.btn-ol:hover{background:var(--br);color:#fff}
+
+#colecciones{background:var(--w)}
+.col-hd{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.2rem}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:280px 240px;gap:.8rem}
+.room{border-radius:16px;overflow:hidden;position:relative;cursor:pointer}
+.room:first-child{grid-column:1/3}
+.room img{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.room:hover img{transform:scale(1.06)}
+.room::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(18,10,4,.72) 0%,transparent 55%)}
+.r-lbl{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:1.3rem 1.5rem;display:flex;align-items:flex-end;justify-content:space-between}
+.r-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:#fff}
+.r-btn{display:inline-flex;align-items:center;gap:.3rem;background:#fff;color:var(--br);padding:.32rem .9rem;border-radius:2rem;font-size:.68rem;font-weight:600;white-space:nowrap;transition:all .25s}
+.room:hover .r-btn{background:var(--ac)}
+
+#productos{background:var(--cr);padding:5.5rem 0}
+.cat-hd{text-align:center;padding:0 5% 2.5rem}
+.cat-hd .para{max-width:520px;margin:.65rem auto 0}
+.ftabs{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;padding:0 5%;margin-bottom:2.2rem}
+.ft{padding:.42rem 1.1rem;border-radius:2rem;border:1.5px solid var(--bdr);font-size:.74rem;font-weight:500;color:var(--mu);background:var(--w);transition:all .22s}
+.ft:hover,.ft.on{background:var(--br);color:#fff;border-color:var(--br)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.2rem;padding:0 5%}
+.pc{background:var(--w);border-radius:16px;overflow:hidden;border:1px solid var(--bdr);transition:all .35s cubic-bezier(.4,0,.2,1)}
+.pc:hover{box-shadow:0 16px 48px rgba(46,31,20,.13);transform:translateY(-5px)}
+.pci{height:195px;overflow:hidden;position:relative;background:var(--cr)}
+.pci img{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.pc:hover .pci img{transform:scale(1.07)}
+.bdg{position:absolute;top:.6rem;left:.6rem;padding:.18rem .65rem;border-radius:2rem;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.b0{background:#FDE8D0;color:#8B4010}.b1{background:#FFE4E1;color:#9B3020}
+.b2{background:#DCF0EE;color:#1E6B58}.b3{background:#EDE0F8;color:#5A0A9D}
+.b4{background:#F8BBD9;color:#880E4F}.b5{background:#DFF0E3;color:#1E6030}
+.b6{background:#FFF0E0;color:#C04000}.b7{background:#FEFACC;color:#706000}
+.b8{background:#FCE4EC;color:#A0004A}.b9{background:#E0EEFC;color:#0E45A0}
+.b10{background:#F0E4F8;color:#6A00A0}.b11{background:#E4E8F8;color:#1A2870}
+.b12{background:#DCF4F8;color:#005868}.b13{background:#E8F4E0;color:#205020}
+.b14{background:#FAE8E4;color:#901810}
+.fav{position:absolute;top:.6rem;right:.6rem;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;border:1px solid var(--bdr);cursor:pointer;transition:all .2s}
+.fav:hover,.fav.on{background:var(--ac);border-color:var(--ac)}
+.pcb{padding:.95rem 1.1rem 1.1rem}
+.pcn{font-size:.85rem;font-weight:600;color:var(--br);line-height:1.3;margin-bottom:.12rem}
+.pcc{font-size:.66rem;color:var(--mu);margin-bottom:.7rem}
+.pcf{display:flex;align-items:center;justify-content:flex-end}
+.cot{display:inline-flex;align-items:center;gap:.32rem;background:var(--br);color:#fff;padding:.4rem .95rem;border-radius:2rem;font-size:.7rem;font-weight:600;transition:all .25s}
+.cot:hover{background:var(--gn)}
+.cat-ft{text-align:center;margin-top:2rem;padding:0 5%}
+
+#nosotros{background:var(--w);display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.ab-g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.65rem;padding:2.5rem 2rem 2.5rem 5%}
+.ab-i{border-radius:14px;overflow:hidden;background:var(--cr)}
+.ab-i img{width:100%;height:100%;object-fit:cover}
+.ab-i:first-child{grid-column:1/-1;border-radius:16px}
+.ab-t{padding:3.5rem 5% 3.5rem 3.5rem;display:flex;flex-direction:column;justify-content:center}
+.apts{display:flex;flex-direction:column;gap:.8rem;margin-top:1.8rem}
+.apt{display:flex;align-items:flex-start;gap:.85rem;background:var(--bg);border-radius:12px;padding:.9rem 1.1rem}
+.apt span{font-size:1.2rem;flex-shrink:0;margin-top:.05rem}
+.apt strong{display:block;font-size:.8rem;font-weight:600;color:var(--br);margin-bottom:.2rem}
+.apt p{font-size:.75rem;color:var(--mu);line-height:1.55}
+
+.offer{background:var(--bg);padding:4rem 5%;text-align:center;border-top:1px solid var(--bdr)}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:720px;margin:2rem auto 0}
+.oi{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.o-ico{width:54px;height:54px;border-radius:50%;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.oi strong{font-size:.84rem;font-weight:600;color:var(--br)}
+.oi p{font-size:.74rem;color:var(--mu);line-height:1.55;max-width:180px}
+
+#testimonios{background:var(--w);padding:5.5rem 5%}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem}
+.tc{background:var(--bg);border-radius:16px;padding:1.5rem;border:1px solid var(--bdr)}
+.tc-t{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.tav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--ac2),var(--ac));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--br)}
+.tn{font-size:.82rem;font-weight:600;color:var(--br)}
+.ts{color:#E8A020;font-size:.74rem;margin-top:.1rem}
+.tt{font-size:.81rem;color:var(--mu);line-height:1.7}
+
+#faq{background:var(--cr);padding:5.5rem 5%}
+.faq-w{max-width:800px;margin:2.2rem auto 0}
+.fqi{border-bottom:1px solid var(--bdr)}
+.fqb{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 0;font-size:.9rem;font-weight:600;color:var(--br);text-align:left;gap:1rem;cursor:pointer;transition:color .2s}
+.fqb:hover{color:var(--br3)}
+.fqic{font-size:1rem;color:var(--br3);flex-shrink:0;transition:transform .3s}
+.fqa{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.fqa p{font-size:.86rem;color:var(--mu);line-height:1.75;padding-bottom:1.1rem}
+.fqi.op .fqic{transform:rotate(45deg)}
+.fqi.op .fqa{max-height:200px}
+
+.cta{position:relative;min-height:320px;display:flex;align-items:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0}
+.cta-bg img{filter:brightness(.35)}
+.cta-ov{position:absolute;inset:0;background:linear-gradient(110deg,rgba(18,10,4,.85),rgba(18,10,4,.28))}
+.cta-c{position:relative;z-index:2;padding:4.5rem 8%;max-width:580px}
+.cta-c h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3.5vw,2.5rem);color:#fff;line-height:1.18;margin-bottom:.75rem;font-weight:400}
+.cta-c p{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.8;margin-bottom:1.8rem}
+
+#contacto{background:var(--w);display:grid;grid-template-columns:1fr 1fr}
+.ci-l{padding:4.5rem 4% 4.5rem 5%}
+.clist{display:flex;flex-direction:column;gap:.7rem;margin:1.8rem 0}
+.cii{display:flex;align-items:center;gap:.9rem;background:var(--bg);border-radius:12px;padding:.85rem 1.1rem;border:1px solid var(--bdr);transition:box-shadow .25s}
+.cii:hover{box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.ci-ico{width:36px;height:36px;border-radius:9px;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-t strong{display:block;font-size:.63rem;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.14rem}
+.ci-t a,.ci-t span{font-size:.85rem;font-weight:500;color:var(--br)}
+.ci-t a:hover{color:var(--gn)}
+.sr{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.sl{display:inline-flex;align-items:center;gap:.4rem;border:1.5px solid var(--bdr);padding:.36rem .9rem;border-radius:2rem;font-size:.7rem;font-weight:500;color:var(--br2);transition:all .22s}
+.sl:hover{border-color:var(--br);color:var(--br)}
+.ci-r{min-height:500px}
+.ci-r iframe{width:100%;height:100%;border:none;display:block}
+
+footer{background:var(--br)}
+.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;padding:3.5rem 5% 2rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.ft-n{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff;margin-bottom:.6rem}
+.ft-p{font-size:.76rem;line-height:1.75;color:rgba(255,255,255,.4);max-width:210px}
+.fc h4{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ac2);margin-bottom:1rem}
+.fc a{display:block;font-size:.77rem;margin-bottom:.45rem;color:rgba(255,255,255,.38);transition:color .2s}
+.fc a:hover{color:var(--ac2)}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 5%;flex-wrap:wrap;gap:.5rem}
+.ft-bot span{font-size:.68rem;color:rgba(255,255,255,.2)}
+
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:800;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 24px rgba(37,211,102,.45);transition:transform .3s;animation:wap 2.5s ease-in-out infinite}
+.wa:hover{transform:scale(1.12)}
+@keyframes wap{0%,100%{box-shadow:0 4px 24px rgba(37,211,102,.45)}50%{box-shadow:0 4px 36px rgba(37,211,102,.7)}}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+.rv.v{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:1100px){
+  .rooms{grid-template-columns:1fr 1fr;grid-template-rows:230px 230px 230px}
+  .rooms .room:first-child{grid-column:1/-1}
+  #nosotros{grid-template-columns:1fr}
+  .ab-g{padding:2.5rem 5%;grid-template-rows:200px 180px}
+  .ab-t{padding:2rem 5% 3.5rem}
+  #contacto{grid-template-columns:1fr}
+  .ci-r{min-height:300px}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .tg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-ul,.nav-wa{display:none}
+  .ham{display:flex}
+  .ti{flex:1 1 140px;border:none;border-bottom:1px solid var(--bdr)}
+  .rooms{grid-template-columns:1fr;grid-template-rows:auto}
+  .rooms .room{height:210px}.rooms .room:first-child{grid-column:auto}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+  .tg{grid-template-columns:1fr}
+  .og{grid-template-columns:1fr;max-width:280px}
+  .ft-top{grid-template-columns:1fr}
+  .ft-bot{flex-direction:column;text-align:center}
+  .sec{padding:3.5rem 5%}
+  #productos{padding:3.5rem 0}
+}
+</style>
+</head>
+<body>
+<a class="wa" href="https://wa.me/573204071290" target="_blank">💬</a>
+<div class="mob-ov" id="ov" onclick="cM()"></div>
+<div class="mob" id="mb">
+  <button class="mob-x" onclick="cM()">✕</button>
+  <a href="#hero" onclick="cM()">Inicio</a>
+  <a href="#colecciones" onclick="cM()">Colecciones</a>
+  <a href="#productos" onclick="cM()">Catálogo</a>
+  <a href="#nosotros" onclick="cM()">Nosotros</a>
+  <a href="#faq" onclick="cM()">FAQ</a>
+  <a href="#contacto" onclick="cM()">Contacto</a>
+  <a href="https://wa.me/573204071290" target="_blank" onclick="cM()">💬 Cotizar ahora</a>
+</div>
+
+<div class="topbar">🏭 <b>Somos fábrica y punto de venta</b> · Bogotá · <b>+57 320 407 1290</b></div>
+<nav>
+  <a href="#hero" class="brand"><div class="brand-ico">A</div><div class="brand-txt">Arte y Diseños Obed<small>Muebles Artesanales · Bogotá</small></div></a>
+  <ul class="nav-ul"><li><a href="#hero">Inicio</a></li><li><a href="#colecciones">Colecciones</a></li><li><a href="#productos">Catálogo</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#contacto">Contacto</a></li></ul>
+  <a href="https://wa.me/573204071290" target="_blank" class="nav-wa">💬 Cotizar ahora</a>
+  <button class="ham" onclick="oM()"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="hero">
+  <div class="h-bg"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUAh6P4JfqAgiGeuOU6wTp-RNRsKjmz6f_ykEb2iQBocOAUksvjKLvX-UTMadbnWozuUxwcSZ2LgCvU_O226wbE9e8cHF57M8pO8oQfm0xcAIjpsrLa7wPjPxSDg8Yx8GzJOmLxsrVb2NsmzCeeoCW1BXpL6-I2caDBNBgJufrS-75KUDZUUp9RH9tUR0C4xtaQpypIHXd807q3FqiEevarVbA3ThqNgJECIe1c=w1280" alt="Arte y Diseños Obed" loading="eager"/></div>
+  <div class="h-ov"></div>
+  <div class="h-c">
+    <div class="h-badge">🏭 Fábrica &amp; Punto de Venta · Bogotá</div>
+    <h1 class="h-h1">Encuentra el mueble <em>perfecto</em> para tu hogar</h1>
+    <p class="h-p">Fabricamos muebles artesanales únicos en Bogotá. Más de 15 años creando salas, comedores, camas, closets y más — todo a tu medida.</p>
+    <div class="h-btns">
+      <a href="#productos" class="btn-p">Ver catálogo completo</a>
+      <a href="https://wa.me/573204071290" target="_blank" class="btn-s">💬 Cotización gratis</a>
+    </div>
+  </div>
+  <div class="h-scr"><span>Explorar</span><div class="scr-d"></div></div>
+</section>
+
+<div class="trust">
+  <div class="ti"><span>🏭</span> Fabricación propia</div>
+  <div class="ti"><span>📐</span> Diseños a medida</div>
+  <div class="ti"><span>✅</span> 15+ años de experiencia</div>
+  <div class="ti"><span>💬</span> Cotización gratuita</div>
+  <div class="ti"><span>🚚</span> Entrega en Bogotá</div>
+</div>
+
+<section id="colecciones" class="sec">
+  <div class="col-hd">
+    <div class="rv"><div class="lbl">Nuestras colecciones</div><h2 class="h2">Muebles <em>recomendados</em><br>para cada espacio</h2></div>
+    <a href="#productos" class="btn-ol rv">Ver todo el catálogo →</a>
+  </div>
+  <div class="rooms">
+    <div class="room rv"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUDVpM5reD56TSZz4xCBM4_NuslO76zu6LowuAEFMCYma-O36iXZ58VbY2fMlFqlupUtEkW6mJbRgT_JrqNA2p1-cDz-jIsYoiiP0xDIJ0LZHEPvvCcgv5U7LTdcocyHQgoP11oCLtkBSzUo7hGefC4nAgjKqRwxqts2R_Uvz4LK1QnkMVHnZEH4T1axmzn-vAkemcVvBs_u70gtLprOkGKanLuGJdlacsJ1Pj0=w1280" alt="Salas"/><div class="r-lbl"><span class="r-name">Salas y Sofás</span><a href="#productos" class="r-btn">Ver →</a></div></div>
+    <div class="room rv d1"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBx3uhXcmGdvRNWfqNj-QmWPBwBRm1XCXCJaq8Bpo3FbvufK4fVnNcbaEs0j0Nsz1F51Yb2EQmkAAAvV8BHcK4BnM7yuq-O01QUoFkpVl4Zxs0s0d6IKdr3ZEVsu7jhz1t7EPHL3fY_Qq-XqUQmbGAqG5AHNT7z6yzVDDn8zkqo-essij8F66SHcQ6Zj90r8FYn9qOcKnadRoDz0ayqCiZeOC7_6rW1815A=w1280" alt="Comedores"/><div class="r-lbl"><span class="r-name">Comedores</span><a href="#productos" class="r-btn">Ver →</a></div></div>
+    <div class="room rv d2"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUD0W7MTnVziqZEaHsIPszGzb9fdmD9XMtiOl3B67w_ZXL_n8Z6B0oHYDg3o-DGHrYqj8ApbgTPPPeIYthS6OovWRr4v2a8gslxZSiLWkDw8QUpt6wY76cBqQzMiweQ6-1tWANGS1vKd7TvthEgP8lJF-nbwWkj3qtPCUvjZXRhZ0vd1SPLgQVbo3TdrsRb1IIF8QPx1qEy1fmbogbiesIqmZrslkJGUPgwFNQA=w1280" alt="Entretenimiento"/><div class="r-lbl"><span class="r-name">Centro Entretenimiento</span><a href="#productos" class="r-btn">Ver →</a></div></div>
+    <div class="room rv d1"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUBb2XnGz48OfsRkD7agj_2BOdTVNnfr2WBrMZ-Tg3Ib7Aqrb_lI-bmu0OnkZv08gFhLPJMn5_BS5XTZ96EHBurgZJ_6j1FQcPTpi-i0OPcIfj3KGMah7Br3jtPd0hrYhtT2f1g7L70m8JUmwUns6mtzwPKOUI-YedFMEKOoWYxi9TsV-lXlnzGdltYwPLvVd9VKX80776KidxfxjKfhGKNddLTF3NupdjvhfPY=w1280" alt="Habitaciones"/><div class="r-lbl"><span class="r-name">Habitaciones</span><a href="#productos" class="r-btn">Ver →</a></div></div>
+    <div class="room rv d2"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUCIf1I8armHyfexTJZZelfGeZqYEuHx6iUIsI-9l2YWYXHYjt-2Ps9T7cmT3R-ddp5PaRBsvn0mLsjncqIuYl-mFTQXM3Mfd5OV49p1BT6-nlVeKcn5ytyFSyBSeqbzliJvWz3g5U1mpUNxPcVCKS_uQOGr_FHS9sUV_RkPUifQMJL42fibSzGtVxufqe3yKtVlwe4OlplyHdjKRb4po4fx5lhPPvWQD6ny-40=w1280" alt="Escritorios"/><div class="r-lbl"><span class="r-name">Escritorios y Oficina</span><a href="#productos" class="r-btn">Ver →</a></div></div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="cat-hd rv"><div class="lbl">Catálogo completo</div><h2 class="h2">Nuestra <em>colección</em> de muebles</h2><p class="para">Más de 85 productos fabricados artesanalmente en Bogotá, todos a tu medida.</p></div>
+  <div class="ftabs" id="fts">
+    <button class="ft on" data-c="all">Todos</button><button class="ft" data-c="sala">Salas</button><button class="ft" data-c="sofa">Sofás</button><button class="ft" data-c="comedor">Comedores</button><button class="ft" data-c="cama">Camas</button><button class="ft" data-c="camat">C.Tapizadas</button><button class="ft" data-c="closet">Closets</button><button class="ft" data-c="esc">Escritorios</button><button class="ft" data-c="silla">Sillas</button><button class="ft" data-c="barra">S.Barra</button><button class="ft" data-c="puff">Puffs</button><button class="ft" data-c="mesa">M.Centro</button><button class="ft" data-c="noche">M.Noche</button><button class="ft" data-c="toc">Tocadores</button><button class="ft" data-c="centro">C.Entret.</button><button class="ft" data-c="bib">Bibliotecas</button>
+  </div>
+  <div class="pgrid" id="pg"></div>
+  <div class="cat-ft"><a href="https://wa.me/573204071290?text=Hola!%20Quiero%20ver%20m%C3%A1s%20productos." target="_blank" class="btn-ol">Ver más productos por WhatsApp →</a></div>
+</section>
+
+<section id="nosotros">
+  <div class="ab-g rv">
+    <div class="ab-i"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUAh6P4JfqAgiGeuOU6wTp-RNRsKjmz6f_ykEb2iQBocOAUksvjKLvX-UTMadbnWozuUxwcSZ2LgCvU_O226wbE9e8cHF57M8pO8oQfm0xcAIjpsrLa7wPjPxSDg8Yx8GzJOmLxsrVb2NsmzCeeoCW1BXpL6-I2caDBNBgJufrS-75KUDZUUp9RH9tUR0C4xtaQpypIHXd807q3FqiEevarVbA3ThqNgJECIe1c=w1280" alt=""/></div>
+    <div class="ab-i"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUACqBv6Fh0hiq_I4myCFq5lyPp_jfwL-nAE_U70SX5sUYw95A-507O-vZxmI1u0XxLnAXmWGvQgUCGkiRhVAU8BM3hhHezi3NPy_RFqcAOa_QcehtOPbMQN4tnYcqEgUBacEnC63Xz2o9oHM1aukFfXJ8K_3pulQOrkUHElOzbIDiRh9sB-HQjbGtm6wM9Jr-A22RmZ5GFNnZx7hD2Sr0W2FL_3cfVSY9SU=w1280" alt=""/></div>
+    <div class="ab-i"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUDtEuZ6ovvq-wE9q0j9jsP2A8ydLjk4laUD9bGvOmTsZNpA25Peq88GCT-soYwLrmiVmPE0o_Do2YIgvXRhkSnkqv7WP0YNhVbH_ID4Ivffy_6E5DEN_v_MnwY5AwbEQYW64gitvBM3oVKCLjVtpjfiVkU6dvwSbbH02wjouJoUuEpD0c4H0PiBHbl9YlkruhJbf4EXzZhddlP5hg2K611y97RUsfQn7Y9z=w1280" alt=""/></div>
+  </div>
+  <div class="ab-t rv d2">
+    <div class="lbl">Quiénes somos</div>
+    <h2 class="h2">Somos <em>fábrica</em> y punto<br>de venta en Bogotá</h2>
+    <p class="para">En Arte y Diseños Obed llevamos más de 15 años fabricando muebles artesanales únicos. Lo que empezó como un sueño se convirtió en una trayectoria de pasión y dedicación.</p>
+    <div class="apts">
+      <div class="apt"><span>✂️</span><div><strong>Artesanía con propósito</strong><p>Cada costura y acabado con el rigor de 15 años de experiencia.</p></div></div>
+      <div class="apt"><span>🎨</span><div><strong>Diseños completamente personalizados</strong><p>Trabajamos contigo desde el boceto hasta la entrega.</p></div></div>
+      <div class="apt"><span>🤝</span><div><strong>Compromiso y puntualidad</strong><p>Cumplimos lo que prometemos. Tu satisfacción es nuestra prioridad.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="offer rv">
+  <div class="lbl">Lo que ofrecemos</div>
+  <h2 class="h2">¿Qué podemos hacer por ti?</h2>
+  <div class="og">
+    <div class="oi"><div class="o-ico">📐</div><strong>Diseño a pedido</strong><p>Fabricamos el mueble exactamente como lo imaginás</p></div>
+    <div class="oi"><div class="o-ico">💬</div><strong>Cotización gratis</strong><p>Consulta sin compromiso por WhatsApp en minutos</p></div>
+    <div class="oi"><div class="o-ico">🚚</div><strong>Entrega en Bogotá</strong><p>Llevamos tu mueble directo a tu hogar</p></div>
+  </div>
+</div>
+
+<section id="testimonios">
+  <div class="rv" style="text-align:center"><div class="lbl">Clientes felices</div><h2 class="h2">Palabras de nuestra <em>comunidad</em></h2></div>
+  <div class="tg">
+    <div class="tc rv d1"><div class="tc-t"><div class="tav">L</div><div><div class="tn">Laura Martínez</div><div class="ts">★★★★★</div></div></div><p class="tt">"Compré una sala modular y quedé enamorada. La calidad es impresionante, servicio personalizado y entregaron puntual. ¡100% recomendados!"</p></div>
+    <div class="tc rv d2"><div class="tc-t"><div class="tav">C</div><div><div class="tn">Carlos Ruiz</div><div class="ts">★★★★★</div></div></div><p class="tt">"El comedor que nos fabricaron es exactamente lo que soñamos. Nos asesoraron muy bien y el precio fue justo. Definitivamente volvemos."</p></div>
+    <div class="tc rv d3"><div class="tc-t"><div class="tav">A</div><div><div class="tn">Andrea López</div><div class="ts">★★★★★</div></div></div><p class="tt">"Mi tocador Hollywood quedó espectacular. Son muy atentos y creativos. Transformaron mi habitación por completo. ¡Gracias!"</p></div>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <div class="rv" style="text-align:center"><div class="lbl">Preguntas frecuentes</div><h2 class="h2">¿Tienes dudas? <em>Las respondemos</em></h2></div>
+  <div class="faq-w">
+    <div class="fqi"><button class="fqb" onclick="tF(this)">¿Hacen muebles a medida? <span class="fqic">+</span></button><div class="fqa"><p>¡Sí! Todos nuestros muebles se pueden fabricar a la medida exacta de tu espacio, adaptando diseños, tamaños, colores y materiales a tu gusto.</p></div></div>
+    <div class="fqi"><button class="fqb" onclick="tF(this)">¿Cuánto tarda la fabricación? <span class="fqic">+</span></button><div class="fqa"><p>Varía según el producto, generalmente entre 1 y 4 semanas. Te damos fecha exacta al confirmar el pedido y siempre la cumplimos.</p></div></div>
+    <div class="fqi"><button class="fqb" onclick="tF(this)">¿Tienen punto de venta en Bogotá? <span class="fqic">+</span></button><div class="fqa"><p>Sí, estamos en Barrio 12 de Octubre, Carrera 50 #72-34, Bogotá. Visítanos para ver los muebles en persona y recibir asesoría personalizada gratis.</p></div></div>
+    <div class="fqi"><button class="fqb" onclick="tF(this)">¿Cómo cotizo? <span class="fqic">+</span></button><div class="fqa"><p>Escríbenos al WhatsApp +57 320 407 1290. Cuéntanos qué mueble buscas y te enviamos cotización el mismo día, sin compromiso.</p></div></div>
+    <div class="fqi"><button class="fqb" onclick="tF(this)">¿Hacen entrega e instalación? <span class="fqic">+</span></button><div class="fqa"><p>Sí, hacemos entrega a domicilio en Bogotá y servicio de montaje. Consulta disponibilidad al cotizar.</p></div></div>
+    <div class="fqi"><button class="fqb" onclick="tF(this)">¿Qué garantía tienen los muebles? <span class="fqic">+</span></button><div class="fqa"><p>Todos nuestros muebles tienen garantía de fabricación. Usamos materiales de primera calidad para asegurar su durabilidad.</p></div></div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cta-bg"><img src="https://lh3.googleusercontent.com/sitesv/AA5AbUAHR49pcQPIx-ou6M-wuZ6qB4lHjZYfPYKh8TvkxBZ_xGo-qPo9m5cFMUf6V3BboJyH7Ord1FPJDI1PQtpcnXsKPhZN7_tBCLc4yX96N9wmWTMu4ZiBqrzNryd3JzehO2-7VmawvTN0I1f-KS1Mp8MnaHHaj7u9rt-DL3cHFiWp0Fah9uD45hYhnhzUcw9KqbhCxaKGJOR99bg_xBd1Xf5J3YjNPFNBxiRH96A=w1280" alt=""/></div>
+  <div class="cta-ov"></div>
+  <div class="cta-c">
+    <h2>Construye el hogar de tus sueños con muebles hechos para ti</h2>
+    <p>Contáctanos hoy y recibe asesoría personalizada completamente gratis. ¡Sin compromiso!</p>
+    <a href="https://wa.me/573204071290?text=Hola!%20Quiero%20cotizar%20un%20mueble%20personalizado." target="_blank" class="btn-p">💬 Cotizar por WhatsApp →</a>
+  </div>
+</div>
+
+<section id="contacto">
+  <div class="ci-l rv">
+    <div class="lbl">Encuéntranos</div>
+    <h2 class="h2">Visítanos o <em>escríbenos</em></h2>
+    <p class="para">Atención personalizada en Bogotá. Respondemos por WhatsApp en minutos.</p>
+    <div class="clist">
+      <div class="cii"><div class="ci-ico">📍</div><div class="ci-t"><strong>Dirección</strong><span>Barrio 12 de Octubre, Cra 50 #72-34, Bogotá</span></div></div>
+      <div class="cii"><div class="ci-ico">📱</div><div class="ci-t"><strong>WhatsApp</strong><a href="https://wa.me/573204071290" target="_blank">+57 320 407 1290</a></div></div>
+      <div class="cii"><div class="ci-ico">✉️</div><div class="ci-t"><strong>Correo</strong><a href="mailto:montesobed@gmail.com">montesobed@gmail.com</a></div></div>
+    </div>
+    <div class="sr">
+      <a href="https://wa.me/573204071290" target="_blank" class="sl">💬 WhatsApp</a>
+      <a href="https://www.instagram.com/aydo_775" target="_blank" class="sl">📷 Instagram</a>
+      <a href="https://tiktok.com/@artesydisenos_obed" target="_blank" class="sl">🎵 TikTok</a>
+      <a href="https://www.facebook.com/share/1Fc3o1wP6P/" target="_blank" class="sl">👍 Facebook</a>
+    </div>
+  </div>
+  <div class="ci-r"><iframe src="https://maps.google.com/maps?q=4.668439,-74.073595&z=17&output=embed" allowfullscreen loading="lazy" title="Arte y Diseños Obed"></iframe></div>
+</section>
+
+<footer>
+  <div class="ft-top">
+    <div><div class="ft-n">Arte y Diseños Obed</div><p class="ft-p">Fábrica y punto de venta de muebles artesanales en Bogotá. Más de 15 años transformando hogares.</p></div>
+    <div class="fc"><h4>Productos</h4><a href="#productos">Salas y Sofás</a><a href="#productos">Comedores</a><a href="#productos">Camas</a><a href="#productos">Closets</a><a href="#productos">Escritorios</a></div>
+    <div class="fc"><h4>Empresa</h4><a href="#nosotros">Nosotros</a><a href="#testimonios">Testimonios</a><a href="#faq">FAQ</a><a href="#contacto">Contacto</a></div>
+    <div class="fc"><h4>Redes</h4><a href="https://wa.me/573204071290" target="_blank">💬 WhatsApp</a><a href="https://www.instagram.com/aydo_775" target="_blank">📷 Instagram</a><a href="https://tiktok.com/@artesydisenos_obed" target="_blank">🎵 TikTok</a><a href="https://www.facebook.com/share/1Fc3o1wP6P/" target="_blank">👍 Facebook</a></div>
+  </div>
+  <div class="ft-bot"><span>© 2025 Arte y Diseños Obed · Bogotá, Colombia</span><span>Barrio 12 de Octubre, Cra 50 #72-34</span><span>Hecho con ❤️ en Colombia</span></div>
+</footer>
+
+<script>
+// Mobile
+function oM(){document.getElementById('mb').classList.add('on');document.getElementById('ov').classList.add('on')}
+function cM(){document.getElementById('mb').classList.remove('on');document.getElementById('ov').classList.remove('on')}
+
+// All products data
+const PRODS=[
+  // SALAS
+  {c:'sala',b:'b0',n:'Sala Modular',cat:'Sala de estar',img:'AA5AbUAL3p7VH8t8wf7Xfp_8HuROBdEGK1GJia9b1qzgIqeF-DJDW8DrnBHyOaEv_2o-GGV80XY2Gty1IbI3OoW9dTTzwNawXhBiK9KPMrPQWXm_q7ZpT3iosO0jmjlkISRk5vmDtsr4YMNfp_Qe-26sIQ3Bo9bk26FHhKDuVQPw9iDiHV1TTRRSmEdfH3SAZfK8Ayu39cax-9wS19A1LBHbp6rOJ9SHOUjdoRTF'},
+  {c:'sala',b:'b0',n:'Sala L Multifuncional',cat:'Sala de estar',img:'AA5AbUBPlqYKhd5v4VFrf5-Pq0JYEmGTcDyHF8YfiRMrOBSesVEAQO9uULvMhWAmTKx_mzjcU9vp1kQiSpQS-SKH7Din-s94FqTAMAzjWGz3ATe-9ql7zsUPHJVTT7yAxxfp7hRs5WCLK2G2Y6Yzv1V9brOTeAVxYl-9jvAPRLnSSHm4wccoRXRTvetBZnKlNQR219JhWzjH2rs9_4JGPLkavtbUViGioO2JXkZN'},
+  {c:'sala',b:'b0',n:'Sala Nube 1',cat:'Sala de estar',img:'AA5AbUAq5be5Yj_eT6Pif03FSMMrEbuNGvvk04ThBsoOMqU6bJAIZINbbQIVSz2822JdI86KjLMeaJuYeUvtFQvNRxNmHz28hIujJzFkxCWpLwuW2UUKCRF7V7QZ-wgR1dS8KsFtwD0I1IISz-6l8O3psCDcPML3Vftz4gqMKN595udNA-8pQnOoagPge26-cdl0moVuNTkEGHXw50vkG4po-1QOfb4TqJeA5QGXJSc'},
+  {c:'sala',b:'b0',n:'Sala Nube 2',cat:'Sala de estar',img:'AA5AbUCA_UsMt08JRPUEXgpa55qPzz3MtF037xrMaEzbC79MWl5paJGxc9A7aZbLSWVy__MNKr1L4sU81TTdK_NS6XLJCjJESG9FZh39sHOy32p7DTsF-y4tgZ7IPubN6FjhABdDCNmjU7zegjzXfMuv2qzs8YsHTx0PbxaPMMVsbkeRxbs_xNWehWRI4Gtgg4te4NkklG5MB8yfRLWeoT3rgcaryo5aH0vhVs5jFUo'},
+  {c:'sala',b:'b0',n:'Sala Cubo',cat:'Sala de estar',img:'AA5AbUDhsc_Aa0QKt8rkK7LEanys2j7RqMuaiv_a2nqh3HYXRVj6neTv_puLOaMVULYsaVBvYsoybdXbYBt9f6dIvV8Kx52_aEVmezn4xzsEiXdx002cc3kw_BumUa4aqeMHh77QE_s5ediwTUZiKzBo2psM8Iybgt2adCnXnUrM07eQIBhLj61-y4UGQJXtn9zdkcSZm0fjZhIHyPv29bdHJptupRL8cmoEYIp_'},
+  {c:'sala',b:'b0',n:'Sala L Modular',cat:'Sala de estar',img:'AA5AbUDzh9pJHodw1CB9Y_hIzOpNxckw7OdRd1d8e7C7NskVma3FXJdTl_tFxR5kFX2ejJpPm0eqhXLsnzFkzZ94IuY3rpsKRgUS6Z1rQmFEKwLy7k9bzazBC6wnfoBKzWH-jTenUdqstGSQiIGZEVZ2vPIorEHWiDt6ViHuC8OLofpRV2WMlKRzXMrNqzaEMxFVz-8-4o7JMm8G12Ml5cL77HhDOcdAPWfAnaD-'},
+  // SOFAS
+  {c:'sofa',b:'b1',n:'Sofá Curvo Diseño Especial',cat:'Sofás',img:'AA5AbUD54twlJqT3GwUy70FRt5qqNVdYcqSUlimrPbDofTe8nPIOUdnip_TNaMtHhymR32dOflbm_wMwtBr6s_FVxYTWLgePOhnBAyEqgarsT19Tmi9b_LHCm_AisihkbRxO5ZEUwut3K4WW9SAlVvZ-GcOQVBne73ei7qoBDzfRh26A6_6hLA52WXBWJhptZiVnVPdEnI2iAnJC2Zc0AeVyAPzkIYDw9M2hmi_g'},
+  {c:'sofa',b:'b1',n:'Sofá Cama Pestaña',cat:'Sofás',img:'AA5AbUBmL770RxJW2s11CcFTo0SqBktbAIkThOTKI0m_cy45pmAz-rnddPWYcUcNy6nnrODzZimsE0tRS1B46PSuKshLpPWlkqTpaWgUcqZhec5LAu8K18t7flZCZwSRZRKi10VXgo8znL14LibTnpyC1iM3wFxR6sPwiRrPEpFoqQ7UOkXUCnn8mHWcTxIEO6R0B3I62l1YhUy1AAwQUWpmLNPZLWtxCIIXPLgX'},
+  {c:'sofa',b:'b1',n:'Sofá Encanto',cat:'Sofás',img:'AA5AbUAgx4uoBktiVTONCNa_n-5ev9m9BCorI53hpB67cs3LAgA64aUJoQRRzF2uwGEROozwAVp9zfQm1N84kijhAAu8Pvn0VwU-gL57mYZU7BaQaG1vljuayi3cZBTeHg2smUk1O9m9yAl8iiHixYAVpMWVnrDqtLfkJfHKqVPMFldTFN-0Fo1AjFVDnYM'},
+  {c:'sofa',b:'b1',n:'Sofá Luna',cat:'Sofás',img:'AA5AbUDvgq2vbXM1B-mTyGw-08x2eJ7KlyaEZGJ9nIU_PT3jRQKkNd3iWMT9Qteg7tnKBIm_C8XyciTJ6T-GFXryaX5rSaAVq7JQPVyuhrSBart3btKyg8bMHjjmSmYqsdURP3grN0y6OlibWFEltsmMyy71Aolq4c_nZl9fDPBI_CbKLXUIbWsPrLUarsKPB0dGyyi1YBI8-baKqB2dRKqGLmdF2xtdfz8mztzUny8'},
+  {c:'sofa',b:'b1',n:'Sofá Zenith',cat:'Sofás',img:'AA5AbUDEsJSPX51BDIOxr7mgiHm1oXHsdKVmV6B_JRyukAwjT5J7nQoGLfJFF570KQSeNtiFmBe3Z_k1cZwTR5uvdmqrP_8fgQtFmjNosh9euiVd20wHW3bkrodWq0-e-YdgjZNicdV8vmg177fQYjKyjRu1yq_d5-qb-gIS9pwYx3IhbD42a1z1YtxzGWc'},
+  {c:'sofa',b:'b1',n:'Sofá Cama Alistonado',cat:'Sofás',img:'AA5AbUDNygTzJgQ94orXg20KZ7rW5xD0EEmL3HGFcl-jtkStAqs327FjANMs5zjwQ4WhTvi49MGlpSWjgRnmKz3GqwraDZ5tbOTUW5_cQx08dOsP-QNqMtsV1XfR4c1La7zKFfC6-1zMeZhp4KY0MOoNunxhG8UqpRs0zeJ4guYu5M2S79zQpIAlIAsRy-zccWf6sntxS-krOZIPJ9KomvyLlFbV8NljujXaB60S'},
+  // COMEDORES
+  {c:'comedor',b:'b2',n:'Comedor Rombo Marmolizado',cat:'Comedores',img:'AA5AbUBx3uhXcmGdvRNWfqNj-QmWPBwBRm1XCXCJaq8Bpo3FbvufK4fVnNcbaEs0j0Nsz1F51Yb2EQmkAAAvV8BHcK4BnM7yuq-O01QUoFkpVl4Zxs0s0d6IKdr3ZEVsu7jhz1t7EPHL3fY_Qq-XqUQmbGAqG5AHNT7z6yzVDDn8zkqo-essij8F66SHcQ6Zj90r8FYn9qOcKnadRoDz0ayqCiZeOC7_6rW1815A'},
+  {c:'comedor',b:'b2',n:'Comedor Alistonado',cat:'Comedores',img:'AA5AbUB11kMGR_mlrsL176EgN5YajTVpowwfF7GhRrnFN3cNRjebzm0eGVXo9O83EFCE1IL1hy6mjmCa9jIG9A-_sLLMjkk0W1T64mq-YVkk9WFbPiYQ8vnH_EO4UNJ93fwC5abaH8dcv61uxtoRZ-GfiM17ibRoQwLnR2GTulGESDEB95EwGrqvV2BIyKl4udY2P8g0zI8tmiikRwZkeoaQ1Ebz7ZkiM2-IycYbmJo'},
+  {c:'comedor',b:'b2',n:'Comedor Silla Oso Rayado',cat:'Comedores',img:'AA5AbUCYGRLh1ACEadEb08JADUYpJbtSTgfEPUd9QFVpi46i0xg0qe0tyiohmww71WgmcYoAWoqoAq1p7nD4YCX59Y1McdhQiyNFN5BQNBqZaYF7qSWbv2w-omsSK-PyF5BVd6Pa0HP6t1ADWHfaBLBoZAwqGn7PhaMhkcgQA_szZ_weYziEHrR3NbRFVFPevqQ22E9EMMtVoYZdFTlsMFuCekqYMRkK1QvjHhsZPaE'},
+  {c:'comedor',b:'b2',n:'Comedor Doble Base',cat:'Comedores',img:'AA5AbUDkz_BmrmzjdfDJxVZrkG6KIVXInujBCieMhpf4XONum-3ETgwbxy4s7wORm_9fIptHIilsGCFcscdNtPTyurAZyAHWJ-j8PFm2p65mHmQ5v0L_H_4msjsD-wqV-ddRluJgNsjFY4m4MYyD6u0Ajg9SE665ahurn7mKuP9wxRL4pR6mCdEVUYb6UhflJ6vztc_UeuFuvdHOQhg1C6ImqF7IlPkrgwXQImU4c1M'},
+  {c:'comedor',b:'b2',n:'Comedor Punta Diamante',cat:'Comedores',img:'AA5AbUBSRB2hE2amPpwWIHphkp4iK-ftR3S5ZHVq_WvGVzFjxyOwD_QQiq3tr5YhkvIasWJVeThUensaC36gIicn8MhL5Q-ZBMx1STxnffHfl1PvGba-rZ7kuL5RMlrjWNks7VSSfQr8qKNdzy9Qm0Zqasi_cCQrDqNpJfWUtGjilz2Fa_qudSoH_0jkCTMgu3ot4nBSHRDqVIW8E7tj23qhvF8jn7b70kqXxNg01N0'},
+  {c:'comedor',b:'b2',n:'Comedor Silla Oso',cat:'Comedores',img:'AA5AbUA446QFn7eMqlEqm3Av2vAJPCtzFkPtHpzDVueqPSrkQZuM95qy4U3k44lQDyF_Xn7fN9axVlb_tSH12kY5v2j2kfTfdQxx04sRdPFQuU1n1gs8bsnQGM9raTmilp4xb57YQGk2RXx7rM6i3B4Pz3oYFe9OkZRWgXxX2E2I1PWgnN453awnFhfI90B6NWsE4POhMBefCXD7erEqmxBRSsoAGNkwQvyl3jFR'},
+  {c:'comedor',b:'b2',n:'Comedor Sillas Caracol',cat:'Comedores',img:'AA5AbUD-EBwnkzTf_0AF3HNN-B3R9_oxa_AzlqER1TnkP0Pnyx8OsmZ6grlx1suiWuz3EXliL0lav1gUnZB_XtKojyENTQAKaNK-UN0fyaITY605zOQz68_R9pOqOb5teyP14MdmO-uFcUd6vSEz6K94sMtENrDaxLrMFmMU4r66B2KcXvYael2Rj3h3vDMQ2ir_cWqm4lMem7U5gy4Cob8qIuujtFI3XXsX6r_H'},
+  {c:'comedor',b:'b2',n:'Comedor Tapa Barril',cat:'Comedores',img:'AA5AbUDH7XsgsmbX3zWJU_105qnFjrE3EfBt-7IypZGic_7UvSJw3jRzC3lsUh-78vtB8rMo6TMsOkOeP1sQYPHNIUmuF9tH7d-yKnXMW-Krjuzna90B_hyj6WSs-Wh_aJMrKPPk5NdGDMIg6ljQXL5TSD6WTs4yYqi8lIHAlFChjlX93sMhY55JqZzgTZyHVR4esU6jEzJbOv5RRv6fCO3vF9eQ4dMfEkkCwgEH'},
+  {c:'comedor',b:'b2',n:'Comedor Natural',cat:'Comedores',img:'AA5AbUBvAEQDdWgnZEx6ax-LwTcT2HeElil7gFlSqWo82ERS0SP94TWG_sUyWv-cw_3SDd9Tx2bDahVXOCuK2hr80iDaWuC2nQ1YkJ6jeSOrhmR28NwzJmEsfsAphxSbk2TdhTPUYWLSKQ2BhBLtHYr0IH28lASvIHR5ODR5yYbEXYCBdKxvOd4KCdmWI_EEEDIh_Pr0MSQjGXftVxBOPuZ7GvdAS3kiD5Ywg1MJ'},
+  // CAMAS
+  {c:'cama',b:'b3',n:'Cama Natural',cat:'Camas',img:'AA5AbUBb2XnGz48OfsRkD7agj_2BOdTVNnfr2WBrMZ-Tg3Ib7Aqrb_lI-bmu0OnkZv08gFhLPJMn5_BS5XTZ96EHBurgZJ_6j1FQcPTpi-i0OPcIfj3KGMah7Br3jtPd0hrYhtT2f1g7L70m8JUmwUns6mtzwPKOUI-YedFMEKOoWYxi9TsV-lXlnzGdltYwPLvVd9VKX80776KidxfxjKfhGKNddLTF3NupdjvhfPY'},
+  {c:'cama',b:'b3',n:'Cama Especial Marmoleada',cat:'Camas',img:'AA5AbUCZ1i8eFc-IkZjZM4ymycbTdEZ2hCaO6O66UaPvM5ikeGrxIJ0WhLXbVG8HGi3p5JmZ9r4i-m3uWZIr4ng9fn54rF4cf4zwJ_B3WQDhnlibddXXrp6rKoqA9A33tuicdDwxRue4ibKD0TWgJC8rh5j901lzwKCY92T9XMxwap1tLKu8k8il9wNdvKDl3K4La4gPh33JE7lX0h1fOqm0S9ft6ALfyZnm1PzY'},
+  {c:'cama',b:'b3',n:'Cama Aliston + Bastidores',cat:'Camas',img:'AA5AbUBNo9Ip2AB1APiXWUeddrVJzeMlEXj-g4r36GHd1XMWqxtCcHoSn7zmwTZCSPvy5DbwEQMKUErh2EmMz6p0YEJwZKMl__AUIJEYMEbVQYhb1VHDPAEb2Fhk0E-2d8JMHG8qVTvbA6jVyNuvFGx7LA_BF5MxrsUBFX2grO0IzFVF9xsay4FlEf6zRGK9pP6048ELkjOWEQfDFEed-n_2ju0DScZ4dhglw3Ia'},
+  {c:'cama',b:'b3',n:'Cama Especial Elegan',cat:'Camas',img:'AA5AbUAo0PAal-wCUqpmOZYi3qcHJmPtgWpZHM2yzHGWDdeqy8zafyEN4g_FqwRYVqfg-wtUC3tiaQj0PE_0gM_IiUWJ73HNsF9Smdw5jf9XocH9YtaRgpCfX6xJQtkCOYgSxproa-drBa5TbSQTqZePjRfOH2k4SjKvIRu5iLe0H9pOt8I5NGjkMDTPMJptgsc2zc04QOAd6agiRRBGcodnnveriGlyvSutvg1e'},
+  {c:'cama',b:'b3',n:'Cama Bast + Lis Caramelo',cat:'Camas',img:'AA5AbUAFn905yedMDoaINuN1Mak0ZrLo0akGbIiXN5Rh4xSSuYrRbxigrhToPK7weFcvG18BRUzu5hJAJEMg3E18H6iO5KIHzD3P3qOVfGn-zMl5J_31x7iw587-dwUec8NWJ_DsdrVBW7yU4XwJcJiQzAuOzmRQWWahoiS1ZkeRUdhyDCwZ0l4MhpnHxu-MlxZ0lecclNGevf_KIFaxcKR33Wr9eirrUOMVLtY34j4'},
+  {c:'cama',b:'b3',n:'Cama Aliston',cat:'Camas',img:'AA5AbUBd9LgVcRcZgkJDXpc7E-FJPJLTHNra4ao2DQ0Ss0CgPvd-R9PB6c5-O8awuKc4AzcycBBIChAVn2X6LqnWAZKSx4Opx2vp1sBFc36tKY6EjuyAhrzZ0SsjfpGsgnfDN5Km8Eag7X5obqoMVwNlJ9w7gzpG8-uapNbhRK3TlwSUULNm7r_UoaU6EufS7qxsd9cbomY0qLzcu7LTrhOPb9iOeqyzVeGTx67Oy2A'},
+  // CAMAS TAPIZADAS
+  {c:'camat',b:'b4',n:'Cama Chocolatina',cat:'Camas Tapizadas',img:'AA5AbUC5vjh0YrK_OZ6kT3Od30Of6Az_4YxZDkSzIwdzrFmqmxP0wqoeq4KeuvDvXVB9S9AFKAACZZvVm_sgvV1XtkkR4e_OuLbLxt06ZT-SS04f7Sn1UNzSo_y0_OU9MNYDr6PoZtH2toA5Z--SmV_A6DyxCe5z4Cde4sRqGyGuB4GZmeUByawG822BIU5dSw2M-dMhTl5M9hUUkI3WCX2jJrrn5DKerQ5L2VqoWX8'},
+  {c:'camat',b:'b4',n:'Diseño Alistonado Tapizado',cat:'Camas Tapizadas',img:'AA5AbUB7hqWYeDkw_sSeDVJFMKOxFEA3HFeYOROBxZn_SjYB16GzqB_PIlXInJdHCY2FKWNXq9WSlU7BlkY9ige5pGplOQVm07DuEQVvqpdIWq9iCeqy3_HyazYSDsXPfEINCw2hXU6wlo5HOa3la9o4HIF-2oaotcVpOwMDEoCGU-50WMZWmfp6fpB1k4t1WpLd6ijBo_mfRk_P3D21oYPaXXcekmQzLktd7NlJ'},
+  {c:'camat',b:'b4',n:'Alistonado Inverso',cat:'Camas Tapizadas',img:'AA5AbUBISoLJcrn9fJAEz2POwnmcoLM2qoO5j8ro97s-6Vs9vjO5pSOrVhLLZb0pRbBTrXJGPGYRD8YfIy_E7xZiJey5pAydgOTFVXwAzb2bjyS-7oQUDHuUkkqUu4tswJgNfNqBv9GPXekVShtPqw4ZsEQvUn6d5t9Kyij0RHDJeKEAMvkL3xZYRgILlQ4'},
+  {c:'camat',b:'b4',n:'Base Cama Baúl Abanico',cat:'Camas Tapizadas',img:'AA5AbUC_otjhLXpkpxzRjKzmEqi1uwOqDRKW-0t1duNL4_Ml3fprDt5mH0gBsWjOWzlS69MB3aFRzsE_GInX6Lnqp-FkdScNNT-_C1upgCFGVscYDsRjgFf3ZeRI8jNlmv5DC-0fN1RfereJUdpBTGC-V7Us5LHsVOI214e2VPaBxFP96EjCrSZnvohfd3vQ5ovBt0MX4DOpTaMYghSxJCm9Oz-MNmOYQicPtaHmdM0'},
+  {c:'camat',b:'b4',n:'Diseño Estil',cat:'Camas Tapizadas',img:'AA5AbUBYupnAwVt50GEfMJF-54zuYZPQBzonVxST3btk1P3Q-ZZh5l9HKfG03y3ruwPmBeB7nOBKukfHZefsMWReq92rA-LiHd_Fk7UFpdWYNcWb3pbTU1qf3RyIfolgbi9awg6Tq-o2SeUql1k0py4QTb_258UF7bg6RaFrxswmU_BWIlmuEglEaO_axUkK9ZZmujvFxv5UEJrlyCrHHDRBKR_c8BVqNOZjIwjV'},
+  // CLOSETS
+  {c:'closet',b:'b5',n:'Closet 1',cat:'Closets',img:'AA5AbUAVI3MR-gCib8pIls2RYswHiXB4xKFEXLGrFzHJlwGJQD2rs56ydQ5krxuAyYaaQcDTiJJkpdjqws70_7bqUFndX7febDCC6pogFqQEAye7feh4J2uOaQ_9A7Qty4tOFrgxfSzXXloNaaCJPSB-gbvah0IWQXH8M_3Km3M3SNxpDbFGaj_UHgFjKqJ3QcjDBppWcu-veYK5waGSeKU0sA1-c4-0cDXlbmq--is'},
+  {c:'closet',b:'b5',n:'Closet 2',cat:'Closets',img:'AA5AbUDrB3eV1O4u0yIT-TP9X7nB1iD8lwUvGkhQLUsa_QEEMuKt9q_ZjB7_Hrw6WsHlEFiuB8D-DPupM3ER6DQFkoZO6JcvXeA-G1USCm8H6eHr-vkCHka3yUxsPxDrjFug_LSP9BtTEgzgTMLMTnGASfXPdUjTQyPCVyoUyBe5DsOrcv6Pv0Ai0FTmB5USgWSiWD3PlU6m1uXjrSf7IruoxZkoAE9BsgWxECbQ'},
+  {c:'closet',b:'b5',n:'Closet 3',cat:'Closets',img:'AA5AbUBevZe1aRqHsBOzCPb_zQakq7Fx08h4I5inXEBfbuBrV3Je7onAjbnWI_-b-Ugu5I9Bz1_MAAFL8ScuUwVkTlRvpySSAwl0wOxnvuTSdsIh79EQWY6bpkLJvmMuZ0XGdlMSKmpkEVHkaa-REQy33t7Y0YR2bxjPygrRJEHIcFN0fHM372A_6SvHsGafFdRzMQTMVykYiafASiUYRSHcCzwTd-TiaHprGygcGGk'},
+  {c:'closet',b:'b5',n:'Closet 4',cat:'Closets',img:'AA5AbUDwrzFY5BEUCKM_z4QBZMMwZXTuTCFylUx-jrfXXzLe6L18V6FLMHcLa2_XC318CXCBpbws3m_6QPnwi7zzmUuE5dVVD6htxAp_0YFK06N28cnzVZ4e-9tdbKpD00DB_23FeunnnHLv0zbjHQeAxoau8GpnEqhG7_UHIF7aoMqBp64oe-ijzcmvfO5amgaTRjpWhWZMYiHwZjsHsTyVLAkkJaIx2oYeAgza'},
+  {c:'closet',b:'b5',n:'Closet 5',cat:'Closets',img:'AA5AbUCKxvba6LaRnrIW3btOhNqM_f5Og5vjS9qyII639Oo2lkd5pirqKBn7u4NNCMIV1iy_4Y2Id6F080uq4UQ6ZYZN4B6_B3-QlGPI7UHRtxTnnzI0Fmy8PvpdsShnKd90F7SNe1yzwOLCj5EhLy7JNq-GYosNW1Kj5r5iXvyYid7Go-JxdQ3i46NFvE_dhPoKdM32T_g4cVQYrM0vqt5Qus45UJyStdsnhDa4lKc'},
+  {c:'closet',b:'b5',n:'Closet 6',cat:'Closets',img:'AA5AbUDuq3IBuTufDbfG7oeB9mKAEJwmIcn2ZEu3YLEemxsjPKoYV9wn3iS1CrbB-mEJeEsdVVjsoH5lW6SdQ3wultAR2u1Nbtlv3B5CdWXAjwaqjZ4TFMMFzoQ9yh8SG_M47IgM7t3-_gkcTdwZePE_KAJpQm-V6cyPr11JCGXCfB5ECQ-ROmdYj-eSW-99JnyeYQYEpUxQk-__4iwZJXM310XlsdJZeM2ZUAjwL3c'},
+  // ESCRITORIOS
+  {c:'esc',b:'b6',n:'Escritorio Alistonado',cat:'Escritorios',img:'AA5AbUCIf1I8armHyfexTJZZelfGeZqYEuHx6iUIsI-9l2YWYXHYjt-2Ps9T7cmT3R-ddp5PaRBsvn0mLsjncqIuYl-mFTQXM3Mfd5OV49p1BT6-nlVeKcn5ytyFSyBSeqbzliJvWz3g5U1mpUNxPcVCKS_uQOGr_FHS9sUV_RkPUifQMJL42fibSzGtVxufqe3yKtVlwe4OlplyHdjKRb4po4fx5lhPPvWQD6ny-40'},
+  {c:'esc',b:'b6',n:'Escritorio Multifuncional',cat:'Escritorios',img:'AA5AbUA68GmAyNautsxI_MYNAHsStDjG_aUMQKzZ1mdnb4ymiSPmhuVk0a8Uws2T-VbtbSCcfp7E86Ctp8Al3H1h5UKtHes72z7nb5LgpMZYXgF-MEBqOyZxxlVoUfykVTF4k-SvdVXVJz6fioKlw4UYxr79TFqzBQBNPT9a8IJZ1HBlt0BjeI61rxmj_6qXo6FDyrGsiQlXlrnHRh-aLqY5m_InIVGOFR8MCB9_w4A'},
+  {c:'esc',b:'b6',n:'Diseño Industrial',cat:'Escritorios',img:'AA5AbUCbX6n8yRUUnIZF3TvE79PKIw6zQ3QE5QQiI6K6qV8zpHPNyHu55XbtnWSUJvdndEd6sM83JYbLPDMkk6t9oKgGHl9MqcOlvWoeFKokNoz3Ir_h9j5f9ObFFAZJnfWodv460qqLbuQCivF7LLzwSovNvBTE3MefA6kP9lLfUSknKnGKUKiqFR5o2iZa1tTeIL2dIBJhHCnq0dHDkpt6HUN95GvqelcGm8cDndU'},
+  {c:'esc',b:'b6',n:'Escritorio Flotante',cat:'Escritorios',img:'AA5AbUBMikaQcKCNGkkPxC6EH4oPkFHGDRbasQzaykTNzXYu7ws5Mc--JA8cKq-Zyiw5Ftq4kQAnoPbB_kpf7xCM7Tox1xUdhWsTzRQStgTRAhsyUfMTIsVR-Z37ohFfn5Cav4L5a_vlYFqC-KL8QDE9eU-9R8YgIV5FM3WI9Dxbxa_rbXI5_GwmsiCwj8Gk5xUuheXDWHKx6wZaE2rdjzC-YS2opt9jCclciQkZ3hs'},
+  {c:'esc',b:'b6',n:'Escritorio Tocador',cat:'Escritorios',img:'AA5AbUBJ1BqVvIuDPh1m6sUO91AS8pfdxU-c0obs8rF-LN6sujCAXMjcPOpfptTaqTnwwqvxNvZGhH5tRR2-Zc7hirq8DFWt9TSdmVEPzPjbzuEo4blBQq594By8OL_xyWLteIJrGZKypmPJ7acpB3fVkPuX4DNw8l5YqufMY-N0UoxCgTNkzBzpoR9inNFuJsGluNtOq2NIsc8znOQm087xJPJczQo7nmNKeLgPNms'},
+  {c:'esc',b:'b6',n:'Escritorio Sencillo',cat:'Escritorios',img:'AA5AbUDm4If1y2avXjCeAqDiPZMapfhqE944DQAJ0me6Ay0JTlXRzODADCQa920gLzLDesMyTg9cW-r_aE6ITcymKz5ChD-zckWhZAqyL7BLq-JZWEvzn9RkhtdejD78D1w0wWRthh7Zzi6e4Ap7_Ekb4GF-RXJz10tL1DOTyksRnKRaCIgHO89L2CPk0XCXh445WAmOHm8ilT_Obab9UVTpmrQgT9FhJif2oWcr'},
+  // SILLAS
+  {c:'silla',b:'b7',n:'Sillas Almohada',cat:'Sillas / Poltronas',img:'AA5AbUDulI-Ph5WrbmXnTkffa-NlIEzcud_k4jkLvw3queSwKpMG0hhoZc4MUHFenspxnN8ut-jHJSdbIeDFstteupmEMGkbOzNNYewyTWvkBoPrzgEdTPGZZ4aiSyHHZNEa4dFXNYYRtHoWKDIuHVEdJ6yZnJcLvlaj30yKLgXHaBfis-GP1j30p8pdSSWqA-A9Z4TcdhtTTRfXgzYqEiFaMjchukd-OTJbaw-GIMY'},
+  {c:'silla',b:'b7',n:'Silla Corazón',cat:'Sillas / Poltronas',img:'AA5AbUCEspOk0MS3CWxkZhRPDHrdBFrwFq02ktb5KOSrQa-AnzAcnd1aEGAseGzwwQbMDq2NzlGG202HGeO4USrxibzTUoh0AP2YxJS50V3nnnsZ72NwmttgznNARsOCDroTciWW5BbpbM2H6MpwhDK3bCXH_dj6ievOm_pze_l0SxEqkR9VGhfBMbS_rPpnXozhq-l4yx9Hxa9s2R6QAWntB9nyS9GhpYlTRD-0'},
+  {c:'silla',b:'b7',n:'Silla Diamante',cat:'Sillas / Poltronas',img:'AA5AbUBdk0iFvs1IREnVKxYggK77rRNREQJ31vE62yPzlsX5iFDgQNmrlKXtoZRH8fxglYYwmk_cUUUwwamjaRCwJNEx-Oc5vO_t6s8es_hSCN9jAqEa_xQKmFj6-n9KowA0BxIJPpytm7uG0bjSHU5daurDqLIZzdPOnNhZJxHw2opFuZEdwf9qfsxW-XPfWjBChBWYmI83V1HVo3cVwofJqYFi8RVuUIhZaRNZ'},
+  {c:'silla',b:'b7',n:'Silla Huevo',cat:'Sillas / Poltronas',img:'AA5AbUBU2FtHC7PMAZPrYfk-jcfiuR0NQF3nfav38jGDWcKZWlItVhLec3NZtLdQzm2MTCKTWDDS8z3XfInmydHN_hCeF2XvdoJe9GasQzpww2W4wumI98CmvL8KjUW_L6lFG8DEefxDNX6wyay4bq7sjG1R0ai-kOV-vqkOdrVUIBSjY45LfhAFqDj1BVBVXJ8jIb7wQp_46sSEDabrjcuFW2-JJGkq3rThNPEjPSI'},
+  {c:'silla',b:'b7',n:'Silla Confort',cat:'Sillas / Poltronas',img:'AA5AbUDKOAM4lmLOEf7zFLbLKiDuXlrMJrtZKot7cab62tC62gYQwph2_edGfIE9btTIfiINzfOUYPZQ8-bx4oq0hsuTIQz2hm7IX5craUYpf8AlodR6zL4WLl7bI-pV1mS_5dlGyL1n6V41it1kGLnCK_RLXYo0LGzP7uKv4r7BwX9SAxrxKP21ZNxFqbs'},
+  {c:'silla',b:'b7',n:'Silla Caracol',cat:'Sillas / Poltronas',img:'AA5AbUCJOTYUbSDShRFy58lwGuoafmXMlLJt0BBXJ90cFhBSVNF7Z23qXBdcqpAjaKrjNhQ7u2GASIv471k-_-qaIZ2JrDSqISvBxrS_bnsZwzXQaDN12fSEtsUpE8UfnsRE8Nt_86Y2jFRUs7ARpVn21oLX0fs6W2gCBGLAJV9KDaxKJSWaYPog2mavS-1AJ-ri-47auZHeVOjyWICo3pJthCYLj_McSdQT4pfazK0'},
+  // SILLAS BARRA
+  {c:'barra',b:'b8',n:'Silla Halston',cat:'Sillas de Barra',img:'AA5AbUDMdV0ZEJRrwqcpRJ5EmEXam2pv6NFML_3v34mTc2VsuopTpJI0W_E9U_qpHbpSt_zm6zsGk_BE2bBmqUVCQbca39mh0YnQJndnG6cjTLLv2zYND_iFD0hL9QhS4eGhebmBR98yXRObF5eYZLm47C6rfNe3qbWss6hPo9TX4pz91JQ3kNu7jGIKLq0'},
+  {c:'barra',b:'b8',n:'Sillas Barra Tapizadas',cat:'Sillas de Barra',img:'AA5AbUDjdKRZzSjNvbZOz8pVv_FsuLLckIFAbKpVWwgQDsQvYhmysELFbS7vUIi03JjU2Nl9WpgY7jiXVr1tymcNWHgwkY2FP7b13pUxfhSo_-jCfhjtK1bzPzugRQdx0AdO63BjRLZOxXwLCImr0fxu4LUf8HVDiJ8jQt4CpEE4-zM3qwxd4Idvmzl2ofPfn7RrHPXlMP9fBOP1htiQkbxXfeNGCoeeaGa0lUqMGTc'},
+  {c:'barra',b:'b8',n:'Silla Panton',cat:'Sillas de Barra',img:'AA5AbUC8W9H2FkUF91iBlC608_nfllorFOHaP9D3a-YBA2gtMUYM68xpJ1Ae8Hqxz5uG3X8-82xIUevClHckuYV2Oh1U5wkK2G3yPxj8d0osMx6h0X3EMFZ3Nzk_lbIliMUbSeqkN9M1fOgr09CJP7vpEGG0IGdqAuoEDn9cPI_BAMuIx1DatRgmoC33nnmx4VSoTSH5J3C6vWIsL6h95czatoLtvUtvKt92Og1faxI'},
+  {c:'barra',b:'b8',n:'Silla Barra Natural',cat:'Sillas de Barra',img:'AA5AbUBORjApnaSVkwqxEGsjMipYHKTEEqtvQr6Ul3U1OsUN_m-hM31iMhr8MnW4LMnmOVW7_1C_SnSxkE-JIGhtJtChYGKxnmK2lFVmL2yQ4Oma8eIiz2_Y6T02KFc4-M744vRBSHDNjEiXOvst8eOXbkelkNEq-7Xik9YYhDvdjk70_FFcvwaCpFOYe05Wkxyk-8Vtck3b9AXsbJUcMXH78M7K2SkravmSoUCf1s8'},
+  {c:'barra',b:'b8',n:'Silla Barra Liz',cat:'Sillas de Barra',img:'AA5AbUBHtm0I8alcwEq90e0qofhs8diRcI0TM1dntxHXxq3Z9GV9SGEM3cGuj0rQCsWq4ORHNYZEWTdDYDLTG5zWnpOxSYUvZHMl6M3_8u-g3CBX6AvRgaBbqOjvjKtxex3ka7kpn-3ldCPGeLehqKpf-9GB_6Y_GU6njQHLQy0i9Ay0c1sAHxHFQIbwTtVi3CYXRURaZJtch8YvZXxJGhVj4GBUCKxjXoCuQ5acz3g'},
+  // PUFFS
+  {c:'puff',b:'b9',n:'Puff Llantas',cat:'Puffs / Butacos',img:'AA5AbUDMJfO9WOzlf5QGRbbRFr576fmURgBrHZRpXMy-8IUSoS-c8plNb8cGGKe33R_5IerO4kwQxpmbF9-l0wqPog3NgbpkafnOdhHkxqb1Pmc6pxp2-q_B7GpDLz3dhTFiEAMS57IDuve8uwYk2IFQ3qjCwSKncx-rO2KoodYPBlKHF6A4ahNrEdeMYXIN7xdnS_KEjxlmW47ZmQzGmcVxDgyTYUtE0nEuxKJ7h_E'},
+  {c:'puff',b:'b9',n:'Puff Diseño',cat:'Puffs / Butacos',img:'AA5AbUDdh-qXTuFeotq3aARlHVgecL66u6MG3uXo8XRnuaJJlokdbx92F8gwNnu3N6v_xDrK8Ol3AJYaGcA0RwKlmZYm8Y-FSj8raPMNJTq_VveN6vR17CVRB7_-XxB2-FHmCHWhjwrPmjv-oAo3tOA70yg86BmuKN3WH2qGa4aGog8NlYRcdrRxZC-BfS9WW2bTZXhapP4_-QFsjNxD8yNzG7n6S3xTzVQS3scp'},
+  {c:'puff',b:'b9',n:'Puff Redondo',cat:'Puffs / Butacos',img:'AA5AbUCz6sXc8WK3oZMO1_qenl8Rz_NtzgUfSynymizA3fmZWlNyKD7eJMQhbvg4PfwezoRg7Z7Ul0xyriYDcijevKoE69YEqmdZZpo9DihtdFYOMlbSQ8aANRmO4aFt2Wltu2Bd0jVTUdPTWFDsdS2ckGEvyXAoCx0aRkJb5JQB3J4R64UUaNGqru3vxdllNXiF4cWOhwgPelPcXElXgbX6iemdAfUrGCImo29rRXc'},
+  {c:'puff',b:'b9',n:'Puff Almohada',cat:'Puffs / Butacos',img:'AA5AbUC4UcPtLiYDxz0kKJdu94q_CZ4fMi-AVnj0MBVGevOptqqSN_dvdWwmmi0xiLz3-wl1CsDTYWYnBswYneMzQziNT4riSe8jU1X913iYtmKdKNNwyl8pC0qhnQYWSN-vuHiEyr5X3JR5GV6X37lRSNgrReqkJuFrNETxKmYn9RfSiK9_mxLrfUVmoqhuEA9R1BkbK7EkLlsJC_dYOMq7S9UAD6By0bm20yE4'},
+  {c:'puff',b:'b9',n:'Puff Alistonado',cat:'Puffs / Butacos',img:'AA5AbUCFEcadzhfGs8gQS8QqmViEn6oBIrT0b73mb1FtA_02SYy0G-7YaHlKnvycNYVkmak_YLz7G6e82bea7gij-AkM2UXcb3BK4pEJnmlr68EbDIg9HPU9uRe78r0U3DQYAwuc6ezaMJcQ_o9eW3FhnbXMY4weAE1rR1TsE2SGIpZzDCg9kqiheQ'},
+  {c:'puff',b:'b9',n:'Puff / Butaco',cat:'Puffs / Butacos',img:'AA5AbUBHF9n1kPeS8b9ly9LX1FQS1i8XlSBuS09Fq_5otnpumKJefrQiaKuii6fWaA1hfR5VCPyg9SWJRRqwAsg-DMYDuV4f4K_kLolvebtFaYsbfRjPZ75mQLXFXXDP2rG6DKg1r67wNYyxs6N9P_atA_9udoyiozpUQOusnSr6POs-aucQfzmU9X7QGD8qM-_ilD-AdbKh4v5Kr3XCfU4zWSnwWZoz3Ko6-xik'},
+  // MESAS CENTRO
+  {c:'mesa',b:'b10',n:'Mesas Auxiliares Torre',cat:'Mesas de Centro',img:'AA5AbUCCUpv_IVbjMiF8U5IGQVxqnFmpcUpnUCChDGBDnenROQ2K-zCc8wQSXj4cun1vMu0wcfyuc19tDotsOgeydLq8pd3n6uC1d6ftzxfhXXjTvcil8qCmqiUe8UwUrigMDNA2rNef1ONeay3mLK-lTws8xzWeuwtDJwt58batUySZ01asH_LyZtFKWB3sXvkb3OA5thw6h2K1fejAYHeBUQZxC0I7VEceEVZb'},
+  {c:'mesa',b:'b10',n:'Mesa Cubo / Minimalista',cat:'Mesas de Centro',img:'AA5AbUDke1fJ7yJ8hZGY8NR26p5CIuQ0yEbl5qGPbtvMUxl4do3qJZNzn63ODT6wChkTq2lMnhCC-f0kuHBxOZtPLv0G2-SZuxwnsrbf6a8PI8xkYqUN53qxP1qCx40x12PvSpgeit839gGtEotMUAv_BK7-YukElSpWh7vnUG2hLUBa8xOZD_POiP2Jr5qLHdF9e_YjvYfzqEqGzUkA2dqjO5fZJtY3kLki8jda9lQ'},
+  {c:'mesa',b:'b10',n:'Mesas Auxiliares Aliston',cat:'Mesas de Centro',img:'AA5AbUBOiHFLjk3cvWdsBHfBCa_-BTeQLMBAGUGO6fSLNVTyM-mBnEmP-RcnxAnIAMr_OsvX4WrWcvTL-uZUcdXtl08fUlVKDO8bBb3A5CVE3sdcqgjEzzXxGhNx0U-H8n96VoY72lKCkfCfbW3qmt9dpix5opHVCLzJzqWMjbkgSefjZyfqB5hobYrXmo64j0A8t8zV71GFYkqYOzlUCdr_YP35-mwr_KVB1SzfqkU'},
+  {c:'mesa',b:'b10',n:'Mesa Expandible',cat:'Mesas de Centro',img:'AA5AbUBosxcoDhIo3i9toSCNuE163tiubvcmq8_HBegDN87-mRE16956b8ocBjifnRkNzkLR26RfQ1QGpvJqls5oKrRk6EOUOxbU5lwZ5NjxuYp1bEqznYYv2z77GK1W7tlLFDphHIc9KVIXIWjhi7SZj3_J6OAXb36Lb2iO_PCz-yu813lRpNpp8wZA4myzS_S5vMIOpkS-RrvPLC4NhRzKXQLIHmEfS63tsF6fNR8'},
+  {c:'mesa',b:'b10',n:'Mesa Rustic',cat:'Mesas de Centro',img:'AA5AbUA_eqVdAArXedMFRK0b--A0pk1t3VS65q6mlW6DXrIW2PoZE4_ITJR5EmG5XJbC5K1TmRonVs_zmQiN-jtZX0Ql-OV736gUMgEx5gR47BQORKRb7AHb6sucpJJA5wEW9jxrsQPjk36ogoWpCp72o-zYc8dj-Abol4eedIcHBKUEAqz7ygqDHT5wD_AmjLeiY-L3QjLYJLY3vNDBd93UTIWXtJomH0glQ60CP8U'},
+  // MESAS NOCHE
+  {c:'noche',b:'b11',n:'Mesa con Joyero',cat:'Mesas de Noche',img:'AA5AbUBA7YacgAWwzTa5IxcrJKWXDO70hGN__53FF7AfK2hT7UaMZV7XauMEiJ7mdEJmGeKHevetlnKvNd2UP-jpu3s9N4BCpEeNa4703UoE1JppH5K4K3JFWQoiwGGJsSdvVbMlGFW0DEyW3nytAbKSFgOdkC-PuCIJO564Rfnx08D_xLo8g1FQwa0Su8QxchX10qm7yQdoApNvCt5C3sMeipTMiFuXIHt2woIkwRc'},
+  {c:'noche',b:'b11',n:'Mesa con Joyero 2',cat:'Mesas de Noche',img:'AA5AbUCo3utOKLpac2857vYFZe3cvcsORxw3CNbiJgSJk6-5zPd-dMvfoxm3y2HvDbFTlVfmqBMsCg23YQi4xBQAIPn8pctyaJxHOazsiSBBRFfjLTy29yW8jeoh-DuZTfUE9hN4ZvPYVjP5TLfzDBcrotlX7JNoPABAgVURoxrNyvgG98_cPPKpG12W7jPubJdthDUoUTmQEmCjZB1QQJlwK3Qg_qGWk_sZNXTyoBg'},
+  {c:'noche',b:'b11',n:'Mesa Noche Caracol',cat:'Mesas de Noche',img:'AA5AbUAfdo5607qPIAgU9OyFYnWyVw4HzPsnFQ7HPAqxZJIfN32jxMIcZcqOTDha3_c09xqqb8I1hARklYDQVzj6q0BpRZctbN4Zirb--Sb8XZX2fVWXHQDp8VAIlK8zWiohYnJq5HWO0y5-jjaBNxNrjylnTzU3MF5YdseeneGfzhOX8jmug-dKO9ro96AwnJSfm44yisvtY4QX1oYNmmb8_sApOEchVONmQj1gkRA'},
+  {c:'noche',b:'b11',n:'Mesa Noche Escandinava',cat:'Mesas de Noche',img:'AA5AbUDDSVyKHiVTU_FeILgw0K1HYdQThYcF9EYCenV-sIPkE_9loSv5RnuSe27teMfCbOMoBcJxKSGqJK30uKzqD2FwP92eN_2ZUxUX2nyzrMTFkdTjCmLKYzj2d7UqdPTQYmytxFRBNTYCLbzcmzaWL-uk1hgcZ3sAr91GHj2R0RSNgdfTEy4a5YCaNKTErAj6Kp4xofReVPF3A-pFPyX0kblAcOxeZFRm9tQpEnM'},
+  {c:'noche',b:'b11',n:'Mesa Noche Biblioteca',cat:'Mesas de Noche',img:'AA5AbUCM2kcbC-rzliu-xRXhNL-A-vvaI0MGWJLG6ryuIoyG6uB1WZRdUJmTlCwG9D8yujD73wK8YNY5N9UqLzDpYuZ_34ufD-DakF_gyTkB3GSX9-QZmSoJKsQSPqjFVTba4HAL0MROva1nM59Wrx0Hw9naVDlMvAVbPrDU7GhlR2tK_YU9_qIcItpBg2Q70eeX_juZXSxEkoB867n0iB7PUjg44uXMWUXd_e2H'},
+  // TOCADORES
+  {c:'toc',b:'b12',n:'Tocador Elegan',cat:'Tocadores / Vanity',img:'AA5AbUD8UUUpgZiMLm_roCTXKIB0uMT7Rb8S3-62rb8eySxhIpsec1pc1Chohwx7i2wxM05hyNIdMgsugvPZEfZhLd951NbXndNyadE1GOsRW2K8tG9t_mUd2tbt4sEhC2zfXxKhZJf0nV3maGLPygaYIj_rymZbCJ3v7hOdjiAXxLNxcQYqJ1b74_yMwfaPb69Xy6NXGZZyuXDlKlKSMI-_TvR9Xo93fELgfCslYsg'},
+  {c:'toc',b:'b12',n:'Tocador Elegan 2',cat:'Tocadores / Vanity',img:'AA5AbUDkkdawVkEz4o4Ci7okXU3MeukYymvyxJE_PCFxPiOBd1HNhgeJLASxEc7wi2ysSl0CQwwqn2rcqpZEEgXxSVMzeOgarWkNoKvN49nDxKh2qMyO8nPVuTv5ysGLl1rycTzxN9HsN1Fsqx5i-YMshLCwVwrl3yuEOeCENBTv6EudI9TQYAJNe2UPc0qvqXa0eVgnQw7BhyylKnkDRsD1K9hKIDm75xOJfQMhaxU'},
+  {c:'toc',b:'b12',n:'Espejo Tosh + Repisa',cat:'Tocadores / Vanity',img:'AA5AbUCou3yvf63_bHITL7kfR0sSUPJ6JNvWVC4696w7mO5Y0jy9GIIhuVs8oNxtcujzgp351dDtU-is8nAbtZm9GV6xjClYqkw9ZwVfyfC7E7exNNGXS7O0CVrhv5gyGIylu2KBHYETFMtAxnp_-6qWSzXauXDm8wnKK4SzQqKag5lup58MJe9enEKW7G4OlxxV-TqWFeHq8-txMf80dN9mr52kKFjQ3q9FsAi0'},
+  {c:'toc',b:'b12',n:'Tocador Hollywood',cat:'Tocadores / Vanity',img:'AA5AbUC_ipr-ZodgTwDB1IjNs2Se6hCXbsk6-xEnd78wczHUo-BO9CcJR7w1nJE4vQrFF943RF8o1Jh93lZdjl2z0uuEIvL-8MtKIuaOvv3Zd8uA_TqAr1Abfc5Cvqwwi3J3uvtKn2FopYggv2A-aIHc7Onc7ZKAXGo6Q6XZ5anThJGDd1oFu6mGTELUbTuZxD7VmAqLnPxU58obSsDGd2o7YoR_1YuwsmEMNThTPtk'},
+  {c:'toc',b:'b12',n:'Tocador Hollywood 2',cat:'Tocadores / Vanity',img:'AA5AbUBR3Q_gdWBTMDTJVIlZ4ZhZbynDyaCebIWeMCZl7L-pSWJFEz6phVetm-Or0a9QZLo6iyjcP8CHhFZGRM5qzIUWJJWPi4UFo6W3ti0EiGyqft_dn_Orl3Gq1s-hcQ3Hg2sQ8lJLCbVekQSeJl7PhihFpW2Lp6pHuEJ2m7lLlYkVRdA0mUQVExplMrn0ZND8Dx51LHKBEhkqcXcTYVryYqyxdQmL-h3aMMyR71s'},
+  // CENTRO ENTRETENIMIENTO
+  {c:'centro',b:'b13',n:'Centro con Luces',cat:'Centro Entretenimiento',img:'AA5AbUD0W7MTnVziqZEaHsIPszGzb9fdmD9XMtiOl3B67w_ZXL_n8Z6B0oHYDg3o-DGHrYqj8ApbgTPPPeIYthS6OovWRr4v2a8gslxZSiLWkDw8QUpt6wY76cBqQzMiweQ6-1tWANGS1vKd7TvthEgP8lJF-nbwWkj3qtPCUvjZXRhZ0vd1SPLgQVbo3TdrsRb1IIF8QPx1qEy1fmbogbiesIqmZrslkJGUPgwFNQA'},
+  {c:'centro',b:'b13',n:'Centro Moderno',cat:'Centro Entretenimiento',img:'AA5AbUAP_War0rAy3tB40IBM8Km_xYd5Chn1HKhfpJ-RdLEd-W_C9sG2qyCVPiy88XbC60A7TzdiDkEWrKkIdoark10wbUjLhl7qaFl9YWzRvtQ5LWP6o2iEFuPN7pZqx1vuVd0RJTQ5y6-lSURKED5Iwr5Husf99LF6lEh3Npq82SIBSwXh8U6lkJyf9mNkPUklu2RjGAj4vVXT8sDSaFdEbxwWD1vxjFPr4U9drEM'},
+  {c:'centro',b:'b13',n:'Centro Marmoleado',cat:'Centro Entretenimiento',img:'AA5AbUBwAh1Kux-tn6tL-EqzNBI2Lc5kTIeeSw_jmRtDMbboaFt_o_vaoMsrBhgdvf-NdZHET_ogAfrquOUsnk9r4zEWq6DvJi7v1wMh5qNKFULLrexO3-mG2P20DBGcAZwfAEZlMhE17-i_RYnaW6zcMFxzUzOsmVT9lMWleIesQQ1673Zhk35HCEGSw_245HDHddnPR5me7YmNyJxtt8O3_MJnsIxW2C9vpq7iar4'},
+  {c:'centro',b:'b13',n:'Centro Elegan',cat:'Centro Entretenimiento',img:'AA5AbUCGV1BjVuNDZE62cJ7IQ1SoSKOp2z5yBZ3V7sJCS_cgGro6_9OvwTZrzkhf-t4SH0SVpQfMnnPO-1_I5fcXjYjaCYTwbK7Tz0q8P02FmVPYdW41iX4qy9Q8e6OU_RSvbfQ2LhGH4XpNRU6QvMMDavF7BTZfQOpvZ68dvTWRUu-41ogD1E91eJpbEP6r6GRKip1oTTnihgzuFWh2A8JNL7WPrQPsHGFGXAtoxgk'},
+  {c:'centro',b:'b13',n:'Centro Multifuncional',cat:'Centro Entretenimiento',img:'AA5AbUCzO_iE1zZU68RHzQPi5pCW6tq12uEVtrnEgy4AUC2IAHE6sa6T1DyRjDIphuShFT6dYGuaKUmv_-oLZY6_1b29E7sCILSUGGzw_C7BvDqUJ4uqa2dAzXb3Z-3K76wSMyG9_stFdgAPx8GR-mycdz8qpdB359H2emFQATRMWJkmku17gYm9CISZlHBGpYBid2VcVJnEnTu3OPN-7FUqX63Vk8fyls1-B1JUWyg'},
+  {c:'centro',b:'b13',n:'Centro Natural',cat:'Centro Entretenimiento',img:'AA5AbUAxl7BBoIB6OnJGvmR_FF0qmHzcAE9k4-YsdFPHVugeBKWLnUZQn6hTF_HFKKLPYtqAlznXGonDMM48neSa9baCst5msVfUY50aLRZyyYek3cO_Q8YDvbWJ_dIiIxigMlY4I2-D1di_cgIZ1p0SIRijXIpCrwhlx_91cdFpouPSAjBRzw2lFQaQO6ryHyew9KHnOf61m3Gbj1jFziuSNpSreckQvA4Ed2mJZYA'},
+  // BIBLIOTECAS
+  {c:'bib',b:'b14',n:'Biblioteca Art 1',cat:'Bibliotecas',img:'AA5AbUDu9PeYy_XB6aWEEfKESrMQaZf7hk4IFOvge9ja0adqK3PsiQsbIYZ74OEltUeNNPp4M8P7vZvb2nO4a8YmCKfdU5coIy446zBAo7MHV4WuO3I26jRfo5I5kt68-Tbe8m-wkA239Kku9CvmHsQzoxQWAdyPnH4taxEstZhryPNW3WzIZvT_HYVH3tolIzght3JgVqu8jN8hxoOaKVfLDe06fBneWAoNew96g0M'},
+  {c:'bib',b:'b14',n:'Biblioteca Art 2',cat:'Bibliotecas',img:'AA5AbUD3F7cVT_2NbhdTnl_1TL5fGCflU3q2FLcFE_mmyRcmHs_5k8VFofjBnfzQiRor8Ck6amo9b0bh7MLZ5gpz_8Y6uGz-Rk54obYoSklQmDznVw4IXpuJtGFy84pliGM_JWaaq_DkcSM8etaroaJjAD1PBWYMMnmCEo_lp0KZYd1YB0hzT6LYPKrluIueCOIzjmF-Yz-I21FWXliLJwKsZiytwVF-No9PstH95y0'},
+  {c:'bib',b:'b14',n:'Biblioteca Rustic',cat:'Bibliotecas',img:'AA5AbUC9G8dONAyY5CUMslnwfuBdbxGqwp7drrVv_3hwLLitUg_d_5X8twLtzhsTI-jasXXpYyGfcuvBI6R8BlQAI3riyd0ubgnOEh_wCxzLgiOt1pYe5eGiU1zQyHwp9QY5nnjaCamR1Q9U8aWs-TL-kW_UftGH56H5bZFnHKKuDY3FFwksD5P8Mlr4NjvcPbnAxYMcYo4ZFjNe3m_pYfFtNAdWCW75OldqLP9B3G8'},
+];
+
+const BASE='https://lh3.googleusercontent.com/sitesv/';
+let cur='all';
+
+function renderGrid(cat){
+  const pg=document.getElementById('pg');
+  const filtered=cat==='all'?PRODS:PRODS.filter(p=>p.c===cat);
+  pg.innerHTML=filtered.map(p=>`
+    <div class="pc" data-c="${p.c}">
+      <div class="pci">
+        <img src="${BASE}${p.img}=w600" alt="${p.n}" loading="lazy"/>
+        <span class="bdg ${p.b}">${p.c.charAt(0).toUpperCase()+p.c.slice(1)}</span>
+        <button class="fav" onclick="this.classList.toggle('on')">♡</button>
+      </div>
+      <div class="pcb">
+        <div class="pcn">${p.n}</div>
+        <div class="pcc">${p.cat}</div>
+        <div class="pcf"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20${encodeURIComponent(p.n)}." target="_blank" class="cot">💬 Cotizar</a></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Init products
+renderGrid('all');
+
+// Filter tabs
+document.getElementById('fts').addEventListener('click',e=>{
+  const btn=e.target.closest('.ft');
+  if(!btn)return;
+  document.querySelectorAll('.ft').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  cur=btn.dataset.c;
+  renderGrid(cur);
+});
+
+// FAQ
+function tF(btn){
+  const item=btn.closest('.fqi');
+  const isOpen=item.classList.contains('op');
+  document.querySelectorAll('.fqi.op').forEach(i=>i.classList.remove('op'));
+  if(!isOpen)item.classList.add('op');
+}
+
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');ro.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
