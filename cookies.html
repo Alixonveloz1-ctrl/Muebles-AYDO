@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Política de cookies y almacenamiento local de Arte y Diseños Obed."/>
+<title>Política de Cookies | Arte y Diseños Obed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+</head>
+<body>
+
+<main>
+  <header class="phead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> › <span>Cookies</span></nav>
+      <h1>Política de Cookies</h1>
+      <p class="para">Qué guardamos en tu navegador, para qué, y cómo puedes controlarlo.</p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <article class="legal">
+        <p class="meta">Última actualización: <b id="fecha"></b></p>
+
+        <h2>1. Qué usamos</h2>
+        <p>Esta página es sencilla y usa muy poco. No tenemos publicidad ni perfiles de usuario.
+          Lo que guardamos en tu navegador es lo siguiente:</p>
+        <table>
+          <tr><th>Nombre</th><th>Tipo</th><th>Para qué sirve</th><th>Duración</th></tr>
+          <tr><td><code>aydo_carrito_v1</code></td><td>Almacenamiento local · Necesaria</td>
+              <td>Recordar los muebles que agregaste al carrito para que no se pierdan al cambiar de página</td>
+              <td>Hasta que vacíes el carrito o borres los datos del navegador</td></tr>
+          <tr><td><code>aydo_cookies_v1</code></td><td>Almacenamiento local · Necesaria</td>
+              <td>Recordar tu decisión sobre este aviso, para no volver a mostrártelo</td>
+              <td>Hasta que borres los datos del navegador</td></tr>
+          <tr><td>Cookies de Google Maps</td><td>Terceros · Opcional</td>
+              <td>Mostrar el mapa de nuestra ubicación en la sección de contacto</td>
+              <td>Las define Google</td></tr>
+          <tr><td>Google Fonts</td><td>Terceros · Técnica</td>
+              <td>Cargar las tipografías del sitio</td><td>No instala cookies de seguimiento</td></tr>
+        </table>
+
+        <h2>2. Las necesarias y las opcionales</h2>
+        <p><strong>Necesarias:</strong> sin ellas el carrito no funciona. No sirven para rastrearte ni para
+          publicidad, y por eso no requieren tu consentimiento previo.</p>
+        <p><strong>Opcionales:</strong> el mapa de Google es contenido de un tercero que puede instalar sus
+          propias cookies. Por eso <strong>el mapa no se carga hasta que tú lo autorizas</strong>: mientras
+          tanto ves un recuadro con un botón para mostrarlo. Si prefieres no cargarlo, puedes abrir nuestra
+          ubicación directamente en la aplicación de mapas de tu teléfono.</p>
+
+        <h2>3. Cómo cambiar tu decisión</h2>
+        <p>Puedes cambiar en cualquier momento lo que autorizaste:</p>
+        <p id="botones"></p>
+        <p>También puedes borrar o bloquear el almacenamiento desde la configuración de tu navegador
+          (Chrome, Safari, Firefox o Edge, en la sección de privacidad y datos de sitios). Si lo borras,
+          el carrito se vaciará y el aviso volverá a aparecer.</p>
+
+        <h2>4. No hacemos seguimiento publicitario</h2>
+        <p>A la fecha de esta política, este sitio <strong>no usa Google Analytics, píxel de Facebook ni
+          herramientas de remarketing</strong>. Si en el futuro incorporamos alguna, actualizaremos esta
+          página y te pediremos autorización antes de activarla.</p>
+
+        <h2>5. Datos personales</h2>
+        <p>La información que se recolecte a través de estas tecnologías se trata conforme a nuestra
+          <a href="privacidad.html">Política de Tratamiento de Datos Personales</a> y a la Ley 1581 de 2012.</p>
+
+        <h2>Dudas</h2>
+        <p id="contactoBloque"></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script>
+iniciarPagina('');
+$('#fecha').textContent = NEGOCIO.actualizado;
+
+function pintarEstado(){
+  const e = estadoCookies();
+  const txt = e === 'todas' ? 'Ahora mismo <b>aceptas todas</b>, incluido el mapa de Google.'
+            : e === 'esenciales' ? 'Ahora mismo aceptas <b>solo las necesarias</b>.'
+            : 'Todavía no has elegido.';
+  $('#botones').innerHTML = txt +
+    '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">' +
+    '<button class="btn-solid" onclick="fijarCookies(\'todas\');pintarEstado()">Aceptar todas</button>' +
+    '<button class="btn-outline" onclick="fijarCookies(\'esenciales\');pintarEstado()">Solo las necesarias</button>' +
+    '<button class="btn-outline" onclick="borrarPreferencias()">Borrar mis preferencias y el carrito</button></div>';
+}
+function borrarPreferencias(){
+  try{ localStorage.removeItem(CLAVE_COOKIES); localStorage.removeItem(CLAVE_CARRITO); }catch(e){}
+  pintarContador();
+  pintarEstado();
+}
+pintarEstado();
+
+$('#contactoBloque').innerHTML =
+  'Escríbenos a <a href="mailto:' + esc(NEGOCIO.email) + '">' + esc(NEGOCIO.email) + '</a> o por WhatsApp al ' +
+  '<a href="' + wa('Hola, tengo una duda sobre la política de cookies.') + '" target="_blank" rel="noopener">' +
+  esc(NEGOCIO.tel) + '</a>.';
+</script>
+</body>
+</html>

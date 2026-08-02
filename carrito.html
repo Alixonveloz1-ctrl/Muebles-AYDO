@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<meta name="description" content="Tu carrito de compras en Arte y Diseños Obed."/>
+<title>Mi carrito | Arte y Diseños Obed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+</head>
+<body>
+
+<main>
+  <header class="phead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> › <span>Carrito</span></nav>
+      <h1>Mi carrito</h1>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap" id="contenido"></div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script>
+iniciarPagina('catalogo');
+
+function pintarCarrito(){
+  const lineas = lineasCarrito();
+
+  if(!lineas.length){
+    $('#contenido').innerHTML = `
+      <div class="empty">
+        <div class="big">🛒</div>
+        <p class="para">Tu carrito está vacío.</p>
+        <div style="margin-top:1.2rem"><a class="btn-solid" href="catalogo.html">Ver el catálogo</a></div>
+      </div>`;
+    return;
+  }
+
+  const sinPrecio = lineas.some(l => !(typeof l.prod.precio === 'number' && l.prod.precio > 0));
+  const total = totalCarrito();
+
+  const items = lineas.map(l => `
+    <div class="cart-item">
+      <a class="cart-thumb" href="producto.html?id=${l.prod.id}">
+        ${l.prod.foto ? `<img src="${esc(l.prod.foto)}" alt="${esc(l.prod.nombre)}"/>` : ''}
+      </a>
+      <div>
+        <a href="producto.html?id=${l.prod.id}"><div class="cart-it-name">${esc(l.prod.nombre)}</div></a>
+        <div class="cart-it-cat">${esc(catPorId(l.prod.cat).nombre)}</div>
+        <div class="cart-it-price">${l.prod.precio ? cop(l.prod.precio) + ' c/u' : 'Precio a cotizar'}</div>
+        <button class="cart-remove" onclick="quitarDelCarrito('${l.prod.id}');pintarCarrito()">Quitar</button>
+      </div>
+      <div style="text-align:right">
+        <div class="qty">
+          <button onclick="cambiarCantidad('${l.prod.id}', ${l.cant - 1});pintarCarrito()" aria-label="Quitar uno">−</button>
+          <span>${l.cant}</span>
+          <button onclick="cambiarCantidad('${l.prod.id}', ${l.cant + 1});pintarCarrito()" aria-label="Agregar uno">+</button>
+        </div>
+        ${l.prod.precio ? `<div class="cart-it-price" style="margin-top:.5rem">${cop(l.subtotal)}</div>` : ''}
+      </div>
+    </div>`).join('');
+
+  // Solo se puede pagar en línea si TODO tiene precio y la pasarela está activa.
+  const pagable = carritoPagable();
+  const accion = pagable
+    ? `<a class="btn-solid btn-block" href="checkout.html" style="margin-top:1rem">Continuar con la compra</a>`
+    : `<a class="btn-green btn-block" id="waPedido" target="_blank" rel="noopener"
+          style="margin-top:1rem">💬 Enviar pedido por WhatsApp</a>`;
+
+  const aviso = !PAGOS.activo
+    ? `<div class="note" style="margin-top:1rem">El pago en línea todavía no está activado.
+         Envíanos el pedido por WhatsApp y te confirmamos precio, tiempo de entrega y forma de pago.</div>`
+    : sinPrecio
+      ? `<div class="note" style="margin-top:1rem">Hay productos que se cotizan a la medida.
+           Envíanos el pedido por WhatsApp y te pasamos el valor exacto.</div>`
+      : '';
+
+  $('#contenido').innerHTML = `
+    <div class="cart-layout">
+      <div>${items}
+        <a class="btn-outline" href="catalogo.html" style="margin-top:.6rem">← Seguir viendo muebles</a>
+      </div>
+      <aside class="summary">
+        <h3>Resumen</h3>
+        <div class="srow"><span>Productos (${unidadesCarrito()})</span>
+          <span>${sinPrecio ? 'A cotizar' : cop(total)}</span></div>
+        <div class="srow"><span>Envío e instalación</span><span>Se cotiza según dirección</span></div>
+        <div class="srow total"><span>Total</span><span>${sinPrecio ? 'A cotizar' : cop(total)}</span></div>
+        ${accion}
+        ${aviso}
+        <p style="font-size:.7rem;color:var(--muted);line-height:1.6;margin-top:1rem">
+          Los precios están en pesos colombianos${PAGOS.ivaIncluido ? ' e incluyen IVA' : ''}.
+          El valor del envío y la instalación se confirma antes de que pagues.
+        </p>
+      </aside>
+    </div>`;
+
+  const btnWa = $('#waPedido');
+  if(btnWa) btnWa.href = wa(mensajePedido(lineas));
+}
+
+/** Arma el texto del pedido para enviarlo por WhatsApp. */
+function mensajePedido(lineas){
+  const detalle = lineas.map(l =>
+    `• ${l.cant} × ${l.prod.nombre}` + (l.prod.precio ? ` — ${cop(l.subtotal)}` : ' — (a cotizar)')
+  ).join('\n');
+  const total = totalCarrito();
+  const cierre = lineas.every(l => l.prod.precio) ? `\n\nTotal productos: ${cop(total)}` : '';
+  return `¡Hola ${NEGOCIO.nombre}! Quiero hacer este pedido:\n\n${detalle}${cierre}\n\n¿Me confirman disponibilidad, tiempo de entrega y valor del envío?`;
+}
+
+pintarCarrito();
+</script>
+</body>
+</html>

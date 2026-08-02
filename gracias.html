@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<meta name="description" content="Confirmación de pedido en Arte y Diseños Obed."/>
+<title>Pedido recibido | Arte y Diseños Obed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+</head>
+<body>
+
+<main>
+  <section class="sec">
+    <div class="wrap" style="max-width:760px">
+      <div class="legal" style="text-align:center">
+        <div style="font-size:3rem">✅</div>
+        <h1 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.9rem;font-weight:400;
+                   color:var(--brown);margin:.6rem 0">¡Recibimos tu pedido!</h1>
+        <p class="para" id="refTxt" style="margin-top:0"></p>
+
+        <div class="note" style="text-align:left;margin-top:1.6rem">
+          <b>Guarda este número.</b> Es tu referencia para consultas, garantía y cualquier reclamación.
+          Te confirmaremos por WhatsApp el valor del envío, la fecha exacta de entrega y —cuando el
+          mueble esté terminado— coordinaremos la instalación.
+        </div>
+
+        <div style="text-align:left;margin-top:1.6rem">
+          <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.15rem;font-weight:400;
+                     color:var(--brown);margin-bottom:.6rem">¿Qué sigue?</h2>
+          <ol style="margin-left:1.1rem;display:flex;flex-direction:column;gap:.45rem">
+            <li style="font-size:.85rem;line-height:1.7;color:#4A3B30">Te escribimos para confirmar medidas, tela y color.</li>
+            <li style="font-size:.85rem;line-height:1.7;color:#4A3B30">Te enviamos la cotización final por escrito, con precio total y fecha de entrega.</li>
+            <li style="font-size:.85rem;line-height:1.7;color:#4A3B30">Empezamos a fabricar cuando confirmes.</li>
+            <li style="font-size:.85rem;line-height:1.7;color:#4A3B30">Coordinamos entrega e instalación en la dirección que nos diste.</li>
+          </ol>
+        </div>
+
+        <div class="note" style="text-align:left;margin-top:1.4rem">
+          <b>Tus derechos como consumidor.</b> Tienes
+          <a href="garantia.html">garantía legal</a> por defectos de fabricación,
+          <a href="retracto.html">derecho de retracto</a> en las compras a distancia que aplican, y
+          <a href="retracto.html#reversion">reversión del pago</a> si pagaste con medios electrónicos y
+          algo sale mal. Puedes presentar una
+          <a href="pqrs.html">petición, queja o reclamo</a> en cualquier momento.
+        </div>
+
+        <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem">
+          <a class="btn-green" id="waLink" target="_blank" rel="noopener">💬 Escribirnos por WhatsApp</a>
+          <a class="btn-outline" href="catalogo.html">Seguir viendo el catálogo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script>
+iniciarPagina('catalogo');
+const ref = param('ref');
+$('#refTxt').innerHTML = ref
+  ? 'Tu número de pedido es <b style="color:var(--brown)">' + esc(ref) + '</b>.'
+  : 'En un momento te contactamos para confirmar los detalles.';
+$('#waLink').href = wa(ref ? 'Hola, consulto por mi pedido ' + ref + '.' : '¡Hola!');
+</script>
+</body>
+</html>

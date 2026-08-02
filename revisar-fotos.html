@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Revisar y organizar fotos | Herramienta interna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+</head>
+<body>
+
+<main>
+  <header class="phead">
+    <div class="wrap">
+      <div class="eyebrow">Herramienta interna · no aparece en el menú del sitio</div>
+      <h1>Revisar y organizar las fotos</h1>
+      <p class="para">Mira cada foto y dime qué es realmente. Al final te genero el archivo ya corregido
+        para que lo pegues en <code>assets/js/datos.js</code>. Tu avance se guarda solo en este navegador.</p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+
+      <div class="note warn">
+        <b>Por qué existe esta página.</b> El catálogo original tenía 84 fichas de producto pero solo
+        36 fotos distintas: la misma foto aparecía hasta 6 veces con nombres diferentes y en categorías
+        contradictorias (una misma imagen figuraba a la vez como closet, escritorio, tocador, espejo y
+        biblioteca). Por eso las camas salían en salas y al revés. Ya dejé <b>una foto = un producto</b>,
+        pero la categoría de cada una está <b>sin verificar</b>: tú eres quien sabe qué mueble es cada uno.
+      </div>
+
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1.5rem 0">
+        <button class="btn-solid" onclick="generar()">✅ Generar el archivo corregido</button>
+        <button class="btn-outline" onclick="marcarTodoVerificado()">Marcar todas como verificadas</button>
+        <button class="btn-outline" onclick="reiniciar()">Empezar de nuevo</button>
+        <span id="progreso" style="font-size:.8rem;color:var(--muted)"></span>
+      </div>
+
+      <div class="rev-grid" id="grid"></div>
+
+      <div id="salida" style="margin-top:2.5rem" hidden>
+        <h2 class="h2" style="font-size:1.35rem">Listo. Copia esto en <code>assets/js/datos.js</code></h2>
+        <p class="para">Reemplaza todo el bloque que empieza en <code>const PRODUCTOS = [</code> y termina
+          en <code>];</code> por el texto de abajo. Guarda el archivo y recarga la página: el catálogo
+          quedará organizado como lo indicaste.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0">
+          <button class="btn-solid" onclick="copiar()">📋 Copiar al portapapeles</button>
+          <button class="btn-outline" onclick="descargar()">⬇️ Descargar como archivo</button>
+        </div>
+        <textarea class="rev-out" id="codigo" readonly spellcheck="false"></textarea>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script>
+renderNav('');
+renderFooter();
+
+const CLAVE = 'aydo_revision_fotos_v1';
+
+/* Estado de trabajo: parte de PRODUCTOS y se guarda en el navegador. */
+let estado = cargar();
+
+function cargar(){
+  try{
+    const g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if(Array.isArray(g) && g.length === PRODUCTOS.length) return g;
+  }catch(e){}
+  return PRODUCTOS.map(p => ({...p}));
+}
+function guardar(){
+  try{ localStorage.setItem(CLAVE, JSON.stringify(estado)); }catch(e){}
+  actualizarProgreso();
+}
+function reiniciar(){
+  if(!confirm('¿Descartar los cambios y volver a empezar?')) return;
+  try{ localStorage.removeItem(CLAVE); }catch(e){}
+  estado = PRODUCTOS.map(p => ({...p}));
+  pintar();
+}
+function actualizarProgreso(){
+  const ok = estado.filter(p => p.verificado && !p.eliminar).length;
+  const borradas = estado.filter(p => p.eliminar).length;
+  $('#progreso').textContent =
+    `${ok} de ${estado.length} verificadas` + (borradas ? ` · ${borradas} marcadas para quitar` : '');
+}
+
+function opcionesCat(sel){
+  return CATEGORIAS.map(c =>
+    `<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.nombre)}</option>`).join('');
+}
+function opcionesSub(catId, sel){
+  const c = catPorId(catId);
+  if(!c) return '';
+  return c.subs.map(s =>
+    `<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.nombre)}</option>`).join('');
+}
+
+function pintar(){
+  $('#grid').innerHTML = estado.map((p,i) => `
+    <div class="rev-card" style="${p.eliminar?'opacity:.4':''}">
+      <div class="ph"><img src="${esc(p.foto)}" alt="Foto ${i+1}" loading="lazy"/></div>
+      <div class="bd">
+        <label>Foto ${i+1} · nombre</label>
+        <input value="${esc(p.nombre)}" oninput="cambiar(${i},'nombre',this.value)"/>
+        <label>¿Qué es? (categoría)</label>
+        <select onchange="cambiarCat(${i},this.value)">${opcionesCat(p.cat)}</select>
+        <label>Tipo específico</label>
+        <select onchange="cambiar(${i},'sub',this.value)">${opcionesSub(p.cat,p.sub)}</select>
+        <label style="display:flex;gap:.45rem;align-items:center;text-transform:none;letter-spacing:0;
+                      font-size:.75rem;color:var(--brown);margin-top:.5rem">
+          <input type="checkbox" style="width:auto;margin:0" ${p.verificado?'checked':''}
+                 onchange="cambiar(${i},'verificado',this.checked)"/> Ya la revisé y está correcta
+        </label>
+        <label style="display:flex;gap:.45rem;align-items:center;text-transform:none;letter-spacing:0;
+                      font-size:.75rem;color:var(--red);margin-top:.3rem">
+          <input type="checkbox" style="width:auto;margin:0" ${p.eliminar?'checked':''}
+                 onchange="cambiar(${i},'eliminar',this.checked)"/> Quitar esta foto del catálogo
+        </label>
+        <label style="margin-top:.5rem">Precio en pesos (opcional)</label>
+        <input type="number" min="0" step="1000" placeholder="Vacío = «a cotizar»"
+               value="${p.precio==null?'':p.precio}" oninput="cambiarPrecio(${i},this.value)"/>
+        <label style="display:flex;gap:.45rem;align-items:center;text-transform:none;letter-spacing:0;
+                      font-size:.75rem;color:var(--brown);margin-top:.3rem">
+          <input type="checkbox" style="width:auto;margin:0" ${p.destacado?'checked':''}
+                 onchange="cambiar(${i},'destacado',this.checked)"/> Mostrar en la página de inicio
+        </label>
+      </div>
+    </div>`).join('');
+  actualizarProgreso();
+}
+
+function cambiar(i, campo, valor){
+  estado[i][campo] = valor;
+  if(campo === 'eliminar') pintar();
+  guardar();
+}
+function cambiarPrecio(i, v){
+  const n = parseInt(v, 10);
+  estado[i].precio = (v === '' || isNaN(n) || n <= 0) ? null : n;
+  guardar();
+}
+function cambiarCat(i, catId){
+  estado[i].cat = catId;
+  estado[i].sub = catPorId(catId).subs[0].id;   // la subcategoría debe pertenecer a la categoría
+  pintar();
+  guardar();
+}
+function marcarTodoVerificado(){
+  estado.forEach(p => { if(!p.eliminar) p.verificado = true; });
+  pintar();
+  guardar();
+}
+
+/* ---- generar el código listo para pegar ---- */
+function idDesde(nombre, usados){
+  let base = nombre.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'producto';
+  let id = base, n = 2;
+  while(usados.has(id)){ id = base + '-' + (n++); }
+  usados.add(id);
+  return id;
+}
+
+function generar(){
+  const usados = new Set();
+  const vivos  = estado.filter(p => !p.eliminar);
+
+  // Se agrupa por categoría para que el archivo quede ordenado y fácil de leer.
+  let txt = 'const PRODUCTOS = [\n';
+  CATEGORIAS.forEach(c => {
+    const items = vivos.filter(p => p.cat === c.id);
+    if(!items.length) return;
+    txt += `  /* ---------------- ${c.nombre.toUpperCase()} ---------------- */\n`;
+    items.forEach(p => {
+      const id = idDesde(p.nombre, usados);
+      txt += `  {id:'${id}', nombre:${JSON.stringify(p.nombre)}, cat:'${p.cat}', sub:'${p.sub}',\n` +
+             `   precio:${p.precio == null ? 'null' : p.precio}` +
+             `${p.destacado ? ', destacado:true' : ''}, verificado:${!!p.verificado},\n` +
+             `   foto:'${p.foto}'},\n`;
+    });
+  });
+  txt += '];\n';
+
+  const quitadas = estado.filter(p => p.eliminar);
+  if(quitadas.length){
+    txt += '\n/* Fotos que marcaste para quitar del catálogo:\n' +
+           quitadas.map(p => '   ' + p.foto).join('\n') + '\n*/\n';
+  }
+
+  $('#codigo').value = txt;
+  $('#salida').hidden = false;
+  $('#salida').scrollIntoView({behavior:'smooth'});
+}
+
+function copiar(){
+  const t = $('#codigo');
+  t.select();
+  navigator.clipboard?.writeText(t.value).catch(()=>document.execCommand('copy'));
+  alert('Copiado. Ahora pégalo en assets/js/datos.js reemplazando el bloque const PRODUCTOS = [ ... ];');
+}
+function descargar(){
+  const blob = new Blob([$('#codigo').value], {type:'text/javascript;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'productos-corregidos.js';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+pintar();
+</script>
+</body>
+</html>

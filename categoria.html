@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Diseños disponibles por categoría en Arte y Diseños Obed. Muebles artesanales fabricados a la medida en Bogotá."/>
+<title>Categoría | Arte y Diseños Obed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+</head>
+<body>
+
+<main>
+  <header class="phead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta">
+        <a href="index.html">Inicio</a> › <a href="catalogo.html">Catálogo</a> › <span id="crumbCat"></span>
+      </nav>
+      <div class="eyebrow" id="eyebrow">Categoría</div>
+      <h1 id="titulo"></h1>
+      <p class="para" id="desc"></p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="filter-row" id="subs"></div>
+      <div class="prod-grid" id="grid"></div>
+      <div id="extra"></div>
+
+      <div style="margin-top:2.5rem;text-align:center">
+        <a class="btn-outline" href="catalogo.html">← Ver todas las categorías</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script>
+iniciarPagina('catalogo');
+
+const cat = catPorId(param('c'));
+if(!cat){ location.replace('catalogo.html'); }
+
+document.title = cat.nombre + ' | ' + NEGOCIO.nombre;
+$('#crumbCat').textContent = cat.nombre;
+$('#eyebrow').textContent  = 'Catálogo · ' + cat.nombre;
+$('#titulo').textContent   = cat.icono + ' ' + cat.nombre;
+$('#desc').textContent     = cat.desc + '. Todos se fabrican a la medida de tu espacio.';
+
+const productos = prodsDeCat(cat.id);
+
+// Solo se muestran los sub-filtros que realmente tienen productos.
+const subsConProductos = cat.subs.filter(s => productos.some(p => p.sub === s.id));
+$('#subs').innerHTML = subsConProductos.length > 1
+  ? `<button class="ftab on" data-sub="all">Todos (${productos.length})</button>` +
+    subsConProductos.map(s => {
+      const n = productos.filter(p => p.sub === s.id).length;
+      return `<button class="ftab" data-sub="${s.id}">${esc(s.nombre)} (${n})</button>`;
+    }).join('')
+  : '';
+
+function pintar(sub){
+  const lista = sub && sub !== 'all' ? productos.filter(p => p.sub === sub) : productos;
+  $('#grid').innerHTML = lista.length
+    ? lista.map(tarjetaProducto).join('')
+    : `<p class="para">Todavía no hay diseños publicados en esta subcategoría.</p>`;
+}
+pintar('all');
+
+$('#subs').addEventListener('click', e => {
+  const b = e.target.closest('.ftab');
+  if(!b) return;
+  $$('.ftab').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  pintar(b.dataset.sub);
+});
+
+$('#extra').innerHTML = bloqueSinFoto(cat.id) + `
+  <div class="note">
+    <b>Todos los muebles se fabrican a la medida.</b> Las fotos muestran diseños que ya hemos
+    fabricado; el tuyo se adapta a tus medidas, tela y color. Por ser madera y textiles naturales,
+    puede haber pequeñas variaciones de tono y veta, y una tolerancia de hasta 2 cm en las medidas
+    finales. Todo esto queda por escrito en tu cotización antes de que pagues.
+    <a href="terminos.html" style="color:var(--brown2);text-decoration:underline">Ver términos y condiciones</a>.
+  </div>`;
+</script>
+</body>
+</html>

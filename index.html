@@ -3,624 +3,180 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="description" content="Arte y Diseños Obed – Fábrica y punto de venta de muebles artesanales en Bogotá. Salas, comedores, camas, closets y más. ¡Cotiza ya!"/>
-<title>Arte y Diseños Obed | Muebles Artesanales · Bogotá</title>
+<meta name="description" content="Arte y Diseños Obed – Fábrica y punto de venta de muebles artesanales en Bogotá. Salas, comedores, camas, closets, oficina y complementos, fabricados a tu medida. ¡Cotiza gratis!"/>
+<meta name="theme-color" content="#3B2A1E"/>
+<!-- Cuando tengas dominio propio, añade aquí: <link rel="canonical" href="https://tudominio.com/"/> -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Arte y Diseños Obed | Muebles Artesanales · Bogotá"/>
+<meta property="og:description" content="Fábrica y punto de venta de muebles artesanales en Bogotá. Salas, comedores, habitaciones, closets y oficina, todo a la medida."/>
+<meta property="og:image" content="https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg"/>
+<title>Arte y Diseños Obed | Muebles Artesanales a la Medida · Bogotá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-:root{
-  --bg:#FAFAF8;--white:#fff;--border:#E8E3DC;
-  --brown:#3B2A1E;--brown2:#6B4C33;--brown3:#9C7A58;
-  --accent:#C9A87A;--accent2:#EAD9BE;
-  --muted:#8A7060;--text:#271C14;--green:#3E7052;
-}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{text-decoration:none;color:inherit}
-img{display:block;width:100%;height:100%;object-fit:cover}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
-
-/* ANNOUNCEMENT */
-.ann{background:var(--brown);color:rgba(255,255,255,.65);text-align:center;padding:.45rem 1rem;font-size:.72rem;letter-spacing:.04em}
-.ann b{color:var(--accent2)}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:900;background:rgba(250,250,248,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.85rem 5%;gap:1rem}
-.brand{display:flex;align-items:center;gap:.65rem;flex-shrink:0}
-.brand-mark{width:52px;height:52px;border-radius:8px;overflow:hidden;flex-shrink:0;background:white}
-.brand-text{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--brown);line-height:1.15}
-.brand-text small{display:block;font-family:'DM Sans',sans-serif;font-size:.58rem;font-weight:400;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.nav-menu{display:flex;gap:1.8rem;list-style:none}
-.nav-menu a{font-size:.8rem;font-weight:500;color:var(--muted);transition:color .2s}
-.nav-menu a:hover{color:var(--brown)}
-.nav-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
-.btn-wa{display:flex;align-items:center;gap:.4rem;background:var(--green);color:#fff;padding:.48rem 1rem;border-radius:2rem;font-size:.76rem;font-weight:600;transition:background .25s;white-space:nowrap}
-.btn-wa:hover{background:#2f5941}
-.ham{display:none;flex-direction:column;gap:5px;padding:.3rem}
-.ham span{display:block;width:22px;height:2px;background:var(--brown);border-radius:2px}
-
-/* HERO */
-#hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0}
-.hero-bg img{filter:brightness(.46)}
-.hero-veil{position:absolute;inset:0;background:linear-gradient(105deg,rgba(18,10,5,.82) 38%,rgba(18,10,5,.18))}
-.hero-body{position:relative;z-index:2;padding:5rem 8%;max-width:640px}
-.hero-pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(201,168,122,.38);background:rgba(201,168,122,.1);color:var(--accent2);padding:.3rem .9rem;border-radius:2rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.4rem;animation:up .8s .1s both}
-h1.hero-h1{font-family:'DM Serif Display',serif;font-size:clamp(2.5rem,5.5vw,4.4rem);color:#fff;line-height:1.08;font-weight:400;margin-bottom:1.2rem;animation:up .8s .25s both}
-h1.hero-h1 em{font-style:italic;color:var(--accent2)}
-.hero-sub{font-size:.92rem;color:rgba(255,255,255,.58);line-height:1.8;max-width:400px;margin-bottom:2rem;font-weight:300;animation:up .8s .38s both}
-.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;animation:up .8s .5s both}
-.btn-accent{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--brown);padding:.78rem 1.7rem;border-radius:2rem;font-size:.84rem;font-weight:600;transition:all .3s;box-shadow:0 4px 18px rgba(201,168,122,.35)}
-.btn-accent:hover{background:#d4b48a;transform:translateY(-2px)}
-.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;border:1.5px solid rgba(255,255,255,.32);color:#fff;padding:.78rem 1.7rem;border-radius:2rem;font-size:.84rem;font-weight:500;transition:all .3s}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.hero-down{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,.25);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;animation:up .8s .9s both;z-index:2}
-.hero-pip{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:bob 1.5s infinite}
-@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-
-/* TRUST */
-.trust{background:var(--white);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:center}
-.ti{display:flex;align-items:center;gap:.55rem;padding:.95rem 2rem;border-right:1px solid var(--border);font-size:.76rem;font-weight:500;color:var(--brown2)}
-.ti:last-child{border:none}
-
-/* SECTIONS */
-.sec{padding:5rem 5%}
-.eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brown3);margin-bottom:.5rem}
-.h2{font-family:'DM Serif Display',serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:400;color:var(--brown);line-height:1.18}
-.h2 em{font-style:italic;color:var(--brown3)}
-.para{font-size:.88rem;color:var(--muted);line-height:1.8;margin-top:.6rem}
-.btn-outline{display:inline-flex;align-items:center;gap:.45rem;border:1.5px solid var(--brown);color:var(--brown);padding:.6rem 1.5rem;border-radius:2rem;font-size:.8rem;font-weight:600;transition:all .3s}
-.btn-outline:hover{background:var(--brown);color:#fff}
-
-/* COLLECTIONS */
-#colecciones{background:var(--white)}
-.col-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem}
-.col-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:270px 230px;gap:.75rem}
-.col-card{border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
-.col-card:first-child{grid-column:1/3}
-.col-card img{transition:transform .6s ease}
-.col-card:hover img{transform:scale(1.05)}
-.col-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,10,4,.68) 0%,transparent 52%)}
-.col-info{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:1.2rem 1.4rem;display:flex;align-items:flex-end;justify-content:space-between}
-.col-name{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff}
-.col-btn{display:inline-flex;align-items:center;gap:.3rem;background:#fff;color:var(--brown);padding:.3rem .85rem;border-radius:2rem;font-size:.68rem;font-weight:600;white-space:nowrap;transition:all .25s}
-.col-card:hover .col-btn{background:var(--accent)}
-
-/* PRODUCTS */
-#productos{background:#F4F1ED;padding:5rem 0}
-.prod-top{text-align:center;padding:0 5% 2rem}
-.prod-top .para{max-width:520px;margin:0 auto}
-.filter-row{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;padding:0 5%;margin-bottom:2rem}
-.ftab{padding:.4rem 1rem;border-radius:2rem;border:1.5px solid var(--border);font-size:.75rem;font-weight:500;color:var(--muted);background:var(--white);transition:all .22s}
-.ftab:hover,.ftab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
-.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.1rem;padding:0 5%}
-.pc{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:all .3s}
-.pc:hover{box-shadow:0 12px 38px rgba(59,42,30,.12);transform:translateY(-4px)}
-.pc-img{height:188px;overflow:hidden;position:relative;background:linear-gradient(135deg,#EDE0CE,#D4C5B0)}
-.pc-img img{transition:transform .5s;width:100%;height:100%;object-fit:cover}
-.pc:hover .pc-img img{transform:scale(1.06)}
-/* placeholder for missing images */
-.pc-img.no-photo{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem}
-.pc-img.no-photo::before{content:'🛋️';font-size:2.5rem}
-.pc-img.no-photo span{font-size:.7rem;color:var(--brown3);font-weight:500}
-.tag{position:absolute;top:.55rem;left:.55rem;padding:.18rem .6rem;border-radius:2rem;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.t-sala{background:#FDE8D0;color:#8B4513}
-.t-sofa{background:#FFE4E1;color:#A0522D}
-.t-comedor{background:#DCF0EE;color:#2A7A68}
-.t-cama{background:#EDE0F8;color:#6A0DAD}
-.t-camat{background:#F8BBD9;color:#880E4F}
-.t-closet{background:#E0F0E4;color:#2A6B35}
-.t-esc{background:#FFF0E0;color:#D45000}
-.t-silla{background:#FEFACC;color:#7A6800}
-.t-barra{background:#FCE4EC;color:#C2185B}
-.t-puff{background:#E3F2FD;color:#1565C0}
-.t-mesa{background:#F3E5F5;color:#7B1FA2}
-.t-noche{background:#E8EAF6;color:#283593}
-.t-toc{background:#E0F7FA;color:#00695C}
-.t-centro{background:#F1F8E9;color:#33691E}
-.t-bib{background:#FBE9E7;color:#BF360C}
-.heart{position:absolute;top:.55rem;right:.55rem;width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.88rem;border:1px solid var(--border);cursor:pointer;transition:all .2s}
-.heart:hover,.heart.on{background:var(--accent);border-color:var(--accent)}
-.pc-body{padding:.88rem 1rem 1rem}
-.pc-name{font-size:.82rem;font-weight:600;color:var(--brown);line-height:1.3;margin-bottom:.12rem}
-.pc-cat{font-size:.65rem;color:var(--muted);margin-bottom:.6rem}
-.pc-foot{display:flex;align-items:center;justify-content:space-between}
-.cot{display:inline-flex;align-items:center;gap:.3rem;background:var(--brown);color:#fff;padding:.38rem .88rem;border-radius:2rem;font-size:.68rem;font-weight:600;transition:all .25s}
-.cot:hover{background:var(--green)}
-.more-wrap{text-align:center;margin-top:1.8rem;padding:0 5%}
-
-/* ABOUT */
-#nosotros{background:var(--white);display:grid;grid-template-columns:1fr 1fr;min-height:500px}
-.about-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.6rem;padding:2.5rem 2rem 2.5rem 5%}
-.aimg{border-radius:12px;overflow:hidden;background:#EDE0CE}
-.aimg img{width:100%;height:100%;object-fit:cover}
-.aimg:first-child{grid-column:1/-1;border-radius:14px}
-.about-txt{padding:3.5rem 5% 3.5rem 3rem;display:flex;flex-direction:column;justify-content:center}
-.about-pts{display:flex;flex-direction:column;gap:.7rem;margin-top:1.6rem}
-.apt{display:flex;align-items:flex-start;gap:.8rem;background:var(--bg);border-radius:10px;padding:.8rem 1rem}
-.aico{font-size:1.15rem;flex-shrink:0;margin-top:.05rem}
-.apt strong{display:block;font-size:.78rem;font-weight:600;color:var(--brown);margin-bottom:.15rem}
-.apt p{font-size:.74rem;color:var(--muted);line-height:1.5}
-
-/* OFFER */
-.offer{background:var(--bg);padding:3.5rem 5%;text-align:center;border-top:1px solid var(--border)}
-.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.8rem;max-width:680px;margin-left:auto;margin-right:auto}
-.oi{display:flex;flex-direction:column;align-items:center;gap:.55rem}
-.oi-ico{width:50px;height:50px;border-radius:50%;background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
-.oi strong{font-size:.8rem;font-weight:600;color:var(--brown)}
-.oi p{font-size:.73rem;color:var(--muted);line-height:1.5}
-
-/* TESTIMONIALS */
-#testimonios{background:var(--white);padding:5rem 5%}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2rem}
-.tc{background:var(--bg);border-radius:14px;padding:1.4rem;border:1px solid var(--border)}
-.tc-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
-.tc-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:var(--brown)}
-.tc-name{font-size:.8rem;font-weight:600;color:var(--brown)}
-.tc-stars{color:#F4A340;font-size:.72rem;margin-top:.1rem}
-.tc-text{font-size:.79rem;color:var(--muted);line-height:1.65}
-
-/* FAQ */
-#faq{background:var(--bg);padding:5rem 5%}
-.faq-wrap{max-width:780px;margin:2rem auto 0}
-.fitem{border-bottom:1px solid var(--border)}
-.fq{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1rem 0;font-size:.88rem;font-weight:600;color:var(--brown);text-align:left;gap:1rem;cursor:pointer;transition:color .2s}
-.fq:hover{color:var(--brown3)}
-.fi{font-size:1rem;color:var(--brown3);flex-shrink:0;transition:transform .3s}
-.fa{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.fa p{font-size:.84rem;color:var(--muted);line-height:1.7;padding-bottom:1rem}
-.fitem.open .fi{transform:rotate(45deg)}
-.fitem.open .fa{max-height:180px}
-
-/* CTA BAND */
-.cta-band{position:relative;min-height:300px;display:flex;align-items:center;overflow:hidden}
-.cta-bg{position:absolute;inset:0}
-.cta-bg img{filter:brightness(.38)}
-.cta-veil{position:absolute;inset:0;background:linear-gradient(105deg,rgba(20,10,4,.8),rgba(20,10,4,.28))}
-.cta-body{position:relative;z-index:2;padding:4rem 8%;max-width:580px}
-.cta-body h2{font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);color:#fff;line-height:1.2;margin-bottom:.7rem;font-weight:400}
-.cta-body p{color:rgba(255,255,255,.58);font-size:.88rem;line-height:1.75;margin-bottom:1.6rem}
-
-/* CONTACT */
-#contacto{background:var(--white);display:grid;grid-template-columns:1fr 1fr}
-.contact-l{padding:4.5rem 4% 4.5rem 5%}
-.clist{display:flex;flex-direction:column;gap:.65rem;margin:1.6rem 0}
-.ci{display:flex;align-items:center;gap:.85rem;background:var(--bg);border-radius:10px;padding:.82rem 1rem;border:1px solid var(--border);transition:box-shadow .2s}
-.ci:hover{box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.ci-ico{width:34px;height:34px;border-radius:8px;background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
-.ci-txt strong{display:block;font-size:.63rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.12rem}
-.ci-txt a,.ci-txt span{font-size:.83rem;font-weight:500;color:var(--brown)}
-.ci-txt a:hover{color:var(--green)}
-.soc-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.3rem}
-.soc{display:inline-flex;align-items:center;gap:.35rem;border:1.5px solid var(--border);padding:.34rem .85rem;border-radius:2rem;font-size:.68rem;font-weight:500;color:var(--brown2);transition:all .22s}
-.soc:hover{border-color:var(--brown);color:var(--brown)}
-.contact-r{min-height:480px}
-.contact-r iframe{width:100%;height:100%;border:none}
-
-/* FOOTER */
-footer{background:var(--brown);color:rgba(255,255,255,.48)}
-.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;padding:3rem 5% 2rem;border-bottom:1px solid rgba(255,255,255,.08)}
-.ft-brand{font-family:'DM Serif Display',serif;font-size:1.2rem;color:#fff;margin-bottom:.5rem}
-.ft-brand-p{font-size:.76rem;line-height:1.7;max-width:200px}
-.ft-col h4{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:.9rem}
-.ft-col a{display:block;font-size:.76rem;margin-bottom:.42rem;color:rgba(255,255,255,.38);transition:color .2s}
-.ft-col a:hover{color:var(--accent2)}
-.ft-bot{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5%;font-size:.68rem;flex-wrap:wrap;gap:.5rem}
-.ft-bot span{color:rgba(255,255,255,.2)}
-
-/* WA FLOAT */
-.wa{position:fixed;bottom:1.8rem;right:1.8rem;z-index:800;width:50px;height:50px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s;animation:wap 2.5s infinite}
-.wa:hover{transform:scale(1.1)}
-@keyframes wap{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,.65)}}
-
-/* MOBILE */
-.mob{display:none;position:fixed;top:0;right:0;bottom:0;width:270px;background:#fff;z-index:950;padding:4.5rem 1.8rem 2rem;box-shadow:-4px 0 28px rgba(0,0,0,.12);flex-direction:column;transform:translateX(110%);transition:transform .35s}
-.mob.open{transform:translateX(0)}
-.mob a{display:block;font-size:.9rem;font-weight:500;color:var(--brown);padding:.75rem 0;border-bottom:1px solid var(--border)}
-.mob a:last-child{border:none}
-.mob-x{position:absolute;top:1.1rem;right:1.1rem;font-size:1.3rem;color:var(--brown);cursor:pointer}
-.mob-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:940}
-.mob-ov.show{display:block}
-
-/* REVEAL */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.rv.on{opacity:1;transform:translateY(0)}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-
-/* RESPONSIVE */
-@media(max-width:1024px){
-  .col-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
-  .col-card:first-child{grid-column:1/-1}
-  #nosotros{grid-template-columns:1fr}
-  .about-imgs{padding:2rem 5%;grid-template-rows:190px 170px}
-  .about-txt{padding:2rem 5% 3rem}
-  #contacto{grid-template-columns:1fr}
-  .contact-r{min-height:300px}
-  .ft-top{grid-template-columns:1fr 1fr;gap:1.5rem}
-  .tgrid{grid-template-columns:1fr 1fr}
-  .offer-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:768px){
-  .nav-menu,.btn-wa{display:none}
-  .ham{display:flex}
-  .mob{display:flex}
-  .ti{flex:1 1 130px;border:none;border-bottom:1px solid var(--border)}
-  .col-grid{grid-template-columns:1fr;grid-template-rows:auto}
-  .col-card:first-child{grid-column:auto}
-  .col-card{height:200px}
-  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-  .tgrid{grid-template-columns:1fr}
-  .offer-grid{grid-template-columns:1fr}
-  .ft-top{grid-template-columns:1fr}
-  .ft-bot{flex-direction:column;text-align:center}
-  .sec{padding:3.5rem 5%}
-  #productos{padding:3.5rem 0}
-}
-</style>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
 </head>
 <body>
 
-<a class="wa" href="https://wa.me/573204071290" target="_blank">💬</a>
-<div class="mob-ov" id="ov" onclick="closeMob()"></div>
-<div class="mob" id="mob">
-  <button class="mob-x" onclick="closeMob()">✕</button>
-  <a href="#hero" onclick="closeMob()">Inicio</a>
-  <a href="#colecciones" onclick="closeMob()">Colecciones</a>
-  <a href="#productos" onclick="closeMob()">Catálogo</a>
-  <a href="#nosotros" onclick="closeMob()">Nosotros</a>
-  <a href="#contacto" onclick="closeMob()">Contacto</a>
-  <a href="https://wa.me/573204071290" target="_blank" style="color:var(--green);font-weight:700">💬 Cotizar ahora</a>
-</div>
-
-<div class="ann">🏭 <b>Somos fábrica y punto de venta</b> · Bogotá, Colombia · <b>+57 320 407 1290</b></div>
-
-<nav>
-  <a href="#hero" class="brand">
-    <div class="brand-mark"><img src="https://i.ibb.co/35DTGNmR/IMG-8709.jpg" alt="AYDO Logo" style="width:100%;height:100%;object-fit:contain;padding:4px"/></div>
-    <div class="brand-text">Arte y Diseños Obed<small>Muebles Artesanales · Bogotá</small></div>
-  </a>
-  <ul class="nav-menu">
-    <li><a href="#hero">Inicio</a></li>
-    <li><a href="#colecciones">Colecciones</a></li>
-    <li><a href="#productos">Catálogo</a></li>
-    <li><a href="#nosotros">Nosotros</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="https://wa.me/573204071290" target="_blank" class="btn-wa">💬 Cotizar ahora</a>
-    <button class="ham" onclick="openMob()"><span></span><span></span><span></span></button>
-  </div>
-</nav>
+<main>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"><img src="https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg" alt="Arte y Diseños Obed" loading="eager"/></div>
+  <div class="hero-bg">
+    <img src="https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg" alt="Muebles artesanales de Arte y Diseños Obed" fetchpriority="high"/>
+  </div>
   <div class="hero-veil"></div>
   <div class="hero-body">
-    <div class="hero-pill">🏭 Fábrica & Punto de Venta · Bogotá</div>
+    <div class="hero-pill">🏭 Fábrica &amp; Punto de Venta · Bogotá</div>
     <h1 class="hero-h1">Encuentra el mueble <em>perfecto</em> para completar tu hogar</h1>
-    <p class="hero-sub">Fabricamos muebles artesanales únicos en Bogotá. Más de 15 años creando salas, comedores, camas, closets y más — todo a tu medida.</p>
+    <p class="hero-sub">Fabricamos muebles artesanales únicos en Bogotá. Más de 15 años creando
+       salas, comedores, camas, closets y más — todo a tu medida.</p>
     <div class="hero-btns">
-      <a href="#productos" class="btn-accent">Ver catálogo completo</a>
-      <a href="https://wa.me/573204071290" target="_blank" class="btn-ghost">💬 Cotizar gratis</a>
+      <a href="catalogo.html" class="btn-accent">Ver catálogo por categorías</a>
+      <a id="heroWa" target="_blank" rel="noopener" class="btn-ghost">💬 Cotizar gratis</a>
     </div>
   </div>
-  <div class="hero-down"><span>Explorar</span><div class="hero-pip"></div></div>
 </section>
 
-<!-- TRUST -->
+<!-- CONFIANZA -->
 <div class="trust">
   <div class="ti">🏭 Fabricación propia</div>
   <div class="ti">📐 Diseños a medida</div>
   <div class="ti">✅ 15+ años de experiencia</div>
-  <div class="ti">💬 Cotización gratuita</div>
+  <div class="ti">🛡️ Garantía legal de 12 meses</div>
   <div class="ti">🚚 Entrega en Bogotá</div>
 </div>
 
-<!-- COLECCIONES -->
-<section id="colecciones" class="sec">
-  <div class="col-top">
-    <div class="rv">
-      <div class="eyebrow">Nuestras colecciones</div>
-      <h2 class="h2">Muebles <em>recomendados</em><br>para cada espacio</h2>
+<!-- CATEGORÍAS -->
+<section id="categorias" class="sec" style="background:var(--white)">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem">
+      <div class="rv">
+        <div class="eyebrow">Nuestro catálogo</div>
+        <h2 class="h2">Muebles para <em>cada espacio</em><br>de tu casa</h2>
+        <p class="para">Entra a la categoría que necesitas y verás todos los diseños de ese tipo.</p>
+      </div>
+      <a href="catalogo.html" class="btn-outline rv">Ver todas las categorías →</a>
     </div>
-    <a href="#productos" class="btn-outline rv">Ver todo el catálogo →</a>
-  </div>
-  <div class="col-grid">
-    <div class="col-card rv"><img src="https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg" alt="Salas"/><div class="col-info"><span class="col-name">Salas y Sofás</span><a href="#productos" class="col-btn">Ver →</a></div></div>
-    <div class="col-card rv d1"><img src="https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg" alt="Comedores"/><div class="col-info"><span class="col-name">Comedores</span><a href="#productos" class="col-btn">Ver →</a></div></div>
-    <div class="col-card rv d2"><img src="https://i.ibb.co/bjL1hYwK/IMG-20250710-WA0013.jpg" alt="Entretenimiento"/><div class="col-info"><span class="col-name">Centro Entretenimiento</span><a href="#productos" class="col-btn">Ver →</a></div></div>
-    <div class="col-card rv d1"><img src="https://i.ibb.co/SXRC3MMM/IMG-20250427-WA0139.jpg" alt="Camas"/><div class="col-info"><span class="col-name">Habitaciones</span><a href="#productos" class="col-btn">Ver →</a></div></div>
-    <div class="col-card rv d2"><img src="https://i.ibb.co/j9H2Fnvq/970965ee06b1ca729e92b6de6d2ca5bf.jpg" alt="Escritorios"/><div class="col-info"><span class="col-name">Escritorios y Oficina</span><a href="#productos" class="col-btn">Ver →</a></div></div>
+    <div class="cat-grid" id="cats"></div>
   </div>
 </section>
 
-<!-- CATÁLOGO -->
-<section id="productos">
-  <div class="prod-top rv">
-    <div class="eyebrow">Catálogo completo</div>
-    <h2 class="h2">Nuestra <em>colección</em> de muebles</h2>
-    <p class="para">Fabricados en Bogotá, todos a tu medida. Haz clic en Cotizar y te respondemos en minutos.</p>
-  </div>
-  <div class="filter-row" id="filters">
-    <button class="ftab on" data-cat="all">Todos</button>
-    <button class="ftab" data-cat="sala">Salas</button>
-    <button class="ftab" data-cat="sofa">Sofás</button>
-    <button class="ftab" data-cat="comedor">Comedores</button>
-    <button class="ftab" data-cat="cama">Camas</button>
-    <button class="ftab" data-cat="camat">C. Tapizadas</button>
-    <button class="ftab" data-cat="closet">Closets</button>
-    <button class="ftab" data-cat="esc">Escritorios</button>
-    <button class="ftab" data-cat="silla">Sillas</button>
-    <button class="ftab" data-cat="barra">S. Barra</button>
-    <button class="ftab" data-cat="puff">Puffs</button>
-    <button class="ftab" data-cat="mesa">M. Centro</button>
-    <button class="ftab" data-cat="noche">M. Noche</button>
-    <button class="ftab" data-cat="toc">Tocadores</button>
-    <button class="ftab" data-cat="centro">C. Entret.</button>
-    <button class="ftab" data-cat="bib">Bibliotecas</button>
-  </div>
-  <div class="prod-grid" id="grid">
-
-<!-- SALAS -->
-<div class="pc" data-cat="sala"><div class="pc-img"><img src="https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg" alt="Sala Modular"/><span class="tag t-sala">Sala</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sala Modular</div><div class="pc-cat">Sala de estar</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Sala%20Modular." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sala"><div class="pc-img"><img src="https://i.ibb.co/yc5cpFG3/IMG-20250427-WA0190.jpg" alt="Sala L Multifuncional"/><span class="tag t-sala">Sala</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sala L Multifuncional</div><div class="pc-cat">Sala de estar</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Sala%20L%20Multifuncional." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sala"><div class="pc-img"><img src="https://i.ibb.co/bgTSkkGq/IMG-20250427-WA0136.jpg" alt="Sala Nube 1"/><span class="tag t-sala">Sala</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sala Nube 1</div><div class="pc-cat">Sala de estar</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Sala%20Nube%201." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sala"><div class="pc-img"><img src="https://i.ibb.co/F4Lq5XBm/bc18affeb98caf85cebb76ca8cf67dc5.jpg" alt="Sala Nube 2"/><span class="tag t-sala">Sala</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sala Nube 2</div><div class="pc-cat">Sala de estar</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Sala%20Nube%202." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sala"><div class="pc-img"><img src="https://i.ibb.co/5gNybkKs/IMG-20250427-WA0128.jpg" alt="Sala Cubo"/><span class="tag t-sala">Sala</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sala Cubo</div><div class="pc-cat">Sala de estar</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Sala%20Cubo." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sala"><div class="pc-img"><img src="https://i.ibb.co/R4ZYbQpD/IMG-20250427-WA0226.jpg" alt="Sala L Modular"/><span class="tag t-sala">Sala</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sala L Modular</div><div class="pc-cat">Sala de estar</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Sala%20L%20Modular." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- SOFÁS -->
-<div class="pc" data-cat="sofa"><div class="pc-img"><img src="https://i.ibb.co/pvJ38Jpq/IMG-20250427-WA0008.jpg" alt="Sofá Curvo"/><span class="tag t-sofa">Sofá</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sofá Curvo Diseño Especial</div><div class="pc-cat">Sofás</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Sof%C3%A1%20Curvo." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sofa"><div class="pc-img"><img src="https://i.ibb.co/DPmWGk99/IMG-20250426-WA0170.jpg" alt="Sofá Cama Pestaña"/><span class="tag t-sofa">Sofá</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sofá Cama Pestaña</div><div class="pc-cat">Sofás</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Sof%C3%A1%20Cama%20Pesta%C3%B1a." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sofa"><div class="pc-img"><img src="https://i.ibb.co/zhzTDqpR/IMG-20250430-WA0007.jpg" alt="Sofá Encanto"/><span class="tag t-sofa">Sofá</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sofá Encanto</div><div class="pc-cat">Sofás</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Sof%C3%A1%20Encanto." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sofa"><div class="pc-img"><img src="https://i.ibb.co/wmfjZhF/IMG-20250426-WA0169.jpg" alt="Sofá Luna"/><span class="tag t-sofa">Sofá</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sofá Luna</div><div class="pc-cat">Sofás</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Sof%C3%A1%20Luna." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sofa"><div class="pc-img"><img src="https://i.ibb.co/Ldg0gQBC/IMG-20250711-WA0080.jpg" alt="Sofá Zenith"/><span class="tag t-sofa">Sofá</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sofá Zenith</div><div class="pc-cat">Sofás</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Sof%C3%A1%20Zenith." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="sofa"><div class="pc-img"><img src="https://i.ibb.co/zTJhxh23/IMG-20250430-WA0008.jpg" alt="Sofá Cama Alistonado"/><span class="tag t-sofa">Sofá</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sofá Cama Alistonado</div><div class="pc-cat">Sofás</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Sof%C3%A1%20Cama%20Alistonado." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- COMEDORES -->
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/vCXJDCNm/IMG-20250427-WA0140.jpg" alt="Comedor Rombo Marmolizado"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Rombo Marmolizado</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Rombo%20Marmolizado." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/hF8wdTby/IMG-20250427-WA0138.jpg" alt="Comedor Alistonado"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Alistonado</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Alistonado." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/v4Tx8tF8/IMG-20250426-WA0167.jpg" alt="Comedor Silla Oso Rayado"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Silla Oso Rayado</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Silla%20Oso%20Rayado." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/CpwwGgzN/IMG-20250426-WA0009.jpg" alt="Comedor Doble Base"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Doble Base</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Doble%20Base." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg" alt="Comedor Punta Diamante"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Punta Diamante</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Punta%20Diamante." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/GvFvDxZ4/IMG-20250426-WA0041.jpg" alt="Comedor Silla Oso"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Silla Oso</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Silla%20Oso." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/SXRC3MMM/IMG-20250427-WA0139.jpg" alt="Comedor Sillas Caracol"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Sillas Caracol</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Sillas%20Caracol." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/zWGjCLpb/IMG-20250711-WA0012.jpg" alt="Comedor Tapa Barril"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Tapa Barril</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Tapa%20Barril." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="comedor"><div class="pc-img"><img src="https://i.ibb.co/v4Tx8tF8/IMG-20250426-WA0167.jpg" alt="Comedor Natural"/><span class="tag t-comedor">Comedor</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Comedor Natural</div><div class="pc-cat">Comedores</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Comedor%20Natural." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- CAMAS -->
-<div class="pc" data-cat="cama"><div class="pc-img"><img src="https://i.ibb.co/Mkrk1WbY/76ac65f9c91f4f78bf65d89db3a90275.jpg" alt="Cama Natural"/><span class="tag t-cama">Cama</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Cama Natural</div><div class="pc-cat">Camas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Natural." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="cama"><div class="pc-img"><img src="https://i.ibb.co/Lz9xk75d/666af22b09b2cc488d2551db6e148d9b.jpg" alt="Cama Especial Marmoleada"/><span class="tag t-cama">Cama</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Cama Especial Marmoleada</div><div class="pc-cat">Camas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Especial%20Marmoleada." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="cama"><div class="pc-img"><img src="https://i.ibb.co/QFFgmys9/95fdce05df443b6b35890444e5c03039.jpg" alt="Cama Aliston + Bastidores"/><span class="tag t-cama">Cama</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Cama Aliston + Bastidores</div><div class="pc-cat">Camas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Aliston%20%2B%20Bastidores." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="cama"><div class="pc-img"><img src="https://i.ibb.co/YBTk1TrS/3cab95c195e47d79f8920073247afbb6.jpg" alt="Cama Especial Elegan"/><span class="tag t-cama">Cama</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Cama Especial Elegan</div><div class="pc-cat">Camas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Especial%20Elegan." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="cama"><div class="pc-img"><img src="https://i.ibb.co/W46zGf9X/dc6b39db31ee0b6b1d853750953c77f4.jpg" alt="Cama Bast + Lis Caramelo"/><span class="tag t-cama">Cama</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Cama Bast + Lis Caramelo</div><div class="pc-cat">Camas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Caramelo." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="cama"><div class="pc-img"><img src="https://i.ibb.co/N24gxG9s/IMG-20250725-WA0011.jpg" alt="Cama Aliston"/><span class="tag t-cama">Cama</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Cama Aliston</div><div class="pc-cat">Camas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Aliston." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- CAMAS TAPIZADAS -->
-<div class="pc" data-cat="camat"><div class="pc-img"><img src="https://i.ibb.co/rRPQ90Fw/2e83d513f2d63677787cfc885168d8ac.jpg" alt="Cama Chocolatina"/><span class="tag t-camat">C.Tap.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Cama Chocolatina</div><div class="pc-cat">Camas Tapizadas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Chocolatina." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="camat"><div class="pc-img"><img src="https://i.ibb.co/1GF2Vymg/2bd424addce72301914256afaf82b4eb.jpg" alt="Diseño Alistonado Tapizado"/><span class="tag t-camat">C.Tap.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Diseño Alistonado Tapizado</div><div class="pc-cat">Camas Tapizadas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Alistonada%20Tapizada." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="camat"><div class="pc-img"><img src="https://i.ibb.co/d43WMWwC/c2c5e93166261a2cc7a093d1e7ac8f4e.jpg" alt="Alistonado Inverso"/><span class="tag t-camat">C.Tap.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Alistonado Inverso</div><div class="pc-cat">Camas Tapizadas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Alistonado%20Inverso." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="camat"><div class="pc-img"><img src="https://i.ibb.co/PZfyKPY7/edbf4d59052c87a22db25e5df7487543.jpg" alt="Base Cama Baúl Abanico"/><span class="tag t-camat">C.Tap.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Base Cama Baúl Abanico</div><div class="pc-cat">Camas Tapizadas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Base%20Cama%20Ba%C3%BAl." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="camat"><div class="pc-img"><img src="https://i.ibb.co/rGgrj1qZ/cdcc6c243b329c53badc501c147a041d.jpg" alt="Diseño Estil"/><span class="tag t-camat">C.Tap.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Diseño Estil</div><div class="pc-cat">Camas Tapizadas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Cama%20Dise%C3%B1o%20Estil." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- CLOSETS -->
-<div class="pc" data-cat="closet"><div class="pc-img"><img src="https://i.ibb.co/B533Z9Qw/a243ff2b03728584178dcb0bbdfa03e9.jpg" alt="Closet 1"/><span class="tag t-closet">Closet</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Closet Diseño 1</div><div class="pc-cat">Closets</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Closet%201." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="closet"><div class="pc-img"><img src="https://i.ibb.co/q8NcBf7/e10953ef2e8564912263f5caa421be5f.jpg" alt="Closet 2"/><span class="tag t-closet">Closet</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Closet Diseño 2</div><div class="pc-cat">Closets</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Closet%202." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="closet"><div class="pc-img"><img src="https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg" alt="Closet 3"/><span class="tag t-closet">Closet</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Closet Diseño 3</div><div class="pc-cat">Closets</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Closet%203." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="closet"><div class="pc-img"><img src="https://i.ibb.co/B533Z9Qw/a243ff2b03728584178dcb0bbdfa03e9.jpg" alt="Closet 4"/><span class="tag t-closet">Closet</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Closet Diseño 4</div><div class="pc-cat">Closets</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Closet%204." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="closet"><div class="pc-img"><img src="https://i.ibb.co/q8NcBf7/e10953ef2e8564912263f5caa421be5f.jpg" alt="Closet 5"/><span class="tag t-closet">Closet</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Closet Diseño 5</div><div class="pc-cat">Closets</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Closet%205." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="closet"><div class="pc-img"><img src="https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg" alt="Closet 6"/><span class="tag t-closet">Closet</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Closet Diseño 6</div><div class="pc-cat">Closets</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Closet%206." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- ESCRITORIOS -->
-<div class="pc" data-cat="esc"><div class="pc-img"><img src="https://i.ibb.co/j9H2Fnvq/970965ee06b1ca729e92b6de6d2ca5bf.jpg" alt="Escritorio Alistonado"/><span class="tag t-esc">Escritorio</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Escritorio Alistonado</div><div class="pc-cat">Escritorios</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Escritorio%20Alistonado." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="esc"><div class="pc-img"><img src="https://i.ibb.co/B533Z9Qw/a243ff2b03728584178dcb0bbdfa03e9.jpg" alt="Escritorio Multifuncional"/><span class="tag t-esc">Escritorio</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Escritorio Multifuncional</div><div class="pc-cat">Escritorios</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Escritorio%20Multifuncional." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="esc"><div class="pc-img"><img src="https://i.ibb.co/PZfyKPY7/edbf4d59052c87a22db25e5df7487543.jpg" alt="Diseño Industrial"/><span class="tag t-esc">Escritorio</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Escritorio Diseño Industrial</div><div class="pc-cat">Escritorios</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Escritorio%20Industrial." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="esc"><div class="pc-img"><img src="https://i.ibb.co/q8NcBf7/e10953ef2e8564912263f5caa421be5f.jpg" alt="Escritorio Flotante"/><span class="tag t-esc">Escritorio</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Escritorio Flotante</div><div class="pc-cat">Escritorios</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Escritorio%20Flotante." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="esc"><div class="pc-img"><img src="https://i.ibb.co/rRPQ90Fw/2e83d513f2d63677787cfc885168d8ac.jpg" alt="Escritorio Tocador"/><span class="tag t-esc">Escritorio</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Escritorio Tocador</div><div class="pc-cat">Escritorios</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Escritorio%20Tocador." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="esc"><div class="pc-img"><img src="https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg" alt="Escritorio Sencillo"/><span class="tag t-esc">Escritorio</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Escritorio Sencillo</div><div class="pc-cat">Escritorios</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Escritorio%20Sencillo." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- SILLAS -->
-<div class="pc" data-cat="silla"><div class="pc-img"><img src="https://i.ibb.co/rRPQ90Fw/2e83d513f2d63677787cfc885168d8ac.jpg" alt="Sillas Almohada"/><span class="tag t-silla">Silla</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sillas Almohada</div><div class="pc-cat">Sillas / Poltronas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesan%20las%20Sillas%20Almohada." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="silla"><div class="pc-img"><img src="https://i.ibb.co/rRPQ90Fw/2e83d513f2d63677787cfc885168d8ac.jpg" alt="Silla Corazón"/><span class="tag t-silla">Silla</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Corazón</div><div class="pc-cat">Sillas / Poltronas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Coraz%C3%B3n." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="silla"><div class="pc-img"><img src="https://i.ibb.co/1GF2Vymg/2bd424addce72301914256afaf82b4eb.jpg" alt="Silla Diamante"/><span class="tag t-silla">Silla</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Diamante</div><div class="pc-cat">Sillas / Poltronas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Diamante." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="silla"><div class="pc-img"><img src="https://i.ibb.co/d43WMWwC/c2c5e93166261a2cc7a093d1e7ac8f4e.jpg" alt="Silla Huevo"/><span class="tag t-silla">Silla</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Huevo</div><div class="pc-cat">Sillas / Poltronas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Huevo." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="silla"><div class="pc-img"><img src="https://i.ibb.co/Lz9xk75d/666af22b09b2cc488d2551db6e148d9b.jpg" alt="Silla Confort"/><span class="tag t-silla">Silla</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Confort</div><div class="pc-cat">Sillas / Poltronas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Confort." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="silla"><div class="pc-img"><img src="https://i.ibb.co/QFFgmys9/95fdce05df443b6b35890444e5c03039.jpg" alt="Silla Caracol"/><span class="tag t-silla">Silla</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Caracol</div><div class="pc-cat">Sillas / Poltronas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Caracol." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- SILLAS BARRA -->
-<div class="pc" data-cat="barra"><div class="pc-img"><img src="https://i.ibb.co/YBTk1TrS/3cab95c195e47d79f8920073247afbb6.jpg" alt="Silla Halston"/><span class="tag t-barra">S.Barra</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Halston</div><div class="pc-cat">Sillas de Barra</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Halston." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="barra"><div class="pc-img"><img src="https://i.ibb.co/W46zGf9X/dc6b39db31ee0b6b1d853750953c77f4.jpg" alt="Sillas Barra Tapizadas"/><span class="tag t-barra">S.Barra</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Sillas Barra Tapizadas</div><div class="pc-cat">Sillas de Barra</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesan%20las%20Sillas%20Barra%20Tapizadas." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="barra"><div class="pc-img"><img src="https://i.ibb.co/Mkrk1WbY/76ac65f9c91f4f78bf65d89db3a90275.jpg" alt="Silla Panton"/><span class="tag t-barra">S.Barra</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Panton</div><div class="pc-cat">Sillas de Barra</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Panton." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="barra"><div class="pc-img"><img src="https://i.ibb.co/N24gxG9s/IMG-20250725-WA0011.jpg" alt="Silla Barra Natural"/><span class="tag t-barra">S.Barra</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Barra Natural</div><div class="pc-cat">Sillas de Barra</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Barra%20Natural." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="barra"><div class="pc-img"><img src="https://i.ibb.co/GvFvDxZ4/IMG-20250426-WA0041.jpg" alt="Silla Barra Liz"/><span class="tag t-barra">S.Barra</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Silla Barra Liz</div><div class="pc-cat">Sillas de Barra</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Silla%20Barra%20Liz." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- PUFFS -->
-<div class="pc" data-cat="puff"><div class="pc-img"><img src="https://i.ibb.co/bjL1hYwK/IMG-20250710-WA0013.jpg" alt="Puff Llantas"/><span class="tag t-puff">Puff</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Puff Llantas</div><div class="pc-cat">Puffs / Butacos</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Puff%20Llantas." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="puff"><div class="pc-img"><img src="https://i.ibb.co/zWGjCLpb/IMG-20250711-WA0012.jpg" alt="Puff Diseño"/><span class="tag t-puff">Puff</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Puff Diseño</div><div class="pc-cat">Puffs / Butacos</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Puff%20Dise%C3%B1o." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="puff"><div class="pc-img"><img src="https://i.ibb.co/Ldg0gQBC/IMG-20250711-WA0080.jpg" alt="Puff Redondo"/><span class="tag t-puff">Puff</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Puff Redondo</div><div class="pc-cat">Puffs / Butacos</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Puff%20Redondo." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="puff"><div class="pc-img"><img src="https://i.ibb.co/DPmWGk99/IMG-20250426-WA0170.jpg" alt="Puff Almohada"/><span class="tag t-puff">Puff</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Puff Almohada</div><div class="pc-cat">Puffs / Butacos</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Puff%20Almohada." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="puff"><div class="pc-img"><img src="https://i.ibb.co/hF8wdTby/IMG-20250427-WA0138.jpg" alt="Puff Alistonado"/><span class="tag t-puff">Puff</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Puff Alistonado</div><div class="pc-cat">Puffs / Butacos</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Puff%20Alistonado." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="puff"><div class="pc-img"><img src="https://i.ibb.co/pvJ38Jpq/IMG-20250427-WA0008.jpg" alt="Puff Butaco"/><span class="tag t-puff">Puff</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Puff / Butaco</div><div class="pc-cat">Puffs / Butacos</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Puff%20Butaco." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- MESAS CENTRO -->
-<div class="pc" data-cat="mesa"><div class="pc-img"><img src="https://i.ibb.co/vCXJDCNm/IMG-20250427-WA0140.jpg" alt="Mesas Auxiliares Torre"/><span class="tag t-mesa">Mesa</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesas Auxiliares Torre</div><div class="pc-cat">Mesas de Centro</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesan%20las%20Mesas%20Auxiliares%20Torre." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="mesa"><div class="pc-img"><img src="https://i.ibb.co/CpwwGgzN/IMG-20250426-WA0009.jpg" alt="Mesa Cubo"/><span class="tag t-mesa">Mesa</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesa Cubo / Minimalista</div><div class="pc-cat">Mesas de Centro</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Mesa%20Cubo." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="mesa"><div class="pc-img"><img src="https://i.ibb.co/wmfjZhF/IMG-20250426-WA0169.jpg" alt="Mesas Auxiliares Aliston"/><span class="tag t-mesa">Mesa</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesas Auxiliares Aliston</div><div class="pc-cat">Mesas de Centro</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesan%20las%20Mesas%20Auxiliares%20Aliston." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="mesa"><div class="pc-img"><img src="https://i.ibb.co/R4ZYbQpD/IMG-20250427-WA0226.jpg" alt="Mesa Expandible"/><span class="tag t-mesa">Mesa</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesa Expandible</div><div class="pc-cat">Mesas de Centro</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Mesa%20Expandible." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="mesa"><div class="pc-img"><img src="https://i.ibb.co/5gNybkKs/IMG-20250427-WA0128.jpg" alt="Mesa Rustic"/><span class="tag t-mesa">Mesa</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesa Rustic</div><div class="pc-cat">Mesas de Centro</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Mesa%20Rustic." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- MESAS NOCHE -->
-<div class="pc" data-cat="noche"><div class="pc-img"><img src="https://i.ibb.co/yc5cpFG3/IMG-20250427-WA0190.jpg" alt="Mesas con Joyero"/><span class="tag t-noche">M.Noche</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesas con Joyero</div><div class="pc-cat">Mesas de Noche</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesan%20las%20Mesas%20con%20Joyero." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="noche"><div class="pc-img"><img src="https://i.ibb.co/bgTSkkGq/IMG-20250427-WA0136.jpg" alt="Mesa Caracol"/><span class="tag t-noche">M.Noche</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesa de Noche Caracol</div><div class="pc-cat">Mesas de Noche</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Mesa%20Noche%20Caracol." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="noche"><div class="pc-img"><img src="https://i.ibb.co/F4Lq5XBm/bc18affeb98caf85cebb76ca8cf67dc5.jpg" alt="Mesa Noche Escandinava"/><span class="tag t-noche">M.Noche</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesa Noche Escandinava</div><div class="pc-cat">Mesas de Noche</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Mesa%20Noche%20Escandinava." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="noche"><div class="pc-img"><img src="https://i.ibb.co/GvFvDxZ4/IMG-20250426-WA0041.jpg" alt="Mesa Noche Biblioteca"/><span class="tag t-noche">M.Noche</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Mesa Noche Biblioteca</div><div class="pc-cat">Mesas de Noche</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Mesa%20Noche%20Biblioteca." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- TOCADORES -->
-<div class="pc" data-cat="toc"><div class="pc-img"><img src="https://i.ibb.co/rGgrj1qZ/cdcc6c243b329c53badc501c147a041d.jpg" alt="Tocador Elegan"/><span class="tag t-toc">Tocador</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Tocador Elegan</div><div class="pc-cat">Tocadores / Vanity</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Tocador%20Elegan." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="toc"><div class="pc-img"><img src="https://i.ibb.co/PZfyKPY7/edbf4d59052c87a22db25e5df7487543.jpg" alt="Tocador Elegan 2"/><span class="tag t-toc">Tocador</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Tocador Elegan 2</div><div class="pc-cat">Tocadores / Vanity</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Tocador%20Elegan%202." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="toc"><div class="pc-img"><img src="https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg" alt="Espejo Tosh + Repisa"/><span class="tag t-toc">Tocador</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Espejo Tosh + Repisa</div><div class="pc-cat">Tocadores / Vanity</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Espejo%20Tosh." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="toc"><div class="pc-img"><img src="https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg" alt="Tocador Hollywood"/><span class="tag t-toc">Tocador</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Tocador Hollywood</div><div class="pc-cat">Tocadores / Vanity</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Tocador%20Hollywood." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="toc"><div class="pc-img"><img src="https://i.ibb.co/rGgrj1qZ/cdcc6c243b329c53badc501c147a041d.jpg" alt="Tocador Hollywood 2"/><span class="tag t-toc">Tocador</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Tocador Hollywood 2</div><div class="pc-cat">Tocadores / Vanity</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Tocador%20Hollywood%202." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- CENTRO ENTRETENIMIENTO -->
-<div class="pc" data-cat="centro"><div class="pc-img"><img src="https://i.ibb.co/bjL1hYwK/IMG-20250710-WA0013.jpg" alt="Centro con Luces"/><span class="tag t-centro">C.Entret.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Centro con Luces</div><div class="pc-cat">Centro Entretenimiento</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Centro%20con%20Luces." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="centro"><div class="pc-img"><img src="https://i.ibb.co/zTJhxh23/IMG-20250430-WA0008.jpg" alt="Centro Moderno"/><span class="tag t-centro">C.Entret.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Centro Moderno</div><div class="pc-cat">Centro Entretenimiento</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Centro%20Moderno." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="centro"><div class="pc-img"><img src="https://i.ibb.co/zhzTDqpR/IMG-20250430-WA0007.jpg" alt="Centro Marmoleado"/><span class="tag t-centro">C.Entret.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Centro Marmoleado</div><div class="pc-cat">Centro Entretenimiento</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Centro%20Marmoleado." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="centro"><div class="pc-img"><img src="https://i.ibb.co/v4Tx8tF8/IMG-20250426-WA0167.jpg" alt="Centro Elegan"/><span class="tag t-centro">C.Entret.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Centro Elegan</div><div class="pc-cat">Centro Entretenimiento</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Centro%20Elegan." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="centro"><div class="pc-img"><img src="https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg" alt="Centro Multifuncional"/><span class="tag t-centro">C.Entret.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Centro Multifuncional</div><div class="pc-cat">Centro Entretenimiento</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Centro%20Multifuncional." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="centro"><div class="pc-img"><img src="https://i.ibb.co/Ldg0gQBC/IMG-20250711-WA0080.jpg" alt="Centro Natural"/><span class="tag t-centro">C.Entret.</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Centro Natural</div><div class="pc-cat">Centro Entretenimiento</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20el%20Centro%20Natural." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<!-- BIBLIOTECAS -->
-<div class="pc" data-cat="bib"><div class="pc-img"><img src="https://i.ibb.co/B533Z9Qw/a243ff2b03728584178dcb0bbdfa03e9.jpg" alt="Biblioteca Art 1"/><span class="tag t-bib">Biblioteca</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Biblioteca Art 1</div><div class="pc-cat">Bibliotecas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Biblioteca%20Art%201." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="bib"><div class="pc-img"><img src="https://i.ibb.co/q8NcBf7/e10953ef2e8564912263f5caa421be5f.jpg" alt="Biblioteca Art 2"/><span class="tag t-bib">Biblioteca</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Biblioteca Art 2</div><div class="pc-cat">Bibliotecas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Biblioteca%20Art%202." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-<div class="pc" data-cat="bib"><div class="pc-img"><img src="https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg" alt="Biblioteca Rustic"/><span class="tag t-bib">Biblioteca</span><div class="heart" onclick="this.classList.toggle('on')">♡</div></div><div class="pc-body"><div class="pc-name">Biblioteca Rustic</div><div class="pc-cat">Bibliotecas</div><div class="pc-foot"><a href="https://wa.me/573204071290?text=Hola!%20Me%20interesa%20la%20Biblioteca%20Rustic." target="_blank" class="cot">💬 Cotizar</a></div></div></div>
-
-  </div><!-- /prod-grid -->
-  <div class="more-wrap">
-    <a href="https://wa.me/573204071290?text=Hola!%20Quiero%20ver%20m%C3%A1s%20productos." target="_blank" class="btn-outline">Ver más productos por WhatsApp →</a>
+<!-- DESTACADOS -->
+<section id="destacados" class="sec" style="background:#F4F1ED">
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:2rem">
+      <div class="eyebrow">Lo más pedido</div>
+      <h2 class="h2">Algunos de nuestros <em>favoritos</em></h2>
+      <p class="para" style="max-width:520px;margin-inline:auto">
+        Una muestra de lo que fabricamos. El catálogo completo está organizado por categorías.</p>
+    </div>
+    <div class="prod-grid" id="destacadosGrid"></div>
+    <div class="center" style="margin-top:2rem"><a class="btn-solid" href="catalogo.html">Ver todo el catálogo →</a></div>
   </div>
 </section>
 
 <!-- NOSOTROS -->
 <section id="nosotros">
   <div class="about-imgs rv">
-    <div class="aimg"><img src="https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg" alt="Taller"/></div>
-    <div class="aimg"><img src="https://i.ibb.co/yc5cpFG3/IMG-20250427-WA0190.jpg" alt="Sala"/></div>
-    <div class="aimg"><img src="https://i.ibb.co/SXRC3MMM/IMG-20250427-WA0139.jpg" alt="Cama"/></div>
+    <div class="aimg"><img src="https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg" alt="Mueble fabricado en nuestro taller" loading="lazy"/></div>
+    <div class="aimg"><img src="https://i.ibb.co/yc5cpFG3/IMG-20250427-WA0190.jpg" alt="Sala fabricada a la medida" loading="lazy"/></div>
+    <div class="aimg"><img src="https://i.ibb.co/vCXJDCNm/IMG-20250427-WA0140.jpg" alt="Comedor fabricado a la medida" loading="lazy"/></div>
   </div>
   <div class="about-txt rv d2">
     <div class="eyebrow">Quiénes somos</div>
     <h2 class="h2">Somos <em>fábrica</em> y punto<br>de venta en Bogotá</h2>
-    <p class="para" style="max-width:100%;margin-top:.7rem">En Arte y Diseños Obed llevamos más de 15 años fabricando muebles artesanales únicos. Lo que empezó como un sueño se convirtió en una trayectoria de pasión y dedicación por cada pieza que sale de nuestras manos.</p>
+    <p class="para" style="max-width:100%;margin-top:.7rem">
+      En Arte y Diseños Obed llevamos más de 15 años fabricando muebles artesanales únicos.
+      Lo que empezó como un sueño se convirtió en una trayectoria de pasión y dedicación por
+      cada pieza que sale de nuestras manos.</p>
     <div class="about-pts">
-      <div class="apt"><span class="aico">✂️</span><div><strong>Artesanía con propósito</strong><p>Cada costura y acabado con el rigor de 15 años de experiencia y materiales seleccionados.</p></div></div>
-      <div class="apt"><span class="aico">🎨</span><div><strong>Diseños personalizados</strong><p>Trabajamos contigo desde el boceto hasta la entrega. Tu idea, nuestra ejecución.</p></div></div>
-      <div class="apt"><span class="aico">🤝</span><div><strong>Compromiso y puntualidad</strong><p>Cumplimos lo que prometemos. Tu satisfacción es nuestra prioridad absoluta.</p></div></div>
+      <div class="apt"><span class="aico">✂️</span><div><strong>Artesanía con propósito</strong>
+        <p>Cada costura y acabado con el rigor de 15 años de experiencia y materiales seleccionados.</p></div></div>
+      <div class="apt"><span class="aico">🎨</span><div><strong>Diseños personalizados</strong>
+        <p>Trabajamos contigo desde el boceto hasta la entrega. Tu idea, nuestra ejecución.</p></div></div>
+      <div class="apt"><span class="aico">🤝</span><div><strong>Compromiso y puntualidad</strong>
+        <p>Cumplimos lo que prometemos y respondemos por lo que fabricamos.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- OFFER -->
+<!-- OFERTA -->
 <div class="offer rv">
   <div class="eyebrow">Lo que ofrecemos</div>
   <h2 class="h2">¿Qué podemos hacer por ti?</h2>
   <div class="offer-grid">
-    <div class="oi"><div class="oi-ico">📐</div><strong>Diseño a pedido</strong><p>Fabricamos el mueble exactamente como lo imaginás</p></div>
-    <div class="oi"><div class="oi-ico">💬</div><strong>Cotización gratis</strong><p>Consulta sin compromiso por WhatsApp en minutos</p></div>
-    <div class="oi"><div class="oi-ico">🚚</div><strong>Entrega en Bogotá</strong><p>Llevamos tu mueble directamente a tu hogar</p></div>
+    <div class="oi"><div class="oi-ico">📐</div><strong>Diseño a pedido</strong>
+      <p>Fabricamos el mueble exactamente como lo imaginas</p></div>
+    <div class="oi"><div class="oi-ico">💬</div><strong>Cotización gratis</strong>
+      <p>Consulta sin compromiso por WhatsApp en minutos</p></div>
+    <div class="oi"><div class="oi-ico">🚚</div><strong>Entrega e instalación</strong>
+      <p>Llevamos y armamos tu mueble en Bogotá</p></div>
   </div>
 </div>
 
 <!-- TESTIMONIOS -->
-<section id="testimonios" class="sec">
-  <div class="rv" style="text-align:center">
-    <div class="eyebrow">Clientes felices</div>
-    <h2 class="h2">Palabras de nuestra <em>comunidad</em></h2>
-  </div>
-  <div class="tgrid">
-    <div class="tc rv d1"><div class="tc-top"><div class="tc-av">L</div><div><div class="tc-name">Laura Martínez</div><div class="tc-stars">★★★★★</div></div></div><p class="tc-text">"Compré una sala modular y quedé enamorada. La calidad es impresionante y lo entregaron a tiempo. ¡100% recomendados!"</p></div>
-    <div class="tc rv d2"><div class="tc-top"><div class="tc-av">C</div><div><div class="tc-name">Carlos Ruiz</div><div class="tc-stars">★★★★★</div></div></div><p class="tc-text">"El comedor que nos fabricaron es exactamente lo que soñamos. Nos asesoraron muy bien y el precio fue justo."</p></div>
-    <div class="tc rv d3"><div class="tc-top"><div class="tc-av">A</div><div><div class="tc-name">Andrea López</div><div class="tc-stars">★★★★★</div></div></div><p class="tc-text">"Mi tocador Hollywood quedó espectacular. Son muy atentos y creativos. ¡Transformaron mi habitación!"</p></div>
+<section id="testimonios" class="sec" style="background:var(--white)" hidden>
+  <div class="wrap">
+    <div class="rv center">
+      <div class="eyebrow">Clientes felices</div>
+      <h2 class="h2">Palabras de nuestra <em>comunidad</em></h2>
+    </div>
+    <div class="tgrid" id="testGrid"></div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq">
-  <div class="faq-wrap">
-    <div class="rv" style="text-align:center;margin-bottom:2rem">
+<section id="faq" class="sec">
+  <div class="wrap">
+    <div class="rv center" style="margin-bottom:.5rem">
       <div class="eyebrow">Preguntas frecuentes</div>
       <h2 class="h2">¿Tienes preguntas? <em>¡Las respondemos!</em></h2>
     </div>
-    <div>
-      <div class="fitem"><button class="fq" onclick="tF(this)">¿Hacen muebles completamente a medida? <span class="fi">+</span></button><div class="fa"><p>¡Sí! Todos nuestros muebles se pueden fabricar a la medida exacta de tu espacio, adaptando diseños, tamaños, colores y materiales a tu gusto.</p></div></div>
-      <div class="fitem"><button class="fq" onclick="tF(this)">¿Cuánto tiempo tarda la fabricación? <span class="fi">+</span></button><div class="fa"><p>Varía según el producto, generalmente entre 1 y 4 semanas. Te damos una fecha exacta al confirmar el pedido y siempre la cumplimos.</p></div></div>
-      <div class="fitem"><button class="fq" onclick="tF(this)">¿Tienen punto de venta físico en Bogotá? <span class="fi">+</span></button><div class="fa"><p>Sí, estamos en Barrio 12 de Octubre, Carrera 50 #72-34, Bogotá. Visítanos para ver productos en persona y recibir asesoría personalizada gratis.</p></div></div>
-      <div class="fitem"><button class="fq" onclick="tF(this)">¿Cómo puedo cotizar un mueble? <span class="fi">+</span></button><div class="fa"><p>Escríbenos por WhatsApp al +57 320 407 1290. Cuéntanos qué mueble buscas y te enviamos cotización el mismo día, sin compromiso.</p></div></div>
-      <div class="fitem"><button class="fq" onclick="tF(this)">¿Ofrecen servicio de entrega y montaje? <span class="fi">+</span></button><div class="fa"><p>Sí, hacemos entrega a domicilio en Bogotá con servicio de instalación y montaje. Consulta disponibilidad al cotizar.</p></div></div>
-      <div class="fitem"><button class="fq" onclick="tF(this)">¿Qué garantía tienen los muebles? <span class="fi">+</span></button><div class="fa"><p>Todos nuestros muebles tienen garantía de fabricación. Usamos materiales de primera calidad. Cualquier inconveniente, lo resolvemos contigo directamente.</p></div></div>
+    <div class="faq-wrap">
+      <div class="fitem"><button class="fq" onclick="alternarFaq(this)">¿Hacen muebles completamente a medida? <span class="fi">+</span></button>
+        <div class="fa"><p>Sí. Todos nuestros muebles se pueden fabricar a la medida exacta de tu espacio,
+          adaptando diseño, tamaño, color y materiales. Ten en cuenta que un mueble hecho con tus medidas
+          y telas es un producto personalizado, por lo que no aplica el derecho de retracto
+          (<a href="retracto.html">te explicamos por qué</a>), aunque sí conserva toda su garantía legal.</p></div></div>
+
+      <div class="fitem"><button class="fq" onclick="alternarFaq(this)">¿Cuánto tiempo tarda la fabricación? <span class="fi">+</span></button>
+        <div class="fa"><p>Entre 1 y 4 semanas según el mueble. La fecha exacta queda por escrito en tu
+          cotización antes de que pagues, y esa es la fecha a la que nos comprometemos.</p></div></div>
+
+      <div class="fitem"><button class="fq" onclick="alternarFaq(this)">¿Qué garantía tienen los muebles? <span class="fi">+</span></button>
+        <div class="fa"><p>Doce (12) meses de garantía por defectos de fabricación, contados desde la entrega,
+          conforme a la Ley 1480 de 2011. Cubre estructura, costuras, herrajes y acabados.
+          <a href="garantia.html">Consulta qué cubre y qué no</a>.</p></div></div>
+
+      <div class="fitem"><button class="fq" onclick="alternarFaq(this)">¿Puedo comprar y pagar por la página? <span class="fi">+</span></button>
+        <div class="fa"><p>La tienda está lista para pagos en línea con tarjeta, PSE y transferencia.
+          Mientras terminamos de activar la pasarela, tu pedido se arma en la web y lo cerramos por
+          WhatsApp, donde te confirmamos el precio final, el envío y la fecha de entrega.</p></div></div>
+
+      <div class="fitem"><button class="fq" onclick="alternarFaq(this)">¿Hacen entrega e instalación? <span class="fi">+</span></button>
+        <div class="fa"><p>Sí, entregamos e instalamos en Bogotá y municipios aledaños. El costo depende de la
+          dirección, el piso y el acceso. <a href="envios.html">Ver política de envíos</a>.</p></div></div>
+
+      <div class="fitem"><button class="fq" onclick="alternarFaq(this)">¿Tienen punto de venta físico? <span class="fi">+</span></button>
+        <div class="fa"><p>Sí. Estamos en el Barrio 12 de Octubre, Carrera 50 #72-34, Bogotá.
+          Ven a ver los muebles en persona y recibe asesoría gratis.</p></div></div>
+
+      <div class="fitem"><button class="fq" onclick="alternarFaq(this)">¿Cómo presento un reclamo? <span class="fi">+</span></button>
+        <div class="fa"><p>Escríbenos por WhatsApp o al correo y te respondemos en máximo 15 días hábiles.
+          <a href="pqrs.html">Aquí está el canal formal de PQRS</a> y los pasos.</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- CTA BAND -->
+<!-- CTA -->
 <div class="cta-band">
-  <div class="cta-bg"><img src="https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg" alt=""/></div>
+  <div class="cta-bg"><img src="https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg" alt="" loading="lazy"/></div>
   <div class="cta-veil"></div>
   <div class="cta-body">
     <h2>Construye el hogar de tus sueños con muebles hechos para ti</h2>
     <p>Contáctanos hoy y recibe asesoría personalizada completamente gratis. ¡Sin compromiso!</p>
-    <a href="https://wa.me/573204071290?text=Hola!%20Quiero%20cotizar%20un%20mueble%20personalizado." target="_blank" class="btn-accent">💬 Cotizar por WhatsApp →</a>
+    <a id="ctaWa" target="_blank" rel="noopener" class="btn-accent">💬 Cotizar por WhatsApp →</a>
   </div>
 </div>
 
@@ -630,80 +186,68 @@ footer{background:var(--brown);color:rgba(255,255,255,.48)}
     <div class="eyebrow">Encuéntranos</div>
     <h2 class="h2">Visítanos o <em>escríbenos</em></h2>
     <p class="para" style="margin-top:.6rem">Atención personalizada en Bogotá. Respondemos por WhatsApp en minutos.</p>
-    <div class="clist">
-      <div class="ci"><div class="ci-ico">📍</div><div class="ci-txt"><strong>Dirección</strong><span>Barrio 12 de Octubre, Cra 50 #72-34, Bogotá</span></div></div>
-      <div class="ci"><div class="ci-ico">📱</div><div class="ci-txt"><strong>WhatsApp</strong><a href="https://wa.me/573204071290" target="_blank">+57 320 407 1290</a></div></div>
-      <div class="ci"><div class="ci-ico">✉️</div><div class="ci-txt"><strong>Correo</strong><a href="mailto:montesobed@gmail.com">montesobed@gmail.com</a></div></div>
-    </div>
-    <div class="soc-row">
-      <a href="https://wa.me/573204071290" target="_blank" class="soc">💬 WhatsApp</a>
-      <a href="https://www.instagram.com/aydo_775" target="_blank" class="soc">📷 Instagram</a>
-      <a href="https://tiktok.com/@artesydisenos_obed" target="_blank" class="soc">🎵 TikTok</a>
-      <a href="https://www.facebook.com/share/1Fc3o1wP6P/" target="_blank" class="soc">👍 Facebook</a>
-    </div>
+    <div class="clist" id="clist"></div>
+    <div class="soc-row" id="socRow"></div>
   </div>
-  <div class="contact-r">
-    <iframe src="https://maps.google.com/maps?q=4.668439,-74.073595&z=17&output=embed" allowfullscreen loading="lazy" title="Arte y Diseños Obed"></iframe>
-  </div>
+  <div class="contact-r" id="mapa"></div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="ft-top">
-    <div>
-      <div class="ft-brand">Arte y Diseños Obed</div>
-      <p class="ft-brand-p">Fábrica y punto de venta de muebles artesanales en Bogotá. Más de 15 años transformando hogares.</p>
-    </div>
-    <div class="ft-col">
-      <h4>Productos</h4>
-      <a href="#productos">Salas y Sofás</a>
-      <a href="#productos">Comedores</a>
-      <a href="#productos">Camas</a>
-      <a href="#productos">Closets</a>
-      <a href="#productos">Escritorios</a>
-    </div>
-    <div class="ft-col">
-      <h4>Empresa</h4>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#testimonios">Testimonios</a>
-      <a href="#faq">Preguntas frecuentes</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-    <div class="ft-col">
-      <h4>Redes sociales</h4>
-      <a href="https://wa.me/573204071290" target="_blank">💬 WhatsApp</a>
-      <a href="https://www.instagram.com/aydo_775" target="_blank">📷 Instagram</a>
-      <a href="https://tiktok.com/@artesydisenos_obed" target="_blank">🎵 TikTok</a>
-      <a href="https://www.facebook.com/share/1Fc3o1wP6P/" target="_blank">👍 Facebook</a>
-    </div>
-  </div>
-  <div class="ft-bot">
-    <span>© 2025 Arte y Diseños Obed · Bogotá, Colombia</span>
-    <span>Barrio 12 de Octubre, Cra 50 #72-34</span>
-    <span>Hecho con ❤️ en Colombia</span>
-  </div>
-</footer>
+</main>
 
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
 <script>
-function openMob(){document.getElementById('mob').classList.add('open');document.getElementById('ov').classList.add('show')}
-function closeMob(){document.getElementById('mob').classList.remove('open');document.getElementById('ov').classList.remove('show')}
-document.getElementById('filters').addEventListener('click',function(e){
-  const t=e.target.closest('.ftab');if(!t)return;
-  document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('on'));
-  t.classList.add('on');
-  const cat=t.dataset.cat;
-  document.querySelectorAll('.pc').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none'});
-});
-function tF(btn){
-  const item=btn.closest('.fitem');
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.fitem.open').forEach(i=>i.classList.remove('open'));
-  if(!isOpen)item.classList.add('open');
+iniciarPagina('inicio');
+
+/* Categorías */
+$('#cats').innerHTML = CATEGORIAS.map((c,i)=>`
+  <a class="cat-card rv ${i===0?'big':''}" href="categoria.html?c=${c.id}">
+    <img src="${esc(c.portada)}" alt="${esc(c.nombre)}" loading="lazy"/>
+    <div class="cat-info">
+      <span class="cat-name">${c.icono} ${esc(c.nombre)}</span>
+      <span class="cat-desc">${esc(c.desc)}</span>
+      <span class="cat-go">Ver ${esc(c.nombre.toLowerCase())} →</span>
+    </div></a>`).join('');
+
+/* Destacados: solo unos pocos, el resto vive en el catálogo */
+const destacados = PRODUCTOS.filter(p=>p.destacado).slice(0,4);
+$('#destacadosGrid').innerHTML = destacados.map(tarjetaProducto).join('');
+
+/* Testimonios: la sección solo aparece si hay reseñas cargadas */
+if(typeof TESTIMONIOS !== 'undefined' && TESTIMONIOS.length){
+  $('#testimonios').hidden = false;
+  $('#testGrid').innerHTML = TESTIMONIOS.map((t,i)=>`
+    <div class="tc rv d${(i%3)+1}">
+      <div class="tc-top">
+        <div class="tc-av">${esc(t.nombre.charAt(0))}</div>
+        <div><div class="tc-name">${esc(t.nombre)}</div>
+             <div class="tc-stars">${'★'.repeat(t.estrellas||5)}</div></div>
+      </div>
+      <p class="tc-text">${esc(t.texto)}</p>
+    </div>`).join('');
 }
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}});
-},{threshold:0.1});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* Contacto */
+$('#clist').innerHTML = `
+  <div class="ci"><div class="ci-ico">📍</div><div class="ci-txt"><strong>Dirección</strong>
+    <span>${esc(NEGOCIO.direccion)}, ${esc(NEGOCIO.ciudad)}</span></div></div>
+  <div class="ci"><div class="ci-ico">📱</div><div class="ci-txt"><strong>WhatsApp</strong>
+    <a href="${wa('¡Hola!')}" target="_blank" rel="noopener">${esc(NEGOCIO.tel)}</a></div></div>
+  <div class="ci"><div class="ci-ico">✉️</div><div class="ci-txt"><strong>Correo</strong>
+    <a href="mailto:${esc(NEGOCIO.email)}">${esc(NEGOCIO.email)}</a></div></div>
+  <div class="ci"><div class="ci-ico">🕒</div><div class="ci-txt"><strong>Horario</strong>
+    <span>${esc(NEGOCIO.horario)}</span></div></div>`;
+
+$('#socRow').innerHTML = `
+  <a href="${wa('¡Hola!')}" target="_blank" rel="noopener" class="soc">💬 WhatsApp</a>
+  <a href="${esc(NEGOCIO.instagram)}" target="_blank" rel="noopener" class="soc">📷 Instagram</a>
+  <a href="${esc(NEGOCIO.tiktok)}" target="_blank" rel="noopener" class="soc">🎵 TikTok</a>
+  <a href="${esc(NEGOCIO.facebook)}" target="_blank" rel="noopener" class="soc">👍 Facebook</a>`;
+
+$('#heroWa').href = wa('¡Hola! Quiero cotizar un mueble.');
+$('#ctaWa').href  = wa('¡Hola! Quiero cotizar un mueble personalizado.');
+
+initReveal();
 </script>
 </body>
 </html>

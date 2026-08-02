@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Canal de peticiones, quejas, reclamos y sugerencias (PQRS) de Arte y Diseños Obed, conforme a la Ley 1480 de 2011."/>
+<title>PQRS — Peticiones, quejas y reclamos | Arte y Diseños Obed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+</head>
+<body>
+
+<main>
+  <header class="phead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> › <span>PQRS</span></nav>
+      <h1>Peticiones, quejas, reclamos y sugerencias</h1>
+      <p class="para">Si algo no salió bien, queremos saberlo y arreglarlo. Este es el canal formal.</p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <article class="legal">
+        <p class="meta">Última actualización: <b id="fecha"></b> · Ley 1480 de 2011, art. 58 · Ley 1581 de 2012, arts. 14 y 15.</p>
+
+        <h2>1. Canales de atención</h2>
+        <table>
+          <tr><th>Canal</th><th>Contacto</th><th>Horario</th></tr>
+          <tr><td>WhatsApp</td><td id="cWa"></td><td id="cHor1"></td></tr>
+          <tr><td>Correo electrónico</td><td id="cMail"></td><td>Siempre disponible</td></tr>
+          <tr><td>Punto de venta</td><td id="cDir"></td><td id="cHor2"></td></tr>
+        </table>
+
+        <h2>2. Qué debes incluir en tu solicitud</h2>
+        <ul>
+          <li>Tu nombre completo y número de documento.</li>
+          <li>Un teléfono y un correo donde podamos responderte.</li>
+          <li>El <strong>número de pedido o factura</strong>.</li>
+          <li>Una descripción clara de lo que ocurrió.</li>
+          <li><strong>Fotos o video</strong>, si el caso es sobre un mueble. Esto acelera mucho la respuesta.</li>
+          <li>Qué solución esperas: reparación, cambio, devolución del dinero, explicación.</li>
+        </ul>
+
+        <h2>3. Plazos de respuesta</h2>
+        <table>
+          <tr><th>Tipo de solicitud</th><th>Plazo máximo</th><th>Norma</th></tr>
+          <tr><td>Reclamo sobre un producto o servicio (garantía, entrega, calidad)</td>
+              <td><strong id="d1"></strong> días hábiles</td><td>Ley 1480 de 2011, art. 58</td></tr>
+          <tr><td>Consulta sobre tus datos personales</td><td><strong>10</strong> días hábiles
+              (prorrogable 5 más)</td><td>Ley 1581 de 2012, art. 14</td></tr>
+          <tr><td>Reclamo sobre tus datos personales</td><td><strong>15</strong> días hábiles
+              (prorrogable 8 más)</td><td>Ley 1581 de 2012, art. 15</td></tr>
+          <tr><td>Solicitud de reversión del pago</td><td><strong>15</strong> días hábiles desde que el
+              emisor conoce la reclamación</td><td>Ley 1480 de 2011, art. 51</td></tr>
+        </table>
+        <p>Acusamos recibo de toda solicitud dentro de las <strong>48 horas hábiles</strong> siguientes,
+          con un número de radicado para que puedas hacerle seguimiento.</p>
+
+        <h2>4. Cómo manejamos tu caso</h2>
+        <ol>
+          <li><strong>Radicamos</strong> tu solicitud y te enviamos el número de radicado.</li>
+          <li><strong>Revisamos</strong>: pedimos fotos, revisamos la cotización aprobada y, si hace falta,
+            programamos una visita técnica sin costo.</li>
+          <li><strong>Respondemos</strong> por escrito, explicando la decisión y su fundamento.</li>
+          <li><strong>Ejecutamos</strong> la solución acordada y hacemos seguimiento hasta cerrar el caso.</li>
+        </ol>
+        <p>Si rechazamos total o parcialmente tu solicitud, te explicaremos por qué y te informaremos qué
+          otras opciones tienes. Nunca cerraremos un caso sin darte una respuesta motivada.</p>
+
+        <h2>5. Si no quedas conforme</h2>
+        <p>La <strong>reclamación directa</strong> ante nosotros es un requisito previo para acudir a la
+          autoridad (Ley 1480 de 2011, art. 58, num. 1), por eso te pedimos escribirnos primero.
+          Si ya lo hiciste y no quedaste satisfecho, puedes acudir a:</p>
+        <ul>
+          <li><strong>Superintendencia de Industria y Comercio (SIC)</strong> — autoridad de protección al
+            consumidor y de protección de datos personales. Recibe denuncias y también resuelve
+            controversias en ejercicio de facultades jurisdiccionales.</li>
+          <li><strong>SIC Facilita</strong> — herramienta gratuita de conciliación en línea entre consumidor
+            y empresa.</li>
+          <li><strong>Jueces civiles competentes</strong>, si prefieres la vía judicial ordinaria.</li>
+        </ul>
+        <p>La elección es tuya: no te exigimos renunciar a ninguna de estas vías ni acudir a arbitraje.</p>
+
+        <h2>6. Radicar ahora</h2>
+        <p id="botones"></p>
+        <div class="note">
+          <b>Consejo:</b> guarda siempre tu número de pedido, la cotización aprobada y la factura.
+          Son los soportes que hacen que cualquier reclamo se resuelva más rápido.
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script>
+iniciarPagina('');
+$('#fecha').textContent = NEGOCIO.actualizado;
+$('#d1').textContent    = NEGOCIO.diasPQR;
+$('#cWa').innerHTML     = '<a href="' + wa('Hola, quiero radicar una PQRS.') + '" target="_blank" rel="noopener">' + esc(NEGOCIO.tel) + '</a>';
+$('#cMail').innerHTML   = '<a href="mailto:' + esc(NEGOCIO.email) + '">' + esc(NEGOCIO.email) + '</a>';
+$('#cDir').textContent  = NEGOCIO.direccion + ', ' + NEGOCIO.ciudad;
+$('#cHor1').textContent = NEGOCIO.horario;
+$('#cHor2').textContent = NEGOCIO.horario;
+
+const plantilla =
+'PQRS — Arte y Diseños Obed\n' +
+'Nombre completo: \nDocumento: \nTeléfono: \nCorreo: \n' +
+'Número de pedido o factura: \nFecha de compra / entrega: \n' +
+'Tipo: (petición / queja / reclamo / sugerencia)\n' +
+'Descripción de lo ocurrido: \n' +
+'Solución que espero: ';
+
+$('#botones').innerHTML =
+  '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' +
+  '<a class="btn-green" target="_blank" rel="noopener" href="' + wa(plantilla) + '">💬 Radicar por WhatsApp</a>' +
+  '<a class="btn-outline" href="mailto:' + esc(NEGOCIO.email) +
+  '?subject=' + encodeURIComponent('PQRS') + '&body=' + encodeURIComponent(plantilla) + '">✉️ Radicar por correo</a></div>';
+</script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<meta name="description" content="Finaliza tu compra en Arte y Diseños Obed."/>
+<title>Finalizar compra | Arte y Diseños Obed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+</head>
+<body>
+
+<main>
+  <header class="phead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta">
+        <a href="index.html">Inicio</a> › <a href="carrito.html">Carrito</a> › <span>Finalizar compra</span>
+      </nav>
+      <h1>Finalizar compra</h1>
+      <p class="para">Confirma tus datos de entrega y elige cómo quieres pagar.</p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cart-layout">
+
+        <form id="form" novalidate>
+          <h2 class="h2" style="font-size:1.25rem">1. Tus datos</h2>
+          <div class="form-grid" style="margin-top:1rem">
+            <div class="field"><label for="nombre">Nombre completo *</label>
+              <input id="nombre" name="nombre" autocomplete="name" required/></div>
+            <div class="field"><label for="doc">Cédula o NIT *</label>
+              <input id="doc" name="doc" inputmode="numeric" required/></div>
+            <div class="field"><label for="tel">Celular / WhatsApp *</label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="300 000 0000" required/></div>
+            <div class="field"><label for="email">Correo electrónico *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required/></div>
+          </div>
+
+          <h2 class="h2" style="font-size:1.25rem;margin-top:2rem">2. Entrega</h2>
+          <div class="form-grid" style="margin-top:1rem">
+            <div class="field full"><label for="dir">Dirección de entrega *</label>
+              <input id="dir" name="dir" autocomplete="street-address" placeholder="Calle 00 # 00-00, apto/torre" required/></div>
+            <div class="field"><label for="ciudad">Ciudad *</label>
+              <input id="ciudad" name="ciudad" value="Bogotá D.C." required/></div>
+            <div class="field"><label for="barrio">Barrio o localidad</label>
+              <input id="barrio" name="barrio"/></div>
+            <div class="field full"><label for="acceso">Datos de acceso (piso, ascensor, escaleras, medidas de puertas)</label>
+              <textarea id="acceso" name="acceso" placeholder="Ej.: piso 5, hay ascensor pequeño, la puerta mide 70 cm"></textarea></div>
+            <div class="field full"><label for="notas">Notas del pedido (medidas, color, tela)</label>
+              <textarea id="notas" name="notas"></textarea></div>
+          </div>
+          <div class="note">
+            <b>Por qué te preguntamos por el acceso:</b> los muebles grandes deben caber por puertas,
+            escaleras y ascensores. Si el mueble no entra por razones del inmueble que no nos informaste,
+            el traslado adicional o el reintento de entrega se cobra aparte.
+            <a href="envios.html">Ver política de envíos</a>.
+          </div>
+
+          <h2 class="h2" style="font-size:1.25rem;margin-top:2rem">3. Forma de pago</h2>
+          <div class="pay-opts" id="opciones"></div>
+
+          <h2 class="h2" style="font-size:1.25rem;margin-top:2rem">4. Confirmación</h2>
+          <div style="display:flex;flex-direction:column;gap:.8rem;margin-top:1rem">
+            <label class="checkbox">
+              <input type="checkbox" id="okTerminos"/>
+              <span>He leído y acepto los <a href="terminos.html" target="_blank">Términos y Condiciones</a>,
+                la <a href="garantia.html" target="_blank">Política de Garantía</a> y la
+                <a href="retracto.html" target="_blank">información sobre el derecho de retracto y la reversión del pago</a>. *</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="okDatos"/>
+              <span>Autorizo el tratamiento de mis datos personales para gestionar este pedido, la entrega,
+                la facturación y la garantía, conforme a la
+                <a href="privacidad.html" target="_blank">Política de Tratamiento de Datos Personales</a>
+                (Ley 1581 de 2012). *</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="okPublicidad"/>
+              <span>Opcional: quiero recibir novedades y promociones por WhatsApp o correo.
+                Puedo retirar esta autorización cuando quiera.</span>
+            </label>
+            <label class="checkbox" id="wrapMedida" hidden>
+              <input type="checkbox" id="okMedida"/>
+              <span>Entiendo que mi mueble se fabrica con medidas, telas o acabados elegidos por mí y que,
+                por ser un producto personalizado, <b>no aplica el derecho de retracto</b>
+                (Ley 1480 de 2011, art. 47, parágrafo). Esto no afecta mi garantía legal. *</span>
+            </label>
+          </div>
+
+          <p class="field err" id="error" style="margin-top:1rem"></p>
+          <button type="submit" class="btn-solid btn-block" id="btnPagar" style="margin-top:1rem">Confirmar pedido</button>
+          <p style="font-size:.7rem;color:var(--muted);line-height:1.6;margin-top:.9rem">
+            Al confirmar recibirás el detalle del pedido como constancia de la transacción
+            (Ley 1480 de 2011, art. 50). Guarda ese soporte: es tu comprobante frente a la garantía.
+          </p>
+        </form>
+
+        <aside class="summary">
+          <h3>Tu pedido</h3>
+          <div id="resumen"></div>
+          <div id="datosEmpresa" style="font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:1.2rem;
+               border-top:1px solid var(--border);padding-top:1rem"></div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script src="assets/js/pagos.js"></script>
+<script>
+iniciarPagina('catalogo');
+
+const lineas = lineasCarrito();
+if(!lineas.length) location.replace('carrito.html');
+
+const total     = totalCarrito();
+const sinPrecio = lineas.some(l => !(typeof l.prod.precio === 'number' && l.prod.precio > 0));
+
+/* ---- resumen ---- */
+$('#resumen').innerHTML =
+  lineas.map(l => `<div class="srow"><span>${l.cant} × ${esc(l.prod.nombre)}</span>
+    <span>${l.prod.precio ? cop(l.subtotal) : 'A cotizar'}</span></div>`).join('') +
+  `<div class="srow"><span>Envío e instalación</span><span>Se cotiza según dirección</span></div>
+   <div class="srow total"><span>Total</span><span>${sinPrecio ? 'A cotizar' : cop(total)}</span></div>
+   <p style="font-size:.7rem;color:var(--muted);line-height:1.6;margin-top:.8rem">
+     Valores en pesos colombianos${PAGOS.ivaIncluido ? ', IVA incluido' : ' más IVA'}.
+     El envío se confirma antes del pago.</p>`;
+
+$('#datosEmpresa').innerHTML =
+  `<b style="color:var(--brown)">Vendedor</b><br>${dato(NEGOCIO.razonSocial)}<br>
+   NIT ${dato(NEGOCIO.nit)}<br>${esc(NEGOCIO.direccion)}, ${esc(NEGOCIO.ciudad)}<br>
+   ${esc(NEGOCIO.tel)} · ${esc(NEGOCIO.email)}<br>
+   <a href="pqrs.html" style="color:var(--brown2);text-decoration:underline">Canal de PQRS</a>`;
+
+/* ---- formas de pago disponibles ---- */
+const opciones = [];
+if(PAGOS.activo && PAGOS.pasarela !== 'ninguna' && !sinPrecio){
+  opciones.push({v:'online', t:'Pago en línea',
+    d:'Tarjeta de crédito o débito, PSE o transferencia. Serás redirigido a la pasarela de pago segura.'});
+}
+if(PAGOS.transferencia.activo){
+  opciones.push({v:'transferencia', t:'Transferencia bancaria',
+    d:'Te enviamos los datos de la cuenta y confirmas con el comprobante.'});
+}
+if(PAGOS.contraentrega.activo){
+  opciones.push({v:'contraentrega', t:'Anticipo y saldo contra entrega',
+    d:'Se abona un anticipo para iniciar la fabricación y el saldo se paga al recibir el mueble.'});
+}
+opciones.push({v:'whatsapp', t:'Coordinar por WhatsApp',
+  d:'Nos escribes, confirmamos precio final y acordamos la forma de pago.'});
+
+$('#opciones').innerHTML = opciones.map((o,i) => `
+  <label class="pay-opt">
+    <input type="radio" name="pago" value="${o.v}" ${i===0?'checked':''}/>
+    <span><strong>${esc(o.t)}</strong><p>${esc(o.d)}</p></span>
+  </label>`).join('');
+
+if(PAGOS.transferencia.activo && hayPendientes(PAGOS.transferencia)){
+  $('#opciones').insertAdjacentHTML('beforeend',
+    `<div class="note warn">Faltan los datos de la cuenta bancaria en <code>assets/js/datos.js</code>.
+     Complétalos para poder recibir transferencias.</div>`);
+}
+
+/* Los muebles a la medida no tienen retracto: se debe advertir y aceptar aparte. */
+$('#wrapMedida').hidden = false;
+
+/* ---- envío del formulario ---- */
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#error');
+  err.textContent = '';
+
+  const obligatorios = ['nombre','doc','tel','email','dir','ciudad'];
+  const faltante = obligatorios.find(id => !$('#'+id).value.trim());
+  if(faltante){
+    err.textContent = 'Por favor completa todos los campos marcados con *.';
+    $('#'+faltante).focus();
+    return;
+  }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#email').value.trim())){
+    err.textContent = 'Revisa el correo electrónico.'; $('#email').focus(); return;
+  }
+  if(!$('#okTerminos').checked || !$('#okDatos').checked){
+    err.textContent = 'Debes aceptar los términos y la política de datos para continuar.'; return;
+  }
+  if(!$('#okMedida').checked){
+    err.textContent = 'Confirma que entiendes las condiciones de los muebles fabricados a la medida.'; return;
+  }
+
+  const cliente = {
+    nombre:$('#nombre').value.trim(), doc:$('#doc').value.trim(),
+    tel:$('#tel').value.trim(), email:$('#email').value.trim(),
+    direccion:$('#dir').value.trim(), ciudad:$('#ciudad').value.trim(),
+    barrio:$('#barrio').value.trim(), acceso:$('#acceso').value.trim(),
+    notas:$('#notas').value.trim(),
+    publicidad:$('#okPublicidad').checked
+  };
+  const medio = $('input[name="pago"]:checked').value;
+  const ref   = referenciaPedido();
+
+  const pedido = {
+    ref, total, items: lineas.map(l => ({id:l.prod.id, nombre:l.prod.nombre, cant:l.cant, precio:l.prod.precio})),
+    cliente, mensaje: textoPedido(ref, cliente, medio)
+  };
+
+  const btn = $('#btnPagar');
+  btn.disabled = true; btn.textContent = 'Procesando…';
+
+  if(medio === 'online'){
+    const r = await iniciarPago(pedido);
+    if(!r.ok){
+      err.textContent = 'No se pudo iniciar el pago en línea (' + r.motivo +
+                        '). Puedes elegir otra forma de pago o escribirnos por WhatsApp.';
+      btn.disabled = false; btn.textContent = 'Confirmar pedido';
+      return;
+    }
+  }else{
+    // Transferencia, contraentrega o WhatsApp: se deja constancia por WhatsApp.
+    window.open(wa(pedido.mensaje), '_blank', 'noopener');
+  }
+
+  guardarCarrito([]);
+  location.href = 'gracias.html?ref=' + encodeURIComponent(ref) + '&medio=' + encodeURIComponent(medio);
+});
+
+/** Texto del pedido que queda como constancia. */
+function textoPedido(ref, c, medio){
+  const nombres = {online:'Pago en línea', transferencia:'Transferencia bancaria',
+                   contraentrega:'Anticipo y saldo contra entrega', whatsapp:'Por definir'};
+  const detalle = lineas.map(l =>
+    `• ${l.cant} × ${l.prod.nombre}` + (l.prod.precio ? ` — ${cop(l.subtotal)}` : ' — (a cotizar)')).join('\n');
+  return `PEDIDO ${ref}\n\n${detalle}\n` +
+    (sinPrecio ? '' : `\nTotal productos: ${cop(total)}\n`) +
+    `Forma de pago: ${nombres[medio]}\n\n` +
+    `DATOS DEL CLIENTE\n${c.nombre} — CC/NIT ${c.doc}\n${c.tel} · ${c.email}\n` +
+    `Entrega: ${c.direccion}${c.barrio ? ', ' + c.barrio : ''}, ${c.ciudad}\n` +
+    (c.acceso ? `Acceso: ${c.acceso}\n` : '') +
+    (c.notas  ? `Notas: ${c.notas}\n`  : '') +
+    `Publicidad: ${c.publicidad ? 'sí autoriza' : 'no autoriza'}\n\n` +
+    `Acepté términos, política de datos y las condiciones de fabricación a la medida.`;
+}
+</script>
+</body>
+</html>
