@@ -5,89 +5,108 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="theme-color" content="#3B2A1E"/>
-<title>Organizar mis fotos</title>
+<title>Organizar el catálogo | Arte y Diseños Obed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/css/estilo.css"/>
 <style>
-/* Esta página está pensada para usarse con el pulgar, en el celular. */
+/* Pensada para usarse con el pulgar, en el celular. */
 body{background:#F4F1ED}
-.app{max-width:540px;margin:0 auto;padding:0 1rem 3rem;min-height:100vh}
+.app{max-width:540px;margin:0 auto;padding:0 1rem 3rem}
 
 .barra{position:sticky;top:0;z-index:10;background:#F4F1ED;padding:.9rem 0 .7rem}
 .barra-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
 .paso{font-size:.85rem;font-weight:700;color:var(--brown)}
-.salir{font-size:.75rem;color:var(--muted);text-decoration:underline}
-.pista{height:7px;background:#E3DAD968;border-radius:99px;overflow:hidden}
+.salir{font-size:.75rem;color:var(--muted);text-decoration:underline;background:none;padding:0}
+.pista{height:7px;background:#E3DAD9;border-radius:99px;overflow:hidden}
 .pista i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
 
 .foto{width:100%;aspect-ratio:4/3;background:#2A211B;border-radius:16px;overflow:hidden;
       display:flex;align-items:center;justify-content:center}
+.foto.chica{aspect-ratio:16/9}
 .foto img{width:100%;height:100%;object-fit:contain}
 
 .pregunta{font-family:'DM Serif Display',Georgia,serif;font-size:1.45rem;color:var(--brown);
           text-align:center;margin:1.1rem 0 .2rem;line-height:1.25}
-.ayuda{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.5}
+.ayuda{text-align:center;font-size:.79rem;color:var(--muted);margin-bottom:1rem;line-height:1.55}
 
 .opciones{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.op{min-height:78px;background:#fff;border:2px solid var(--border);border-radius:14px;
+.op{min-height:82px;background:#fff;border:2px solid var(--border);border-radius:14px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;
-    font-size:.86rem;font-weight:600;color:var(--brown);line-height:1.25;text-align:center;padding:.6rem .5rem;
+    font-size:.84rem;font-weight:600;color:var(--brown);line-height:1.25;text-align:center;padding:.6rem .5rem;
     transition:transform .12s,border-color .12s,background .12s;-webkit-tap-highlight-color:transparent}
 .op .ic{font-size:1.6rem;line-height:1}
 .op:active{transform:scale(.96);border-color:var(--accent);background:#FFFCF6}
-.op.ancha{grid-column:1/-1;min-height:62px;flex-direction:row;gap:.5rem}
+.op.ancha{grid-column:1/-1;min-height:60px;flex-direction:row;gap:.5rem;font-size:.88rem}
+.op.dudo{grid-column:1/-1;background:#FFFCF6;border-style:dashed}
 
-.pie{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;gap:.8rem}
-.pie button{font-size:.82rem;font-weight:600;color:var(--brown2);padding:.6rem .2rem}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem;gap:.8rem;flex-wrap:wrap}
+.pie button{font-size:.82rem;font-weight:600;color:var(--brown2);padding:.6rem .2rem;background:none}
 .pie .quitar{color:var(--red)}
 
-/* Pantalla final */
-.fin{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.5rem 1.2rem;text-align:center}
-.fin h2{font-family:'DM Serif Display',Georgia,serif;font-size:1.6rem;color:var(--brown);font-weight:400;margin:.6rem 0}
+/* Paso del nombre */
+.campo{width:100%;border:2px solid var(--border);border-radius:14px;padding:.95rem 1rem;
+       font-size:1.05rem;font-weight:600;color:var(--brown);background:#fff;text-align:center}
+.campo:focus{border-color:var(--accent);outline:none}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-top:.7rem}
+.chip{background:#fff;border:1.5px solid var(--border);border-radius:99px;padding:.42rem .9rem;
+      font-size:.78rem;font-weight:600;color:var(--brown2)}
+.chip:active{border-color:var(--accent)}
+
+/* Bienvenida y final */
+.tarjeta{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.7rem 1.3rem;text-align:center;margin-top:1rem}
+.tarjeta h1,.tarjeta h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;color:var(--brown);line-height:1.25}
+.tarjeta h1{font-size:1.75rem;margin:.7rem 0 .5rem}
+.tarjeta h2{font-size:1.5rem;margin:.6rem 0}
+.tarjeta p{font-size:.9rem;color:#4A3B30;line-height:1.7;margin-bottom:.7rem}
+.comolo{text-align:left;background:var(--bg);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0}
+.comolo li{font-size:.85rem;color:#4A3B30;line-height:1.65;margin-bottom:.45rem}
 .resumen{text-align:left;background:var(--bg);border-radius:12px;padding:.9rem 1rem;margin:1rem 0}
-.resumen div{display:flex;justify-content:space-between;font-size:.84rem;color:var(--brown2);padding:.25rem 0}
+.resumen div{display:flex;justify-content:space-between;font-size:.84rem;color:var(--brown2);padding:.28rem 0}
 .resumen b{color:var(--brown)}
-.codigo{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:.82rem;line-height:1.6;
+.codigo{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;line-height:1.55;
         border:2px dashed var(--accent);border-radius:12px;padding:.9rem;background:#FFFCF6;
-        color:var(--brown);text-align:center;resize:none;min-height:110px}
-.pasos{text-align:left;margin:1.2rem 0 0;padding-left:1.2rem}
+        color:var(--brown);min-height:150px;resize:vertical}
+.pasos{text-align:left;margin:1rem 0 0;padding-left:1.2rem}
 .pasos li{font-size:.85rem;color:#4A3B30;line-height:1.7;margin-bottom:.35rem}
-.avanzado{margin-top:1.6rem;font-size:.78rem;color:var(--muted)}
-.avanzado summary{cursor:pointer;font-weight:600;color:var(--brown2)}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <div class="barra">
+  <div class="barra" id="barra" hidden>
     <div class="barra-top">
-      <span class="paso" id="paso">Foto 1 de 36</span>
-      <a class="salir" href="index.html">Salir</a>
+      <span class="paso" id="paso"></span>
+      <button class="salir" onclick="terminarAntes()">Guardar y salir</button>
     </div>
     <div class="pista"><i id="pista" style="width:0%"></i></div>
   </div>
-
   <div id="pantalla"></div>
 </div>
 
 <script src="assets/js/datos.js"></script>
 <script src="assets/js/tienda.js"></script>
 <script>
-const CLAVE = 'aydo_organizar_v1';
-const LETRA = {salas:'s', comedores:'c', habitaciones:'h', closets:'l', oficina:'o', complementos:'m'};
+const CLAVE = 'aydo_catalogo_v2';
 
-const ICONO = {salas:'🛋️', comedores:'🍽️', habitaciones:'🛏️', closets:'🚪', oficina:'💼', complementos:'✨'};
-const CORTO = {
-  salas:'Sala o sofá', comedores:'Comedor', habitaciones:'Cama o habitación',
-  closets:'Closet', oficina:'Escritorio u oficina', complementos:'Otro complemento'
+/* Sugerencia de nombre corto según el tipo de mueble elegido. */
+const SUGERENCIA = {
+  'sala-modular':'Sala', 'sofa':'Sofá', 'sofa-cama':'Sofá cama', 'poltrona':'Poltrona',
+  'mesa-comedor':'Comedor', 'silla-comedor':'Silla de comedor', 'silla-barra':'Silla de barra', 'bar':'Bar',
+  'cama':'Cama', 'cama-tapizada':'Cama tapizada', 'base-baul':'Base cama', 'mesa-noche':'Mesa de noche',
+  'tocador':'Tocador', 'camarote':'Camarote',
+  'buffet':'Buffet', 'arrimo':'Arrimo', 'recibidor':'Mueble de entrada', 'vitrina':'Vitrina', 'zapatero':'Zapatero',
+  'closet':'Closet', 'vestier':'Vestier', 'puerta':'Puerta',
+  'escritorio':'Escritorio', 'biblioteca':'Biblioteca', 'repisa':'Repisa',
+  'mesa-centro':'Mesa de centro', 'puff':'Puff', 'centro-entretenimiento':'Centro de entretenimiento',
+  'espejo':'Espejo', 'otro':'Mueble'
 };
 
-let i = 0;                 // foto actual
-let etapa = 'cat';         // 'cat' = elegir categoría, 'sub' = elegir tipo
-let catElegida = null;
-let respuestas = cargar();
+let i = 0;
+let etapa = 'cat';          // 'cat' | 'sub' | 'nombre'
+let catElegida = null, subElegida = null;
+let r = cargar();           // respuestas
 
 function cargar(){
   try{
@@ -96,151 +115,217 @@ function cargar(){
   }catch(e){}
   return PRODUCTOS.map(() => null);
 }
-function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(respuestas)); }catch(e){} }
+function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(r)); }catch(e){} }
 
+const P = () => document.getElementById('pantalla');
+const total = PRODUCTOS.length;
+
+/* ---------------- bienvenida ---------------- */
+function bienvenida(){
+  document.getElementById('barra').hidden = true;
+  const hechas = r.filter(Boolean).length;
+  P().innerHTML = `
+    <div class="tarjeta">
+      <div style="font-size:2.8rem">📸</div>
+      <h1>Ayúdanos a organizar el catálogo</h1>
+      <p>Vas a ver las <b>${total} fotos</b> de los muebles. En cada una nos dices
+         <b>qué mueble es</b> y <b>cómo se llama</b>.</p>
+      <ol class="comolo">
+        <li>Toca el tipo de mueble (sala, comedor, cama, buffet…).</li>
+        <li>Toca el tipo específico.</li>
+        <li>Escribe el nombre con el que lo vendes. Ese nombre es el que verán los clientes.</li>
+      </ol>
+      <p style="font-size:.82rem;color:var(--muted)">Toma unos 5 minutos. Puedes cerrar y seguir después,
+         se guarda solo. Si no sabes qué es alguna, usa el botón <b>«No estoy segura»</b>.</p>
+      <button class="btn-solid btn-block" style="margin-top:1rem" onclick="empezar()">
+        ${hechas ? `Continuar (llevas ${hechas} de ${total})` : 'Empezar'}
+      </button>
+      ${hechas ? `<button class="btn-outline btn-block" style="margin-top:.6rem" onclick="reiniciar()">Empezar de cero</button>` : ''}
+    </div>`;
+  window.scrollTo(0,0);
+}
+function empezar(){
+  const pend = r.findIndex(x => !x);
+  i = pend === -1 ? total : pend;
+  etapa = 'cat'; catElegida = subElegida = null;
+  pintar();
+}
+
+/* ---------------- flujo por foto ---------------- */
 function pintar(){
-  const total = PRODUCTOS.length;
+  if(i >= total){ final(); return; }
 
-  // ¿Ya se respondieron todas? -> pantalla final
-  if(i >= total){ pintarFin(); return; }
-
-  const p = PRODUCTOS[i];
+  document.getElementById('barra').hidden = false;
   document.getElementById('paso').textContent = `Foto ${i+1} de ${total}`;
   document.getElementById('pista').style.width = (i / total * 100) + '%';
 
-  const foto = `<div class="foto"><img src="${esc(p.foto)}" alt="Foto ${i+1}"/></div>`;
+  const p = PRODUCTOS[i];
+  const foto = c => `<div class="foto ${c||''}"><img src="${esc(p.foto)}" alt="Foto ${i+1}"/></div>`;
 
   if(etapa === 'cat'){
-    const botones = CATEGORIAS.map(c =>
-      `<button class="op" onclick="elegirCat('${c.id}')">
-         <span class="ic">${ICONO[c.id]}</span>${esc(CORTO[c.id])}</button>`).join('');
-    document.getElementById('pantalla').innerHTML = `
-      ${foto}
-      <h1 class="pregunta">¿Qué mueble es este?</h1>
-      <p class="ayuda">Toca la respuesta. Si te equivocas, puedes volver atrás.</p>
-      <div class="opciones">${botones}</div>
+    const visibles = CATEGORIAS.filter(c => c.id !== 'otro');
+    P().innerHTML = `
+      ${foto()}
+      <h2 class="pregunta">¿Qué mueble es este?</h2>
+      <p class="ayuda">Toca la respuesta. Si te equivocas puedes volver atrás.</p>
+      <div class="opciones">
+        ${visibles.map(c => `<button class="op" onclick="elegirCat('${c.id}')">
+            <span class="ic">${c.icono}</span>${esc(c.corto)}</button>`).join('')}
+        <button class="op dudo" onclick="elegirCat('otro')">🤔 No estoy segura / es otra cosa</button>
+      </div>
       <div class="pie">
-        <button onclick="atras()" ${i===0?'style="visibility:hidden"':''}>← Atrás</button>
-        <button class="quitar" onclick="quitar()">No sirve, quitar esta foto</button>
+        <button onclick="atras()">← Atrás</button>
+        <button class="quitar" onclick="quitar()">Quitar esta foto</button>
       </div>`;
+
+  }else if(etapa === 'sub'){
+    const c = catPorId(catElegida);
+    P().innerHTML = `
+      ${foto('chica')}
+      <h2 class="pregunta">¿Qué tipo de ${esc(c.nombre.toLowerCase())}?</h2>
+      <p class="ayuda">Elige el que más se parezca.</p>
+      <div class="opciones">
+        ${c.subs.map(s => `<button class="op ancha" onclick="elegirSub('${s.id}')">${esc(s.nombre)}</button>`).join('')}
+      </div>
+      <div class="pie"><button onclick="etapa='cat';pintar()">← Cambiar respuesta</button></div>`;
+
   }else{
     const c = catPorId(catElegida);
-    const botones = c.subs.map((s,k) =>
-      `<button class="op ancha" onclick="elegirSub(${k})">${esc(s.nombre)}</button>`).join('');
-    document.getElementById('pantalla').innerHTML = `
-      ${foto}
-      <h1 class="pregunta">¿Qué tipo de ${esc(c.nombre.toLowerCase())}?</h1>
-      <p class="ayuda">Última pregunta de esta foto.</p>
-      <div class="opciones">${botones}</div>
-      <div class="pie">
-        <button onclick="etapa='cat';pintar()">← Cambiar respuesta</button>
-      </div>`;
+    const s = c.subs.find(x => x.id === subElegida);
+    const previo = (r[i] && r[i].nombre) || '';
+    const sug = SUGERENCIA[subElegida] || s.nombre;
+    P().innerHTML = `
+      ${foto('chica')}
+      <h2 class="pregunta">¿Cómo se llama?</h2>
+      <p class="ayuda">Este nombre es el que van a ver los clientes en la página.<br>
+         Ejemplo: «${esc(sug)} Milán» o simplemente «${esc(sug)}».</p>
+      <input class="campo" id="nom" enterkeyhint="next" autocomplete="off"
+             placeholder="${esc(sug)}" value="${esc(previo)}"/>
+      <div class="chips">
+        <button class="chip" onclick="ponerNombre('${esc(sug)}')">Usar «${esc(sug)}»</button>
+        ${p.nombre !== sug ? `<button class="chip" onclick="ponerNombre('${esc(p.nombre)}')">Usar «${esc(p.nombre)}»</button>` : ''}
+      </div>
+      <button class="btn-solid btn-block" style="margin-top:1.1rem" onclick="guardarNombre()">Siguiente →</button>
+      <div class="pie"><button onclick="etapa='sub';pintar()">← Cambiar el tipo</button></div>`;
+
+    const campo = document.getElementById('nom');
+    campo.focus();
+    campo.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); guardarNombre(); } });
   }
   window.scrollTo(0,0);
 }
 
 function elegirCat(catId){
-  const c = catPorId(catId);
-  if(c.subs.length === 1){ registrar(catId, 0); return; }   // sin segunda pregunta
   catElegida = catId;
-  etapa = 'sub';
+  const c = catPorId(catId);
+  if(c.subs.length === 1){ subElegida = c.subs[0].id; etapa = 'nombre'; }
+  else etapa = 'sub';
   pintar();
 }
-function elegirSub(k){ registrar(catElegida, k); }
+function elegirSub(subId){ subElegida = subId; etapa = 'nombre'; pintar(); }
+function ponerNombre(t){ document.getElementById('nom').value = t; }
 
-function registrar(catId, sub){
-  respuestas[i] = {cat:catId, sub:sub};
+function guardarNombre(){
+  const campo = document.getElementById('nom');
+  const nombre = (campo.value || campo.placeholder).trim();
+  r[i] = {cat:catElegida, sub:subElegida, nombre};
   guardar();
-  etapa = 'cat'; catElegida = null;
+  etapa = 'cat'; catElegida = subElegida = null;
   i++;
   pintar();
 }
 function quitar(){
-  respuestas[i] = {cat:'x', sub:0};
+  r[i] = {cat:'quitar', sub:'quitar', nombre:''};
   guardar();
-  etapa = 'cat'; catElegida = null;
+  etapa = 'cat'; catElegida = subElegida = null;
   i++;
   pintar();
 }
 function atras(){
-  if(i > 0) i--;
-  etapa = 'cat'; catElegida = null;
+  if(i > 0){ i--; } else { bienvenida(); return; }
+  etapa = 'cat'; catElegida = subElegida = null;
   pintar();
 }
+/* Todo se guarda solo, así que no hace falta preguntar nada:
+   se muestra el resultado y desde ahí puede volver a revisar. */
+function terminarAntes(){ final(); }
 
-/* ---------- pantalla final ---------- */
-function codigo(){
-  return 'AYDO1-' + PRODUCTOS.length + ':' +
-    respuestas.map(r => r ? (r.cat === 'x' ? 'x0' : LETRA[r.cat] + r.sub) : '??').join('');
+/* ---------------- resultado ---------------- */
+function texto(){
+  const filas = r.map((x, n) => {
+    const num = String(n+1).padStart(2,'0');
+    if(!x)                   return `${num}|PENDIENTE|-|-`;
+    if(x.cat === 'quitar')   return `${num}|QUITAR|-|-`;
+    return `${num}|${x.cat}|${x.sub}|${x.nombre}`;
+  });
+  return `CATALOGO AYDO v2 · ${total} fotos\n` + filas.join('\n') + '\nFIN';
 }
 
-function pintarFin(){
-  document.getElementById('paso').textContent = '¡Terminaste!';
+function final(){
+  document.getElementById('barra').hidden = false;
+  document.getElementById('paso').textContent = 'Resultado';
   document.getElementById('pista').style.width = '100%';
 
   const cuenta = {};
-  respuestas.forEach(r => {
-    if(!r) return;
-    const k = r.cat === 'x' ? 'quitadas' : r.cat;
+  r.forEach(x => {
+    const k = !x ? 'pendiente' : (x.cat === 'quitar' ? 'quitar' : x.cat);
     cuenta[k] = (cuenta[k] || 0) + 1;
   });
   const filas = CATEGORIAS.filter(c => cuenta[c.id])
-    .map(c => `<div><span>${ICONO[c.id]} ${esc(c.nombre)}</span><b>${cuenta[c.id]}</b></div>`).join('') +
-    (cuenta.quitadas ? `<div><span>🗑️ Fotos que quitaste</span><b>${cuenta.quitadas}</b></div>` : '');
+      .map(c => `<div><span>${c.icono} ${esc(c.nombre)}</span><b>${cuenta[c.id]}</b></div>`).join('')
+    + (cuenta.quitar    ? `<div><span>🗑️ Fotos para quitar</span><b>${cuenta.quitar}</b></div>` : '')
+    + (cuenta.pendiente ? `<div><span>⏳ Sin responder</span><b>${cuenta.pendiente}</b></div>` : '');
 
-  document.getElementById('pantalla').innerHTML = `
-    <div class="fin">
-      <div style="font-size:3rem">🎉</div>
-      <h2>¡Listo! Ya clasificaste tus ${PRODUCTOS.length} fotos</h2>
+  const t = texto();
+  const mensaje = 'Hola, ya organicé el catálogo de la tienda. Este es el resultado, pásaselo tal cual 👇\n\n' + t;
+
+  P().innerHTML = `
+    <div class="tarjeta">
+      <div style="font-size:2.8rem">${cuenta.pendiente ? '💾' : '🎉'}</div>
+      <h2>${cuenta.pendiente ? 'Guardado' : '¡Listo, terminaste!'}</h2>
       <div class="resumen">${filas}</div>
 
-      <p style="font-size:.88rem;color:#4A3B30;line-height:1.65;margin-bottom:.8rem">
-        Ahora copia este código y <b>pégalo en el chat</b>. Yo me encargo de todo lo demás.</p>
+      <p>Ahora envíale este resultado a quien está armando la página.</p>
 
-      <textarea class="codigo" id="cod" readonly onclick="this.select()">${codigo()}</textarea>
-
-      <button class="btn-solid btn-block" style="margin-top:.9rem" onclick="copiar()">📋 Copiar el código</button>
+      <button class="btn-green btn-block" onclick="enviarWhatsApp()">💬 Enviar por WhatsApp</button>
+      <button class="btn-outline btn-block" style="margin-top:.6rem" onclick="copiar()">📋 Copiar el texto</button>
 
       <ol class="pasos">
-        <li>Toca <b>«Copiar el código»</b>.</li>
-        <li>Vuelve al chat y <b>pega</b> el código (mantén el dedo presionado y elige «Pegar»).</li>
-        <li>Envíalo. Yo actualizo la página y en un par de minutos la ves organizada.</li>
+        <li>Toca <b>«Enviar por WhatsApp»</b> y elige el contacto.</li>
+        <li>Si prefieres, toca <b>«Copiar el texto»</b> y pégalo donde quieras.</li>
       </ol>
 
-      <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1.3rem">
-        <button class="btn-outline" onclick="i=0;etapa='cat';pintar()">Revisar las fotos otra vez</button>
+      <textarea class="codigo" id="cod" readonly onclick="this.select()">${esc(t)}</textarea>
+
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1.2rem">
+        <button class="btn-outline" onclick="i=0;etapa='cat';catElegida=subElegida=null;pintar()">Revisar las fotos</button>
         <button class="btn-outline" onclick="reiniciar()">Empezar de cero</button>
       </div>
-
-      <details class="avanzado">
-        <summary>Opción avanzada (solo si sabes editar archivos)</summary>
-        <p style="margin-top:.6rem;line-height:1.6">Si algún día quieres hacerlo tú, este código equivale
-        a reordenar el bloque <code>const PRODUCTOS</code> del archivo
-        <code>assets/js/datos.js</code>. No necesitas hacerlo: mándame el código y yo lo hago.</p>
-      </details>
     </div>`;
+
+  window.__mensaje = mensaje;
   window.scrollTo(0,0);
 }
 
+function enviarWhatsApp(){
+  window.open('https://wa.me/?text=' + encodeURIComponent(window.__mensaje), '_blank', 'noopener');
+}
 function copiar(){
   const t = document.getElementById('cod');
-  t.select(); t.setSelectionRange(0, 99999);
-  const ok = () => alert('¡Código copiado! Ahora vuelve al chat y pégalo.');
-  if(navigator.clipboard){ navigator.clipboard.writeText(t.value).then(ok, ()=>{document.execCommand('copy');ok();}); }
-  else { document.execCommand('copy'); ok(); }
+  t.select(); t.setSelectionRange(0, 999999);
+  const listo = () => alert('¡Texto copiado! Ya lo puedes pegar y enviar.');
+  if(navigator.clipboard) navigator.clipboard.writeText(t.value).then(listo, () => { document.execCommand('copy'); listo(); });
+  else { document.execCommand('copy'); listo(); }
 }
 function reiniciar(){
   if(!confirm('¿Borrar todo y empezar de cero?')) return;
   try{ localStorage.removeItem(CLAVE); }catch(e){}
-  respuestas = PRODUCTOS.map(() => null);
-  i = 0; etapa = 'cat'; catElegida = null;
-  pintar();
+  r = PRODUCTOS.map(() => null);
+  i = 0; etapa = 'cat'; catElegida = subElegida = null;
+  bienvenida();
 }
 
-/* Si ya venía respondiendo, retoma donde quedó. */
-const pendiente = respuestas.findIndex(r => !r);
-i = pendiente === -1 ? PRODUCTOS.length : pendiente;
-pintar();
+bienvenida();
 </script>
 </body>
 </html>

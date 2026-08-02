@@ -41,11 +41,11 @@
 <script>
 iniciarPagina('catalogo');
 
-$('#cats').innerHTML = CATEGORIAS.map((c,i)=>{
+$('#cats').innerHTML = categoriasVisibles().map((c,i)=>{
   const n = prodsDeCat(c.id).length;
   const etiqueta = n === 1 ? '1 diseño publicado' : n + ' diseños publicados';
   return `<a class="cat-card rv ${i===0?'big':''}" href="categoria.html?c=${c.id}">
-    <img src="${esc(c.portada)}" alt="${esc(c.nombre)}" loading="lazy"/>
+    <img src="${esc(portadaDe(c.id))}" alt="${esc(c.nombre)}" loading="lazy"/>
     <div class="cat-info">
       <span class="cat-name">${c.icono} ${esc(c.nombre)}</span>
       <span class="cat-desc">${esc(c.desc)} · ${etiqueta}</span>

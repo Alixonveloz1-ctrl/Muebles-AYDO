@@ -42,7 +42,8 @@
 <script>
 iniciarPagina('catalogo');
 
-const cat = catPorId(param('c'));
+// Solo se puede entrar a categorías públicas que tengan productos.
+const cat = categoriasVisibles().find(c => c.id === param('c'));
 if(!cat){ location.replace('catalogo.html'); }
 
 document.title = cat.nombre + ' | ' + NEGOCIO.nombre;

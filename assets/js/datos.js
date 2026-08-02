@@ -89,36 +89,54 @@ const PAGOS = {
 
 /* --------------------------------------------------------------------------
    3) CATEGORÍAS (el catálogo se navega por aquí, no como lista suelta)
+
+   La foto de portada de cada categoría se toma sola del primer producto que
+   tenga esa categoría, así nunca queda una portada que no corresponde.
+   Las categorías que no tengan ningún producto no se muestran en la web.
    -------------------------------------------------------------------------- */
 const CATEGORIAS = [
-  { id:'salas',        nombre:'Salas y Sofás',       desc:'Salas modulares, sofás y sofá camas',
-    icono:'🛋️', portada:'https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg', destacada:true,
+  { id:'salas',        nombre:'Salas y Sofás',        desc:'Salas modulares, sofás y sofá camas',
+    icono:'🛋️', corto:'Sala o sofá',
     subs:[ {id:'sala-modular',nombre:'Salas modulares'}, {id:'sofa',nombre:'Sofás'},
            {id:'sofa-cama',nombre:'Sofá camas'}, {id:'poltrona',nombre:'Poltronas y sillas'} ] },
 
-  { id:'comedores',    nombre:'Comedores',            desc:'Mesas de comedor, sillas y sillas de barra',
-    icono:'🍽️', portada:'https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg', destacada:true,
+  { id:'comedores',    nombre:'Comedores',            desc:'Mesas de comedor, sillas, barras y bares',
+    icono:'🍽️', corto:'Comedor',
     subs:[ {id:'mesa-comedor',nombre:'Mesas de comedor'}, {id:'silla-comedor',nombre:'Sillas de comedor'},
-           {id:'silla-barra',nombre:'Sillas de barra'} ] },
+           {id:'silla-barra',nombre:'Sillas de barra'}, {id:'bar',nombre:'Bares y barras'} ] },
 
-  { id:'habitaciones', nombre:'Habitaciones',         desc:'Camas, camas tapizadas, mesas de noche y tocadores',
-    icono:'🛏️', portada:'https://i.ibb.co/SXRC3MMM/IMG-20250427-WA0139.jpg', destacada:true,
+  { id:'habitaciones', nombre:'Habitaciones',         desc:'Camas, mesas de noche, tocadores y camarotes',
+    icono:'🛏️', corto:'Cama o habitación',
     subs:[ {id:'cama',nombre:'Camas'}, {id:'cama-tapizada',nombre:'Camas tapizadas'},
-           {id:'base-baul',nombre:'Bases y baúles'}, {id:'mesa-noche',nombre:'Mesas de noche'},
-           {id:'tocador',nombre:'Tocadores'} ] },
+           {id:'base-baul',nombre:'Bases y baúles'}, {id:'mesa-noche',nombre:'Mesas de noche / nocheros'},
+           {id:'tocador',nombre:'Tocadores / peinadores'}, {id:'camarote',nombre:'Camarotes y camas nido'} ] },
 
-  { id:'closets',      nombre:'Closets y Vestier',    desc:'Closets a la medida y vestier abiertos',
-    icono:'🚪', portada:'https://i.ibb.co/B533Z9Qw/a243ff2b03728584178dcb0bbdfa03e9.jpg',
-    subs:[ {id:'closet',nombre:'Closets'}, {id:'vestier',nombre:'Vestier'} ] },
+  { id:'buffets',      nombre:'Buffets y Recibidores',desc:'Buffets, arrimos, consolas, vitrinas y muebles de entrada',
+    icono:'🗄️', corto:'Buffet o mueble de entrada',
+    subs:[ {id:'buffet',nombre:'Buffets y bufeteras'}, {id:'arrimo',nombre:'Arrimos y consolas'},
+           {id:'recibidor',nombre:'Muebles de entrada'}, {id:'vitrina',nombre:'Vitrinas'},
+           {id:'zapatero',nombre:'Zapateros y percheros'} ] },
 
-  { id:'oficina',      nombre:'Oficina y Escritorios',desc:'Escritorios, bibliotecas y muebles de trabajo',
-    icono:'💼', portada:'https://i.ibb.co/j9H2Fnvq/970965ee06b1ca729e92b6de6d2ca5bf.jpg',
-    subs:[ {id:'escritorio',nombre:'Escritorios'}, {id:'biblioteca',nombre:'Bibliotecas'} ] },
+  { id:'closets',      nombre:'Closets y Vestier',    desc:'Closets a la medida, vestier y divisiones',
+    icono:'🚪', corto:'Closet',
+    subs:[ {id:'closet',nombre:'Closets'}, {id:'vestier',nombre:'Vestier'},
+           {id:'puerta',nombre:'Puertas y divisiones'} ] },
 
-  { id:'complementos', nombre:'Complementos',         desc:'Mesas de centro, puffs, centros de entretenimiento',
-    icono:'✨', portada:'https://i.ibb.co/bjL1hYwK/IMG-20250710-WA0013.jpg',
-    subs:[ {id:'mesa-centro',nombre:'Mesas de centro'}, {id:'puff',nombre:'Puffs y butacos'},
-           {id:'centro-entretenimiento',nombre:'Centros de entretenimiento'}, {id:'espejo',nombre:'Espejos'} ] }
+  { id:'oficina',      nombre:'Oficina y Escritorios',desc:'Escritorios, bibliotecas y repisas',
+    icono:'💼', corto:'Escritorio u oficina',
+    subs:[ {id:'escritorio',nombre:'Escritorios'}, {id:'biblioteca',nombre:'Bibliotecas'},
+           {id:'repisa',nombre:'Repisas y entrepaños'} ] },
+
+  { id:'complementos', nombre:'Complementos',         desc:'Mesas de centro, puffs, centros de entretenimiento y espejos',
+    icono:'✨', corto:'Otro complemento',
+    subs:[ {id:'mesa-centro',nombre:'Mesas de centro y auxiliares'}, {id:'puff',nombre:'Puffs y butacos'},
+           {id:'centro-entretenimiento',nombre:'Centros de entretenimiento'}, {id:'espejo',nombre:'Espejos'} ] },
+
+  /* Salida de emergencia: si un mueble no encaja en nada, se marca aquí y se
+     revisa aparte. Esta categoría nunca se muestra en la web. */
+  { id:'otro',         nombre:'Por revisar',          desc:'Muebles sin clasificar',
+    icono:'🤔', corto:'Otro / no estoy segura', oculta:true,
+    subs:[ {id:'otro',nombre:'Sin clasificar'} ] }
 ];
 
 /* --------------------------------------------------------------------------
@@ -134,9 +152,12 @@ const CATEGORIAS = [
                    revisarlas todas y generar este archivo ya corregido.
    -------------------------------------------------------------------------- */
 const PRODUCTOS = [
+  /* ---------------- BUFFETS Y RECIBIDORES ---------------- */
+  /* Verificado por el cliente: esta foto es un buffet, no una sala. */
+  {id:'buffet-1',           nombre:'Buffet',                    cat:'buffets', sub:'buffet', precio:null, destacado:true,
+   foto:'https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg', verificado:true},
+
   /* ---------------- SALAS Y SOFÁS ---------------- */
-  {id:'sala-modular',       nombre:'Sala Modular',              cat:'salas', sub:'sala-modular', precio:null, destacado:true,
-   foto:'https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg', verificado:false},
   {id:'sala-l-multi',       nombre:'Sala en L Multifuncional',  cat:'salas', sub:'sala-modular', precio:null, destacado:true,
    foto:'https://i.ibb.co/yc5cpFG3/IMG-20250427-WA0190.jpg', verificado:false},
   {id:'sala-nube-1',        nombre:'Sala Nube 1',               cat:'salas', sub:'sala-modular', precio:null,
@@ -243,9 +264,10 @@ const TESTIMONIOS = [
    -------------------------------------------------------------------------- */
 const SIN_FOTO = {
   salas:        ['Poltronas y sillas de descanso', 'Salas en L a la medida'],
-  comedores:    ['Sillas de comedor tapizadas', 'Sillas de barra', 'Barras auxiliares'],
-  habitaciones: ['Mesas de noche', 'Tocadores y espejos', 'Camas nido y camarotes'],
-  closets:      ['Vestier abiertos', 'Puertas corredizas'],
+  comedores:    ['Sillas de comedor tapizadas', 'Sillas de barra', 'Bares y barras'],
+  habitaciones: ['Mesas de noche', 'Tocadores y peinadores', 'Camarotes y camas nido'],
+  buffets:      ['Arrimos y consolas', 'Vitrinas', 'Zapateros y percheros'],
+  closets:      ['Vestier abiertos', 'Puertas corredizas y divisiones'],
   oficina:      ['Bibliotecas y repisas', 'Escritorios en L', 'Muebles para recepción'],
   complementos: ['Mesas de centro y auxiliares', 'Puffs y butacos', 'Espejos decorativos']
 };

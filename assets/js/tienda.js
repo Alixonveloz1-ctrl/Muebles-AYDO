@@ -35,6 +35,15 @@ function hayPendientes(obj){
 function catPorId(id){ return CATEGORIAS.find(c=>c.id===id); }
 function prodPorId(id){ return PRODUCTOS.find(p=>p.id===id); }
 function prodsDeCat(id){ return PRODUCTOS.filter(p=>p.cat===id); }
+/** Categorías que se muestran al público: las que tienen productos y no están ocultas. */
+function categoriasVisibles(){
+  return CATEGORIAS.filter(c => !c.oculta && prodsDeCat(c.id).length > 0);
+}
+/** La portada de una categoría es la foto de su primer producto: nunca se desactualiza. */
+function portadaDe(catId){
+  const p = prodsDeCat(catId).find(x => x.foto);
+  return p ? p.foto : '';
+}
 function param(n){ return new URLSearchParams(location.search).get(n); }
 
 /* ---------- carrito ---------- */
@@ -121,7 +130,7 @@ function abrirMenu(){ $('#mob').classList.add('open'); $('#ov').classList.add('s
 function cerrarMenu(){ $('#mob').classList.remove('open'); $('#ov').classList.remove('show'); }
 
 function renderFooter(){
-  const cats = CATEGORIAS.map(c=>`<a href="categoria.html?c=${c.id}">${esc(c.nombre)}</a>`).join('');
+  const cats = categoriasVisibles().map(c=>`<a href="categoria.html?c=${c.id}">${esc(c.nombre)}</a>`).join('');
   document.body.insertAdjacentHTML('beforeend', `
   <footer>
     <div class="ft-top">
