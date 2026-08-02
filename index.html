@@ -231,10 +231,12 @@ if(typeof TESTIMONIOS !== 'undefined' && TESTIMONIOS.length){
 $('#clist').innerHTML = `
   <div class="ci"><div class="ci-ico">📍</div><div class="ci-txt"><strong>Dirección</strong>
     <span>${esc(NEGOCIO.direccion)}, ${esc(NEGOCIO.ciudad)}</span></div></div>
-  <div class="ci"><div class="ci-ico">📱</div><div class="ci-txt"><strong>WhatsApp</strong>
+  <div class="ci"><div class="ci-ico">💬</div><div class="ci-txt"><strong>WhatsApp</strong>
     <a href="${wa('¡Hola!')}" target="_blank" rel="noopener">${esc(NEGOCIO.tel)}</a></div></div>
+  <div class="ci"><div class="ci-ico">📞</div><div class="ci-txt"><strong>Llámanos</strong>
+    ${telLink()}</div></div>
   <div class="ci"><div class="ci-ico">✉️</div><div class="ci-txt"><strong>Correo</strong>
-    <a href="mailto:${esc(NEGOCIO.email)}">${esc(NEGOCIO.email)}</a></div></div>
+    ${correoLink()}</div></div>
   <div class="ci"><div class="ci-ico">🕒</div><div class="ci-txt"><strong>Horario</strong>
     <span>${esc(NEGOCIO.horario)}</span></div></div>`;
 

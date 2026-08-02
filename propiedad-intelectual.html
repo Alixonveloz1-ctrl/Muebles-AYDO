@@ -128,7 +128,7 @@ $('#botonAviso').innerHTML =
   '">✉️ Enviar un aviso de infracción</a>';
 $('#contactoBloque').innerHTML =
   esc(NEGOCIO.nombre) + ' · ' + esc(NEGOCIO.direccion) + ', ' + esc(NEGOCIO.ciudad) + '<br>' +
-  '<a href="mailto:' + esc(NEGOCIO.email) + '">' + esc(NEGOCIO.email) + '</a> · ' + esc(NEGOCIO.tel);
+  correoLink() + ' · ' + telLink();
 </script>
 </body>
 </html>

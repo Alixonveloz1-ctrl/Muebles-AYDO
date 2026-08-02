@@ -137,7 +137,7 @@ $('#resumen').innerHTML =
 $('#datosEmpresa').innerHTML =
   `<b style="color:var(--brown)">Vendedor</b><br>${dato(NEGOCIO.razonSocial)}<br>
    NIT ${dato(NEGOCIO.nit)}<br>${esc(NEGOCIO.direccion)}, ${esc(NEGOCIO.ciudad)}<br>
-   ${esc(NEGOCIO.tel)} · ${esc(NEGOCIO.email)}<br>
+   ${telLink()} · ${correoLink()}<br>
    <a href="pqrs.html" style="color:var(--brown2);text-decoration:underline">Canal de PQRS</a>`;
 
 /* ---- formas de pago disponibles ---- */

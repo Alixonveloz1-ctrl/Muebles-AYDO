@@ -56,10 +56,26 @@ function dato(v, reemplazo){
  * de mostrarse a medias.
  */
 function lineaLegal(){
-  const partes = [ pendiente(NEGOCIO.razonSocial) ? NEGOCIO.nombre : NEGOCIO.razonSocial ];
-  if(!pendiente(NEGOCIO.nit)) partes.push('NIT ' + NEGOCIO.nit);
-  partes.push(NEGOCIO.direccion + ', ' + NEGOCIO.ciudad, NEGOCIO.tel, NEGOCIO.email);
-  return partes.map(esc).join(' · ');
+  const partes = [ esc(pendiente(NEGOCIO.razonSocial) ? NEGOCIO.nombre : NEGOCIO.razonSocial) ];
+  if(!pendiente(NEGOCIO.nit)) partes.push('NIT ' + esc(NEGOCIO.nit));
+  partes.push(esc(NEGOCIO.direccion + ', ' + NEGOCIO.ciudad));
+  partes.push(telLink());
+  partes.push(correoLink());
+  return partes.join(' · ');
+}
+
+/**
+ * El teléfono como enlace para llamar.
+ * Se usa el formato internacional (+57...) porque es el estándar de los
+ * enlaces tel:. Desde Colombia el celular marca igual —la red resuelve el
+ * código de país— y además permite llamar desde el exterior, cosa que no
+ * pasaría si se dejara solo el número local.
+ */
+function telLink(texto){
+  return `<a href="tel:+${esc(NEGOCIO.telPlano)}">${esc(texto || NEGOCIO.tel)}</a>`;
+}
+function correoLink(texto){
+  return `<a href="mailto:${esc(NEGOCIO.email)}">${esc(texto || NEGOCIO.email)}</a>`;
 }
 function catPorId(id){ return CATEGORIAS.find(c=>c.id===id); }
 function prodPorId(id){ return PRODUCTOS.find(p=>p.id===id); }

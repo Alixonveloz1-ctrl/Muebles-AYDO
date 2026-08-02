@@ -30,6 +30,7 @@
         <table>
           <tr><th>Canal</th><th>Contacto</th><th>Horario</th></tr>
           <tr><td>WhatsApp</td><td id="cWa"></td><td id="cHor1"></td></tr>
+          <tr><td>Llamada telefónica</td><td id="cTel"></td><td id="cHor3"></td></tr>
           <tr><td>Correo electrónico</td><td id="cMail"></td><td>Siempre disponible</td></tr>
           <tr><td>Punto de venta</td><td id="cDir"></td><td id="cHor2"></td></tr>
         </table>
@@ -104,7 +105,9 @@ $('#d1').textContent    = NEGOCIO.diasPQR;
 $('#cWa').innerHTML     = '<a href="' + wa('Hola, quiero radicar una PQRS.') + '" target="_blank" rel="noopener">' + esc(NEGOCIO.tel) + '</a>';
 $('#cMail').innerHTML   = '<a href="mailto:' + esc(NEGOCIO.email) + '">' + esc(NEGOCIO.email) + '</a>';
 $('#cDir').textContent  = NEGOCIO.direccion + ', ' + NEGOCIO.ciudad;
+$('#cTel').innerHTML    = telLink();
 $('#cHor1').textContent = NEGOCIO.horario;
+$('#cHor3').textContent = NEGOCIO.horario;
 $('#cHor2').textContent = NEGOCIO.horario;
 
 const plantilla =
