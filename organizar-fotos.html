@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="theme-color" content="#3B2A1E"/>
+<title>Organizar mis fotos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/estilo.css"/>
+<style>
+/* Esta página está pensada para usarse con el pulgar, en el celular. */
+body{background:#F4F1ED}
+.app{max-width:540px;margin:0 auto;padding:0 1rem 3rem;min-height:100vh}
+
+.barra{position:sticky;top:0;z-index:10;background:#F4F1ED;padding:.9rem 0 .7rem}
+.barra-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
+.paso{font-size:.85rem;font-weight:700;color:var(--brown)}
+.salir{font-size:.75rem;color:var(--muted);text-decoration:underline}
+.pista{height:7px;background:#E3DAD968;border-radius:99px;overflow:hidden}
+.pista i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+
+.foto{width:100%;aspect-ratio:4/3;background:#2A211B;border-radius:16px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center}
+.foto img{width:100%;height:100%;object-fit:contain}
+
+.pregunta{font-family:'DM Serif Display',Georgia,serif;font-size:1.45rem;color:var(--brown);
+          text-align:center;margin:1.1rem 0 .2rem;line-height:1.25}
+.ayuda{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.5}
+
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.op{min-height:78px;background:#fff;border:2px solid var(--border);border-radius:14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;
+    font-size:.86rem;font-weight:600;color:var(--brown);line-height:1.25;text-align:center;padding:.6rem .5rem;
+    transition:transform .12s,border-color .12s,background .12s;-webkit-tap-highlight-color:transparent}
+.op .ic{font-size:1.6rem;line-height:1}
+.op:active{transform:scale(.96);border-color:var(--accent);background:#FFFCF6}
+.op.ancha{grid-column:1/-1;min-height:62px;flex-direction:row;gap:.5rem}
+
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;gap:.8rem}
+.pie button{font-size:.82rem;font-weight:600;color:var(--brown2);padding:.6rem .2rem}
+.pie .quitar{color:var(--red)}
+
+/* Pantalla final */
+.fin{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.5rem 1.2rem;text-align:center}
+.fin h2{font-family:'DM Serif Display',Georgia,serif;font-size:1.6rem;color:var(--brown);font-weight:400;margin:.6rem 0}
+.resumen{text-align:left;background:var(--bg);border-radius:12px;padding:.9rem 1rem;margin:1rem 0}
+.resumen div{display:flex;justify-content:space-between;font-size:.84rem;color:var(--brown2);padding:.25rem 0}
+.resumen b{color:var(--brown)}
+.codigo{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:.82rem;line-height:1.6;
+        border:2px dashed var(--accent);border-radius:12px;padding:.9rem;background:#FFFCF6;
+        color:var(--brown);text-align:center;resize:none;min-height:110px}
+.pasos{text-align:left;margin:1.2rem 0 0;padding-left:1.2rem}
+.pasos li{font-size:.85rem;color:#4A3B30;line-height:1.7;margin-bottom:.35rem}
+.avanzado{margin-top:1.6rem;font-size:.78rem;color:var(--muted)}
+.avanzado summary{cursor:pointer;font-weight:600;color:var(--brown2)}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="barra">
+    <div class="barra-top">
+      <span class="paso" id="paso">Foto 1 de 36</span>
+      <a class="salir" href="index.html">Salir</a>
+    </div>
+    <div class="pista"><i id="pista" style="width:0%"></i></div>
+  </div>
+
+  <div id="pantalla"></div>
+</div>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/tienda.js"></script>
+<script>
+const CLAVE = 'aydo_organizar_v1';
+const LETRA = {salas:'s', comedores:'c', habitaciones:'h', closets:'l', oficina:'o', complementos:'m'};
+
+const ICONO = {salas:'🛋️', comedores:'🍽️', habitaciones:'🛏️', closets:'🚪', oficina:'💼', complementos:'✨'};
+const CORTO = {
+  salas:'Sala o sofá', comedores:'Comedor', habitaciones:'Cama o habitación',
+  closets:'Closet', oficina:'Escritorio u oficina', complementos:'Otro complemento'
+};
+
+let i = 0;                 // foto actual
+let etapa = 'cat';         // 'cat' = elegir categoría, 'sub' = elegir tipo
+let catElegida = null;
+let respuestas = cargar();
+
+function cargar(){
+  try{
+    const g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    if(Array.isArray(g) && g.length === PRODUCTOS.length) return g;
+  }catch(e){}
+  return PRODUCTOS.map(() => null);
+}
+function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(respuestas)); }catch(e){} }
+
+function pintar(){
+  const total = PRODUCTOS.length;
+
+  // ¿Ya se respondieron todas? -> pantalla final
+  if(i >= total){ pintarFin(); return; }
+
+  const p = PRODUCTOS[i];
+  document.getElementById('paso').textContent = `Foto ${i+1} de ${total}`;
+  document.getElementById('pista').style.width = (i / total * 100) + '%';
+
+  const foto = `<div class="foto"><img src="${esc(p.foto)}" alt="Foto ${i+1}"/></div>`;
+
+  if(etapa === 'cat'){
+    const botones = CATEGORIAS.map(c =>
+      `<button class="op" onclick="elegirCat('${c.id}')">
+         <span class="ic">${ICONO[c.id]}</span>${esc(CORTO[c.id])}</button>`).join('');
+    document.getElementById('pantalla').innerHTML = `
+      ${foto}
+      <h1 class="pregunta">¿Qué mueble es este?</h1>
+      <p class="ayuda">Toca la respuesta. Si te equivocas, puedes volver atrás.</p>
+      <div class="opciones">${botones}</div>
+      <div class="pie">
+        <button onclick="atras()" ${i===0?'style="visibility:hidden"':''}>← Atrás</button>
+        <button class="quitar" onclick="quitar()">No sirve, quitar esta foto</button>
+      </div>`;
+  }else{
+    const c = catPorId(catElegida);
+    const botones = c.subs.map((s,k) =>
+      `<button class="op ancha" onclick="elegirSub(${k})">${esc(s.nombre)}</button>`).join('');
+    document.getElementById('pantalla').innerHTML = `
+      ${foto}
+      <h1 class="pregunta">¿Qué tipo de ${esc(c.nombre.toLowerCase())}?</h1>
+      <p class="ayuda">Última pregunta de esta foto.</p>
+      <div class="opciones">${botones}</div>
+      <div class="pie">
+        <button onclick="etapa='cat';pintar()">← Cambiar respuesta</button>
+      </div>`;
+  }
+  window.scrollTo(0,0);
+}
+
+function elegirCat(catId){
+  const c = catPorId(catId);
+  if(c.subs.length === 1){ registrar(catId, 0); return; }   // sin segunda pregunta
+  catElegida = catId;
+  etapa = 'sub';
+  pintar();
+}
+function elegirSub(k){ registrar(catElegida, k); }
+
+function registrar(catId, sub){
+  respuestas[i] = {cat:catId, sub:sub};
+  guardar();
+  etapa = 'cat'; catElegida = null;
+  i++;
+  pintar();
+}
+function quitar(){
+  respuestas[i] = {cat:'x', sub:0};
+  guardar();
+  etapa = 'cat'; catElegida = null;
+  i++;
+  pintar();
+}
+function atras(){
+  if(i > 0) i--;
+  etapa = 'cat'; catElegida = null;
+  pintar();
+}
+
+/* ---------- pantalla final ---------- */
+function codigo(){
+  return 'AYDO1-' + PRODUCTOS.length + ':' +
+    respuestas.map(r => r ? (r.cat === 'x' ? 'x0' : LETRA[r.cat] + r.sub) : '??').join('');
+}
+
+function pintarFin(){
+  document.getElementById('paso').textContent = '¡Terminaste!';
+  document.getElementById('pista').style.width = '100%';
+
+  const cuenta = {};
+  respuestas.forEach(r => {
+    if(!r) return;
+    const k = r.cat === 'x' ? 'quitadas' : r.cat;
+    cuenta[k] = (cuenta[k] || 0) + 1;
+  });
+  const filas = CATEGORIAS.filter(c => cuenta[c.id])
+    .map(c => `<div><span>${ICONO[c.id]} ${esc(c.nombre)}</span><b>${cuenta[c.id]}</b></div>`).join('') +
+    (cuenta.quitadas ? `<div><span>🗑️ Fotos que quitaste</span><b>${cuenta.quitadas}</b></div>` : '');
+
+  document.getElementById('pantalla').innerHTML = `
+    <div class="fin">
+      <div style="font-size:3rem">🎉</div>
+      <h2>¡Listo! Ya clasificaste tus ${PRODUCTOS.length} fotos</h2>
+      <div class="resumen">${filas}</div>
+
+      <p style="font-size:.88rem;color:#4A3B30;line-height:1.65;margin-bottom:.8rem">
+        Ahora copia este código y <b>pégalo en el chat</b>. Yo me encargo de todo lo demás.</p>
+
+      <textarea class="codigo" id="cod" readonly onclick="this.select()">${codigo()}</textarea>
+
+      <button class="btn-solid btn-block" style="margin-top:.9rem" onclick="copiar()">📋 Copiar el código</button>
+
+      <ol class="pasos">
+        <li>Toca <b>«Copiar el código»</b>.</li>
+        <li>Vuelve al chat y <b>pega</b> el código (mantén el dedo presionado y elige «Pegar»).</li>
+        <li>Envíalo. Yo actualizo la página y en un par de minutos la ves organizada.</li>
+      </ol>
+
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1.3rem">
+        <button class="btn-outline" onclick="i=0;etapa='cat';pintar()">Revisar las fotos otra vez</button>
+        <button class="btn-outline" onclick="reiniciar()">Empezar de cero</button>
+      </div>
+
+      <details class="avanzado">
+        <summary>Opción avanzada (solo si sabes editar archivos)</summary>
+        <p style="margin-top:.6rem;line-height:1.6">Si algún día quieres hacerlo tú, este código equivale
+        a reordenar el bloque <code>const PRODUCTOS</code> del archivo
+        <code>assets/js/datos.js</code>. No necesitas hacerlo: mándame el código y yo lo hago.</p>
+      </details>
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+function copiar(){
+  const t = document.getElementById('cod');
+  t.select(); t.setSelectionRange(0, 99999);
+  const ok = () => alert('¡Código copiado! Ahora vuelve al chat y pégalo.');
+  if(navigator.clipboard){ navigator.clipboard.writeText(t.value).then(ok, ()=>{document.execCommand('copy');ok();}); }
+  else { document.execCommand('copy'); ok(); }
+}
+function reiniciar(){
+  if(!confirm('¿Borrar todo y empezar de cero?')) return;
+  try{ localStorage.removeItem(CLAVE); }catch(e){}
+  respuestas = PRODUCTOS.map(() => null);
+  i = 0; etapa = 'cat'; catElegida = null;
+  pintar();
+}
+
+/* Si ya venía respondiendo, retoma donde quedó. */
+const pendiente = respuestas.findIndex(r => !r);
+i = pendiente === -1 ? PRODUCTOS.length : pendiente;
+pintar();
+</script>
+</body>
+</html>

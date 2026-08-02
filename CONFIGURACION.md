@@ -1,198 +1,144 @@
-# Guía de configuración — Arte y Diseños Obed
+# Guía de Arte y Diseños Obed
 
-Todo lo que hay que tocar está en **un solo archivo**: `assets/js/datos.js`.
-No necesitas saber programar: son datos entre comillas.
+**No necesitas saber programar ni abrir ningún archivo.**
+Todo lo que quieras cambiar, me lo pides por el chat y yo lo hago.
 
 ---
 
-## 1. Lo primero (obligatorio por ley)
+## Cómo pedir cambios
 
-Abre `assets/js/datos.js` y reemplaza todo lo que diga `[COMPLETAR: ...]`.
-Mientras no lo hagas, esos textos salen **resaltados en amarillo** en la web,
-porque el artículo 50 de la Ley 1480 de 2011 obliga a que un negocio que vende
-por internet publique su identidad completa.
+Escríbeme normal, como le hablarías a alguien. Ejemplos que funcionan:
 
-| Campo | Qué poner |
+- «Ponle precio de 1.800.000 a la Sala Modular»
+- «Cambia el teléfono por el 320 000 0000»
+- «Quita la foto número 12, esa ya no la fabrico»
+- «El comedor Punta Diamante ahora se llama Comedor Diamante»
+- «Sube estas fotos nuevas al catálogo» (y las adjuntas)
+- «Cambia los testimonios por estos que te paso»
+- «Activa los pagos con tarjeta»
+
+No hace falta que sepas cómo se llama el archivo ni dónde está. Yo me encargo.
+
+---
+
+## Tu sitio
+
+| | |
 |---|---|
-| `razonSocial` | Tu nombre completo (si eres persona natural) o la razón social de la empresa |
-| `tipoPersona` | `Persona natural comerciante` o `Sociedad por acciones simplificada (S.A.S.)`, según el caso |
-| `nit` | NIT con dígito de verificación, o tu cédula |
-| `matricula` | Número de matrícula mercantil de la Cámara de Comercio de Bogotá |
-
-Si además vas a recibir transferencias, completa el bloque `PAGOS.transferencia`
-(banco, tipo de cuenta, número y titular).
+| Dirección en línea | https://muebles-aydo.vercel.app |
+| Se actualiza | solo, uno o dos minutos después de que yo suba un cambio |
+| Si no ves el cambio | recarga la página en el celular (desliza hacia abajo para refrescar) |
 
 ---
 
-## 2. Organizar las fotos ⚠️ pendiente
+## Lo que falta por hacer
 
-**Esto es lo más importante que queda por hacer.**
+### 1. Organizar las fotos ← lo más importante
 
-El catálogo anterior tenía 84 fichas de producto pero solo **36 fotos distintas**:
-la misma imagen se repetía hasta 6 veces con nombres diferentes y en categorías
-que se contradecían entre sí. Por eso las camas aparecían en salas y al revés.
+Entra a **https://muebles-aydo.vercel.app/organizar-fotos.html**
 
-Ya se dejó **una foto = un producto**, pero la categoría de cada foto quedó
-marcada como `verificado:false` porque solo tú sabes qué mueble es cada una.
+Te va a mostrar tus fotos una por una. En cada una tocas qué mueble es
+(sala, comedor, cama, closet, escritorio u otro) y ella sola pasa a la siguiente.
+Son unos 3 o 4 minutos.
 
-**Cómo arreglarlo en unos minutos:**
+Al final te da un código corto. Tocas **«Copiar el código»**, vuelves al chat,
+lo pegas y lo envías. Con eso yo dejo el catálogo organizado.
 
-1. Abre `revisar-fotos.html` en tu navegador.
-2. Verás las 36 fotos en grande. En cada una:
-   - corrige el nombre si hace falta,
-   - elige la categoría correcta (Salas, Comedores, Habitaciones, Closets, Oficina, Complementos),
-   - elige el tipo específico (cama, sofá, mesa de comedor…),
-   - marca «Ya la revisé y está correcta»,
-   - si quieres, ponle precio y marca si va en la página de inicio.
-3. Pulsa **«Generar el archivo corregido»**.
-4. Copia el texto y pégalo en `assets/js/datos.js`, reemplazando el bloque que va
-   desde `const PRODUCTOS = [` hasta el `];` que lo cierra.
-5. Guarda y recarga: el catálogo queda organizado.
+Si te cansas, puedes cerrar y seguir después: la página recuerda por dónde ibas.
 
-Tu avance se guarda solo en el navegador, así que puedes hacerlo en varias tandas.
+**Por qué hay que hacerlo:** el catálogo original tenía 84 muebles pero solo
+36 fotos distintas. La misma foto estaba repetida hasta 6 veces con nombres
+diferentes, y por eso las camas aparecían en salas. Ya quedó una foto por
+mueble, pero solo tú sabes cuál es cuál.
 
-### La regla de oro
+### 2. Datos de tu negocio
 
-**Nunca uses la misma foto en dos productos distintos.** Además de verse
-desordenado, mostrar una foto que no corresponde al producto es publicidad
-engañosa (Ley 1480 de 2011, artículos 29 y 30) y la SIC puede sancionarlo.
+Faltan tres datos que la ley colombiana exige publicar para vender por internet
+(artículo 50 de la Ley 1480). Mientras falten, salen resaltados en amarillo en la
+página de términos y condiciones.
 
-Si te faltan fotos para una línea de productos, no la inventes: agrégala a la
-lista `SIN_FOTO`, que aparece como texto con un botón de WhatsApp al final de
-cada categoría.
+Mándamelos por chat cuando los tengas a mano:
 
----
+- **Nombre completo o razón social** (el que aparece en el RUT)
+- **NIT o número de cédula**
+- **Matrícula mercantil** de la Cámara de Comercio de Bogotá
 
-## 3. Poner precios
+### 3. Precios
 
-En cada producto de `PRODUCTOS`:
+Ahora todos los muebles dicen «Precio a cotizar» y el cliente escribe por
+WhatsApp. Funciona bien así. Cuando quieras mostrar precios, dime cuáles y a
+qué muebles.
 
-```js
-precio: 1250000     // se muestra "$ 1.250.000" y se puede comprar en línea
-precio: null        // se muestra "Precio a cotizar" con botón de WhatsApp
-```
+### 4. Cobrar con tarjeta
 
-Si `PAGOS.ivaIncluido` es `true`, la web dice que el precio ya incluye IVA.
-El envío se cotiza aparte y así se informa en todas las pantallas.
+La tienda ya tiene carrito y pantalla de pago listos. Para cobrar en línea
+necesitas una cuenta en una pasarela de pagos colombiana. Las más usadas:
 
----
+| Pasarela | Comentario |
+|---|---|
+| **ePayco** | La más fácil de conectar aquí |
+| **Wompi** (Bancolombia) | Muy usada, requiere un paso técnico extra que yo puedo dejar armado |
+| **Mercado Pago** | Igual que Wompi |
+| **Link de pago** | Lo más simple: tu banco te da un enlace y listo |
 
-## 4. Activar los pagos en línea
+Cuando abras la cuenta, me pasas los datos que te den y yo lo conecto.
+Mientras tanto, los pedidos llegan por WhatsApp con todo el detalle.
 
-Hoy la tienda funciona **sin pasarela**: el pedido se arma en la web y se cierra
-por WhatsApp. Para cobrar en línea, en `datos.js`:
+### 5. Testimonios
 
-```js
-const PAGOS = {
-  activo:   true,          // 1) enciende la tienda
-  pasarela: 'link',        // 2) elige el método
-  ...
-}
-```
+Los tres comentarios de clientes que aparecen venían de la página anterior y no
+sé si son reales. **Publicar reseñas inventadas es publicidad engañosa** y la
+Superintendencia de Industria y Comercio puede multar por eso.
 
-### Opciones, de la más fácil a la más completa
+Pásame comentarios de verdad de tus clientes (con su permiso) y los cambio.
+Si prefieres, los quito y ya.
 
-| `pasarela` | Qué necesitas | ¿Requiere servidor? |
-|---|---|---|
-| `'link'` | Un link de pago fijo de tu banco o pasarela → `PAGOS.linkPago` | No |
-| `'epayco'` | Tu llave pública de ePayco → `PAGOS.epayco.publicKey` | No |
-| `'wompi'` | Llave pública + una URL que genere la firma de integridad | **Sí** |
-| `'mercadopago'` | Una URL que cree la preferencia de pago | **Sí** |
+### 6. Las fotos, ¿son tuyas?
 
-> **Seguridad:** en `datos.js` va únicamente la llave **pública**. La llave
-> secreta o privada **nunca** debe ponerse ahí: ese archivo lo puede leer
-> cualquiera que visite la página.
+Catorce fotos tienen nombres raros tipo `c319b5be07fd906732f55bd606470544.jpg`,
+que es como se llaman las imágenes bajadas de internet o de Pinterest. Las otras
+se llaman `IMG-20250427-WA0139.jpg`, que son las tuyas de WhatsApp.
 
-### Por qué Wompi y Mercado Pago piden un servidor
+Si alguna no es tuya, cámbiala por una foto real de tu taller. Usar fotos de otro
+fabricante puede traerte una demanda, y además contradice lo que tú mismo dices
+en la página de propiedad intelectual.
 
-Ambos exigen firmar el pedido con tu llave secreta para que nadie pueda alterar
-el monto. Eso debe ocurrir en un servidor. La opción más barata es una función
-gratuita en Vercel, Netlify o Cloudflare Workers que reciba
-`{referencia, monto, moneda}` y devuelva `{firma}`. Pega su URL en
-`PAGOS.wompi.urlFirma`. Todo el resto del código ya está escrito en
-`assets/js/pagos.js`.
-
-Si prefieres no complicarte, usa `'link'` o `'epayco'`: funcionan sin servidor.
-
-### Al activar cobros en línea, revisa que se cumpla
-
-- Precio total visible antes de pagar, incluidos impuestos → ya está.
-- Costo de envío informado antes de pagar → ya está.
-- Derecho de retracto y reversión del pago explicados → `retracto.html`.
-- Constancia de la transacción para el cliente → `gracias.html` + mensaje del pedido.
-- Canal de PQRS visible → `pqrs.html`.
+Cuando organices las fotos con la herramienta, si ves una que no reconoces como
+tuya, tócale **«No sirve, quitar esta foto»**.
 
 ---
 
-## 5. Testimonios
+## Qué tiene la página ahora
 
-En `datos.js`, el arreglo `TESTIMONIOS`.
+**Para vender**
+Portada · Catálogo por categorías · Salas · Comedores · Habitaciones · Closets ·
+Oficina · Complementos · Ficha de cada mueble · Carrito · Pantalla de pago ·
+Confirmación del pedido
 
-⚠️ Los tres que están ahí venían de la página original y **no sabemos si son
-reales**. Publicar reseñas inventadas es publicidad engañosa. Reemplázalos por
-comentarios reales de clientes que te hayan autorizado a publicarlos, o déjalo
-vacío (`const TESTIMONIOS = [];`) y la sección desaparece sola.
-
----
-
-## 6. Derechos sobre las fotos
-
-Varias imágenes del catálogo tienen nombres de archivo tipo
-`c319b5be07fd906732f55bd606470544.jpg`, típicos de imágenes descargadas de
-internet o Pinterest, mientras que otras se llaman `IMG-20250427-WA0139.jpg`
-(fotos propias tomadas por WhatsApp).
-
-**Verifica que todas las fotos del catálogo sean tuyas.** Usar fotos de otro
-fabricante puede acarrear una demanda por derechos de autor y por competencia
-desleal, y además incumple lo que tú mismo declaras en
-`propiedad-intelectual.html`. Si alguna no es tuya, reemplázala por una foto
-real de tu taller.
+**Para protegerte legalmente**
+Términos y condiciones · Tratamiento de datos personales · Garantía ·
+Derecho de retracto y reversión del pago · Envíos y entregas · Cookies ·
+Propiedad intelectual · PQRS
 
 ---
 
-## 7. Mapa de estructura
+## Aviso importante sobre lo legal
 
-```
-index.html                    Portada
-catalogo.html                 Las 6 categorías
-categoria.html?c=salas        Productos de una categoría
-producto.html?id=...          Ficha del producto
-carrito.html                  Carrito
-checkout.html                 Datos, forma de pago y aceptaciones legales
-gracias.html                  Confirmación del pedido
-revisar-fotos.html            Herramienta interna (no aparece en el menú)
+Los documentos legales están redactados según las leyes colombianas vigentes
+(Ley 1480 de 2011, Ley 1581 de 2012, Ley 527 de 1999, Ley 23 de 1982 y otras),
+pero **no reemplazan a un abogado**.
 
-terminos.html                 Términos y condiciones
-privacidad.html               Tratamiento de datos personales (Ley 1581)
-garantia.html                 Garantía legal, cambios y devoluciones
-retracto.html                 Derecho de retracto y reversión del pago
-envios.html                   Envíos, entregas e instalación
-cookies.html                  Política de cookies
-propiedad-intelectual.html    Aviso legal y derechos reservados
-pqrs.html                     Peticiones, quejas y reclamos
+Antes de dar por definitiva la parte legal:
 
-assets/css/estilo.css         Todo el diseño
-assets/js/datos.js            ← LO ÚNICO QUE NECESITAS EDITAR
-assets/js/tienda.js           Menú, pie, carrito, cookies
-assets/js/pagos.js            Conexión con las pasarelas de pago
-```
+1. Mándame tus datos de empresa para completar lo que falta.
+2. Revisa que los plazos que la página promete sean los que de verdad puedes
+   cumplir: garantía de 12 meses, respuesta a reclamos en 15 días hábiles y
+   fabricación de 1 a 4 semanas. Si alguno no te sirve, dímelo y lo cambio.
+3. Cuando puedas, que un abogado le dé una leída.
 
----
-
-## 8. Advertencia importante
-
-Los documentos legales se redactaron siguiendo la normativa colombiana vigente
-(Ley 1480 de 2011, Ley 1581 de 2012, Decreto 1074 de 2015, Ley 527 de 1999,
-Ley 23 de 1982 y concordantes), pero **no reemplazan la asesoría de un abogado**.
-
-Antes de publicarlos en firme:
-
-1. Completa todos los `[COMPLETAR: ...]`.
-2. Verifica que los plazos que prometes sean los que realmente puedes cumplir
-   (garantía de 12 meses, respuesta a PQRS en 15 días hábiles, fabricación de 1 a 4 semanas).
-3. Pide a un abogado que los revise frente a tu operación real.
-
-Recuerda: la garantía legal es **irrenunciable** y las cláusulas que limiten tus
-obligaciones legales son **ineficaces de pleno derecho** (Ley 1480, art. 43).
-Por eso el sitio no promete lo imposible: invoca solo las causales de exoneración
-que la propia ley reconoce (art. 16), que es hasta donde la ley permite protegerse.
+Un punto que conviene que sepas: en Colombia **la garantía no se puede quitar**,
+y cualquier frase que intente librarte de tus obligaciones legales **no vale**
+(Ley 1480, artículo 43). Por eso la página no promete imposibles: usa solo las
+excusas que la ley sí permite (artículo 16), como daño por mal uso, humedad del
+apartamento o arreglos hechos por otra persona. Eso es hasta donde la ley deja
+protegerte, y ahí está todo escrito.
