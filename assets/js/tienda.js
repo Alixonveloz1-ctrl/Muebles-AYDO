@@ -23,14 +23,43 @@ function esc(s){
 function wa(msg){
   return 'https://wa.me/'+NEGOCIO.telPlano+(msg?'?text='+encodeURIComponent(msg):'');
 }
-/** Marca visualmente los datos que el dueño todavía no ha completado. */
-function dato(v){
-  const t = String(v==null?'':v);
-  return t.includes('[COMPLETAR') ? '<mark class="todo">'+esc(t)+'</mark>' : esc(t);
-}
+/** true si ese dato todavía no se ha diligenciado en datos.js. */
+function pendiente(v){ return String(v==null?'':v).includes('[COMPLETAR'); }
+
 /** true si quedan datos sin diligenciar en datos.js. */
-function hayPendientes(obj){
-  return JSON.stringify(obj).includes('[COMPLETAR');
+function hayPendientes(obj){ return JSON.stringify(obj).includes('[COMPLETAR'); }
+
+/**
+ * Modo revisión: resalta en amarillo los datos que faltan.
+ * Solo se activa en pruebas locales o añadiendo ?revision=1 a la dirección,
+ * para que un cliente nunca vea un "[COMPLETAR: ...]" en la página publicada.
+ */
+function modoRevision(){
+  const h = location.hostname;
+  return h === '' || h === 'localhost' || h.startsWith('127.') || h.startsWith('192.168.')
+      || new URLSearchParams(location.search).get('revision') === '1';
+}
+
+/** Muestra un dato al público; si falta, muestra el texto de reemplazo en vez del marcador. */
+function dato(v, reemplazo){
+  const t = String(v==null?'':v);
+  if(!pendiente(t)) return esc(t);
+  return modoRevision() ? '<mark class="todo">'+esc(t)+'</mark>'
+                        : esc(reemplazo == null ? 'Por confirmar' : reemplazo);
+}
+
+/**
+ * Línea de identificación del vendedor para el pie de página.
+ * El artículo 50 de la Ley 1480 de 2011 exige informar "en todo momento" la
+ * identidad, el NIT, la dirección de notificación, el teléfono y el correo,
+ * por eso va en todas las páginas. Los datos que aún faltan se omiten en vez
+ * de mostrarse a medias.
+ */
+function lineaLegal(){
+  const partes = [ pendiente(NEGOCIO.razonSocial) ? NEGOCIO.nombre : NEGOCIO.razonSocial ];
+  if(!pendiente(NEGOCIO.nit)) partes.push('NIT ' + NEGOCIO.nit);
+  partes.push(NEGOCIO.direccion + ', ' + NEGOCIO.ciudad, NEGOCIO.tel, NEGOCIO.email);
+  return partes.map(esc).join(' · ');
 }
 function catPorId(id){ return CATEGORIAS.find(c=>c.id===id); }
 function prodPorId(id){ return PRODUCTOS.find(p=>p.id===id); }
@@ -101,8 +130,16 @@ function renderNav(activa){
     `<li><a href="${h}" class="${k===activa?'act':''}">${t}</a></li>`).join('');
   const movil = enlaces.map(([h,t])=>`<a href="${h}" onclick="cerrarMenu()">${t}</a>`).join('');
 
+  // Cada dato va en su propio bloque que no se parte, para que el teléfono
+  // nunca quede cortado en dos líneas. El separador «·» lo pone el CSS.
   document.body.insertAdjacentHTML('afterbegin', `
-  <div class="ann">🏭 <b>Somos fábrica y punto de venta</b> · ${esc(NEGOCIO.ciudad)} · <b>${esc(NEGOCIO.tel)}</b></div>
+  <div class="ann">
+    <span>🏭 <b><span class="ann-largo">Somos fábrica y punto de venta</span><span
+        class="ann-corto">Fábrica y punto de venta</span><span
+        class="ann-mini">Fábrica propia</span></b></span>
+    <span class="ann-ciudad">${esc(NEGOCIO.ciudad)}</span>
+    <a href="tel:+${esc(NEGOCIO.telPlano)}"><b>${esc(NEGOCIO.tel)}</b></a>
+  </div>
   <nav>
     <a href="index.html" class="brand">
       <div class="brand-mark"><img src="${esc(NEGOCIO.logo)}" alt="Logo de ${esc(NEGOCIO.nombre)}"/></div>
@@ -138,11 +175,6 @@ function renderFooter(){
         <div class="ft-brand">${esc(NEGOCIO.nombre)}</div>
         <p class="ft-brand-p">Fábrica y punto de venta de muebles artesanales en Bogotá.
            Más de ${NEGOCIO.aniosExp} años transformando hogares.</p>
-        <p class="ft-legalinfo">
-          ${dato(NEGOCIO.razonSocial)}<br>NIT ${dato(NEGOCIO.nit)}<br>
-          ${esc(NEGOCIO.direccion)}, ${esc(NEGOCIO.ciudad)}<br>
-          ${esc(NEGOCIO.tel)} · ${esc(NEGOCIO.email)}
-        </p>
       </div>
       <div class="ft-col"><h4>Catálogo</h4>${cats}</div>
       <div class="ft-col">
@@ -166,8 +198,10 @@ function renderFooter(){
       </div>
     </div>
     <div class="ft-bot">
-      <span>© ${new Date().getFullYear()} ${esc(NEGOCIO.nombre)}. Todos los derechos reservados.</span>
-      <span>Hecho en Colombia · Precios en pesos colombianos (COP)</span>
+      <span class="ft-legal">${lineaLegal()}</span>
+      <span>© ${new Date().getFullYear()} ${esc(NEGOCIO.nombre)}. Todos los derechos reservados.
+        · <a href="terminos.html">Datos legales completos</a>
+        · Precios en pesos colombianos</span>
     </div>
   </footer>
   <a class="wa" href="${wa('¡Hola! Quiero cotizar un mueble.')}" target="_blank" rel="noopener"
