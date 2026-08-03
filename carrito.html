@@ -38,7 +38,7 @@ function pintarCarrito(){
     $('#contenido').innerHTML = `
       <div class="empty">
         <div class="big">🛒</div>
-        <p class="para">Tu carrito está vacío.</p>
+        <p class="para">Tu carrito está vacío. Empieza por el espacio que quieres amoblar.</p>
         <div style="margin-top:1.2rem"><a class="btn-solid" href="catalogo.html">Ver el catálogo</a></div>
       </div>`;
     return;
@@ -55,7 +55,7 @@ function pintarCarrito(){
       <div>
         <a href="producto.html?id=${l.prod.id}"><div class="cart-it-name">${esc(l.prod.nombre)}</div></a>
         <div class="cart-it-cat">${esc(catPorId(l.prod.cat).nombre)}</div>
-        <div class="cart-it-price">${l.prod.precio ? cop(l.prod.precio) + ' c/u' : 'Precio a cotizar'}</div>
+        <div class="cart-it-price">${l.prod.precio ? cop(l.prod.precio) + ' c/u' : 'Cotización sin costo'}</div>
         <button class="cart-remove" onclick="quitarDelCarrito('${l.prod.id}');pintarCarrito()">Quitar</button>
       </div>
       <div style="text-align:right">
@@ -76,11 +76,11 @@ function pintarCarrito(){
           style="margin-top:1rem">💬 Enviar pedido por WhatsApp</a>`;
 
   const aviso = !PAGOS.activo
-    ? `<div class="note" style="margin-top:1rem">El pago en línea todavía no está activado.
-         Envíanos el pedido por WhatsApp y te confirmamos precio, tiempo de entrega y forma de pago.</div>`
+    ? `<div class="note" style="margin-top:1rem">Envíanos tu pedido por WhatsApp y en minutos
+         te confirmamos el valor total, el tiempo de fabricación y la forma de pago.</div>`
     : sinPrecio
-      ? `<div class="note" style="margin-top:1rem">Hay productos que se cotizan a la medida.
-           Envíanos el pedido por WhatsApp y te pasamos el valor exacto.</div>`
+      ? `<div class="note" style="margin-top:1rem">Tu pedido incluye muebles que se fabrican
+           a la medida. Envíanoslo por WhatsApp y te pasamos el valor exacto en minutos.</div>`
       : '';
 
   $('#contenido').innerHTML = `

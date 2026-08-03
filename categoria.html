@@ -72,7 +72,7 @@ function pintar(sub){
   const lista = sub && sub !== 'all' ? productos.filter(p => p.sub === sub) : productos;
   $('#grid').innerHTML = lista.length
     ? lista.map(tarjetaProducto).join('')
-    : `<p class="para">Todavía no hay diseños publicados en esta subcategoría.</p>`;
+    : `<p class="para">Escríbenos y te mostramos los diseños disponibles de esta línea.</p>`;
 }
 pintar('all');
 
@@ -84,14 +84,7 @@ $('#subs').addEventListener('click', e => {
   pintar(b.dataset.sub);
 });
 
-$('#extra').innerHTML = bloqueSinFoto(cat.id) + `
-  <div class="note">
-    <b>Todos los muebles se fabrican a la medida.</b> Las fotos muestran diseños que ya hemos
-    fabricado; el tuyo se adapta a tus medidas, tela y color. Por ser madera y textiles naturales,
-    puede haber pequeñas variaciones de tono y veta, y una tolerancia de hasta 2 cm en las medidas
-    finales. Todo esto queda por escrito en tu cotización antes de que pagues.
-    <a href="terminos.html" style="color:var(--brown2);text-decoration:underline">Ver términos y condiciones</a>.
-  </div>`;
+$('#extra').innerHTML = bloqueMedida(cat.id);
 }
 </script>
 </body>

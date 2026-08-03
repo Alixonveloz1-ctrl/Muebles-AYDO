@@ -25,23 +25,25 @@
         <div>
           <div class="eyebrow" id="eyeSub"></div>
           <h1 class="pd-title" id="nombre"></h1>
+          <p class="pd-desc" id="desc"></p>
           <div id="precio"></div>
           <div id="compra"></div>
 
           <ul class="pd-specs">
             <li><b>Fabricación:</b> <span>a la medida, en nuestro taller de Bogotá</span></li>
+            <li><b>Materiales:</b> <span>maderas y telas seleccionadas, herrajes de primera y acabados aplicados a mano</span></li>
             <li><b>Tiempo estimado:</b> <span>entre 1 y 4 semanas según el diseño (se confirma por escrito al aceptar la cotización)</span></li>
             <li><b>Garantía:</b> <span id="gar"></span></li>
             <li><b>Entrega:</b> <span id="entrega"></span></li>
           </ul>
 
           <div class="pd-note">
-            <b>Antes de comprar, ten en cuenta:</b> la foto corresponde a un mueble ya fabricado.
-            Al ser madera y textiles naturales, el tono, la veta y la textura pueden variar levemente
-            entre una pieza y otra. Las medidas finales tienen una tolerancia de hasta 2 cm.
-            Si el mueble se fabrica con medidas o telas que tú elijas, se considera un producto
-            personalizado y no aplica el derecho de retracto
-            (<a href="retracto.html">ver por qué</a>). Todo se detalla en tu cotización.
+            <b>Hecho pieza por pieza, para ti.</b> Tu mueble se fabrica nuevo en nuestro taller.
+            Como trabajamos madera y textiles naturales, la veta y el tono hacen que no existan dos
+            muebles idénticos: esa es la firma de una pieza artesanal. Trabajamos con una tolerancia
+            de 2 cm en las medidas finales y, por ser un mueble personalizado, no aplica el derecho
+            de retracto (<a href="retracto.html">ver detalle</a>), pero conservas íntegra tu
+            <a href="garantia.html">garantía de 12 meses</a>.
           </div>
         </div>
       </div>
@@ -84,6 +86,7 @@ $('#crumbCat').href = 'categoria.html?c=' + cat.id;
 $('#crumbProd').textContent = p.nombre;
 $('#eyeSub').textContent = sub ? sub.nombre : cat.nombre;
 $('#nombre').textContent = p.nombre;
+$('#desc').textContent   = p.descripcion || '';
 $('#relCat').textContent = cat.nombre.toLowerCase();
 $('#gar').textContent = 'garantía legal de ' + NEGOCIO.garantiaMeses + ' meses por defectos de fabricación (Ley 1480 de 2011)';
 $('#entrega').textContent = NEGOCIO.ciudadEntrega + '. El costo se calcula según la dirección y el piso.';
@@ -97,8 +100,8 @@ const tienePrecio = typeof p.precio === 'number' && p.precio > 0;
 $('#precio').innerHTML = tienePrecio
   ? `<div class="pd-price">${cop(p.precio)}
        <small>${PAGOS.ivaIncluido ? 'IVA incluido' : 'Más IVA'} · el envío se cotiza aparte</small></div>`
-  : `<div class="pd-price" style="font-size:1.1rem;color:var(--brown2)">Precio a cotizar
-       <small>Cada mueble se cotiza según medidas, tela y acabados</small></div>`;
+  : `<div class="pd-price" style="font-size:1.15rem;color:var(--brown2)">Cotización sin costo
+       <small>El valor depende de las medidas, la tela y los acabados que elijas</small></div>`;
 
 if(PAGOS.activo && tienePrecio){
   $('#compra').innerHTML = `
@@ -126,7 +129,7 @@ $('#waProd').href = wa('¡Hola! Me interesa: ' + p.nombre + '. ¿Me pueden cotiz
 const relacionados = prodsDeCat(cat.id).filter(x => x.id !== p.id).slice(0, 4);
 $('#rel').innerHTML = relacionados.length
   ? relacionados.map(tarjetaProducto).join('')
-  : `<p class="para">Pronto publicaremos más diseños de esta categoría.</p>`;
+  : `<p class="para">Escríbenos y te mostramos más diseños de esta línea.</p>`;
 }
 </script>
 </body>

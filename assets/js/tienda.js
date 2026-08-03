@@ -284,14 +284,14 @@ function precioHTML(p){
   if(typeof p.precio === 'number' && p.precio > 0){
     return `<div class="pc-price">${cop(p.precio)}<small>${PAGOS.ivaIncluido?'IVA incluido':'+ IVA'} · envío aparte</small></div>`;
   }
-  return `<div class="pc-price quote">Precio a cotizar<small>Se fabrica a tu medida</small></div>`;
+  return `<div class="pc-price quote">Precio a tu medida<small>Cotización gratis por WhatsApp</small></div>`;
 }
 function tarjetaProducto(p){
   const cat = catPorId(p.cat);
   const sub = cat?.subs.find(s=>s.id===p.sub);
   const img = p.foto
     ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy"/>`
-    : `<span>Foto próximamente</span>`;
+    : `<span>${esc(p.nombre)}</span>`;
   const comprable = PAGOS.activo && typeof p.precio==='number' && p.precio>0;
   const accion = comprable
     ? `<button class="btn-solid" onclick="agregarAlCarrito('${p.id}',1);avisoAgregado(this)">Agregar</button>`
@@ -302,6 +302,7 @@ function tarjetaProducto(p){
     <div class="pc-body">
       <a href="producto.html?id=${p.id}"><div class="pc-name">${esc(p.nombre)}</div></a>
       <div class="pc-cat">${esc(cat?cat.nombre:'')}</div>
+      ${p.descripcion ? `<p class="pc-desc">${esc(p.descripcion.split('. ')[0])}.</p>` : ''}
       ${precioHTML(p)}
       <div class="pc-actions">
         <a class="btn-outline" href="producto.html?id=${p.id}">Ver</a>
@@ -315,19 +316,17 @@ function avisoAgregado(btn){
   setTimeout(()=>{ btn.textContent = t; btn.disabled = false; }, 1300);
 }
 
-/* ---------- bloque "también fabricamos" ---------- */
-function bloqueSinFoto(catId){
-  const lista = SIN_FOTO[catId];
-  if(!lista || !lista.length) return '';
+/* ---------- cierre de categoría: invitación a fabricar a la medida ---------- */
+function bloqueMedida(catId){
   const cat = catPorId(catId);
-  return `<div class="note" style="margin-top:2rem">
-    <b>También fabricamos en ${esc(cat.nombre.toLowerCase())}:</b> ${lista.map(esc).join(' · ')}.
-    Todavía no tenemos foto propia de estos diseños, así que preferimos no mostrarte una imagen
-    que no corresponda. Escríbenos y te enviamos fotos reales de los que tenemos disponibles.
-    <div style="margin-top:.8rem">
-      <a class="btn-green" href="${wa('¡Hola! Quiero ver más diseños de '+cat.nombre+'.')}"
-         target="_blank" rel="noopener">💬 Pedir fotos por WhatsApp</a>
-    </div></div>`;
+  return `<div class="cierre">
+    <h3>¿Buscas algo distinto?</h3>
+    <p>Somos fábrica: diseñamos y construimos ${esc(cat.nombre.toLowerCase())} sobre las medidas
+       reales de tu espacio, en el acabado y la tela que elijas. Cuéntanos qué tienes en mente
+       —una idea, una foto, unas medidas— y te lo cotizamos sin costo.</p>
+    <a class="btn-accent" href="${wa('¡Hola! Quiero cotizar un mueble a la medida de la categoría '+cat.nombre+'.')}"
+       target="_blank" rel="noopener">💬 Cotizar mi mueble a la medida</a>
+  </div>`;
 }
 
 /* ---------- arranque común de todas las páginas ---------- */
