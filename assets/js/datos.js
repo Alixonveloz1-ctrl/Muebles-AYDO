@@ -9,7 +9,8 @@
    1) DATOS DE LA EMPRESA
    Los campos marcados con [COMPLETAR] son OBLIGATORIOS por el artículo 50 de
    la Ley 1480 de 2011 (Estatuto del Consumidor) para vender por internet.
-   Mientras digan [COMPLETAR], la página mostrará un aviso amarillo de alerta.
+   Mientras falten, el sitio los omite en vez de mostrarlos a medias. Para ver
+   qué falta, abre cualquier página añadiendo ?revision=1 a la dirección.
    -------------------------------------------------------------------------- */
 const NEGOCIO = {
   nombre:        'Arte y Diseños Obed',
@@ -147,97 +148,130 @@ const CATEGORIAS = [
 
    Campos:
      precio     -> número en pesos, o null para "Cotizar por WhatsApp"
-     verificado -> false mientras nadie haya confirmado que la foto corresponde
-                   a la categoría. Usa la página revisar-fotos.html para
-                   revisarlas todas y generar este archivo ya corregido.
+     verificado -> true cuando alguien de la tienda confirmó, viendo la foto,
+                   que el mueble y la categoría corresponden. Para volver a
+                   revisarlas todas, abre organizar-fotos.html.
    -------------------------------------------------------------------------- */
 const PRODUCTOS = [
-  /* ---------------- BUFFETS Y RECIBIDORES ---------------- */
-  /* Verificado por el cliente: esta foto es un buffet, no una sala. */
-  {id:'buffet-1',           nombre:'Buffet',                    cat:'buffets', sub:'buffet', precio:null, destacado:true,
-   foto:'https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg', verificado:true},
-
   /* ---------------- SALAS Y SOFÁS ---------------- */
-  {id:'sala-l-multi',       nombre:'Sala en L Multifuncional',  cat:'salas', sub:'sala-modular', precio:null, destacado:true,
-   foto:'https://i.ibb.co/yc5cpFG3/IMG-20250427-WA0190.jpg', verificado:false},
-  {id:'sala-nube-1',        nombre:'Sala Nube 1',               cat:'salas', sub:'sala-modular', precio:null,
-   foto:'https://i.ibb.co/bgTSkkGq/IMG-20250427-WA0136.jpg', verificado:false},
-  {id:'sala-nube-2',        nombre:'Sala Nube 2',               cat:'salas', sub:'sala-modular', precio:null,
-   foto:'https://i.ibb.co/F4Lq5XBm/bc18affeb98caf85cebb76ca8cf67dc5.jpg', verificado:false},
-  {id:'sala-cubo',          nombre:'Sala Cubo',                 cat:'salas', sub:'sala-modular', precio:null,
-   foto:'https://i.ibb.co/5gNybkKs/IMG-20250427-WA0128.jpg', verificado:false},
-  {id:'sala-l-modular',     nombre:'Sala en L Modular',         cat:'salas', sub:'sala-modular', precio:null,
-   foto:'https://i.ibb.co/R4ZYbQpD/IMG-20250427-WA0226.jpg', verificado:false},
-  {id:'sofa-curvo',         nombre:'Sofá Curvo Diseño Especial',cat:'salas', sub:'sofa', precio:null, destacado:true,
-   foto:'https://i.ibb.co/pvJ38Jpq/IMG-20250427-WA0008.jpg', verificado:false},
-  {id:'sofa-luna',          nombre:'Sofá Luna',                 cat:'salas', sub:'sofa', precio:null,
-   foto:'https://i.ibb.co/wmfjZhF/IMG-20250426-WA0169.jpg', verificado:false},
-  {id:'sofa-encanto',       nombre:'Sofá Encanto',              cat:'salas', sub:'sofa', precio:null,
-   foto:'https://i.ibb.co/zhzTDqpR/IMG-20250430-WA0007.jpg', verificado:false},
-  {id:'sofa-zenith',        nombre:'Sofá Zenith',               cat:'salas', sub:'sofa', precio:null,
-   foto:'https://i.ibb.co/Ldg0gQBC/IMG-20250711-WA0080.jpg', verificado:false},
-  {id:'sofa-cama-pestana',  nombre:'Sofá Cama Pestaña',         cat:'salas', sub:'sofa-cama', precio:null,
-   foto:'https://i.ibb.co/DPmWGk99/IMG-20250426-WA0170.jpg', verificado:false},
-  {id:'sofa-cama-aliston',  nombre:'Sofá Cama Alistonado',      cat:'salas', sub:'sofa-cama', precio:null,
-   foto:'https://i.ibb.co/zTJhxh23/IMG-20250430-WA0008.jpg', verificado:false},
+  {id:'sala-nube', nombre:"Sala nube", cat:'salas', sub:'sala-modular',
+   precio:null, destacado:true, verificado:true,
+   foto:'https://i.ibb.co/YBTk1TrS/3cab95c195e47d79f8920073247afbb6.jpg'},
+  {id:'sala-diseno-colchoneta', nombre:"Sala diseño colchoneta", cat:'salas', sub:'sala-modular',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/rGgrj1qZ/cdcc6c243b329c53badc501c147a041d.jpg'},
+  {id:'sala-en-l', nombre:"Sala en L", cat:'salas', sub:'sala-modular',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/PZfyKPY7/edbf4d59052c87a22db25e5df7487543.jpg'},
+  {id:'sala-modular', nombre:"Sala modular", cat:'salas', sub:'sala-modular',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/B533Z9Qw/a243ff2b03728584178dcb0bbdfa03e9.jpg'},
+  {id:'sala-modular-en-l', nombre:"Sala modular en L", cat:'salas', sub:'sala-modular',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/q8NcBf7/e10953ef2e8564912263f5caa421be5f.jpg'},
+  {id:'sala-l-alistonada', nombre:"Sala L alistonada", cat:'salas', sub:'sala-modular',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg'},
+  {id:'sofa-curvo', nombre:"Sofá curvo", cat:'salas', sub:'sofa',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/Lz9xk75d/666af22b09b2cc488d2551db6e148d9b.jpg'},
+  {id:'sillas-diamante', nombre:"Sillas diamante", cat:'salas', sub:'poltrona',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/QFFgmys9/95fdce05df443b6b35890444e5c03039.jpg'},
 
   /* ---------------- COMEDORES ---------------- */
-  {id:'comedor-rombo',      nombre:'Comedor Rombo Marmolizado', cat:'comedores', sub:'mesa-comedor', precio:null, destacado:true,
-   foto:'https://i.ibb.co/vCXJDCNm/IMG-20250427-WA0140.jpg', verificado:false},
-  {id:'comedor-punta',      nombre:'Comedor Punta Diamante',    cat:'comedores', sub:'mesa-comedor', precio:null,
-   foto:'https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg', verificado:false},
-  {id:'comedor-aliston',    nombre:'Comedor Alistonado',        cat:'comedores', sub:'mesa-comedor', precio:null,
-   foto:'https://i.ibb.co/hF8wdTby/IMG-20250427-WA0138.jpg', verificado:false},
-  {id:'comedor-doble-base', nombre:'Comedor Doble Base',        cat:'comedores', sub:'mesa-comedor', precio:null,
-   foto:'https://i.ibb.co/CpwwGgzN/IMG-20250426-WA0009.jpg', verificado:false},
-  {id:'comedor-silla-oso',  nombre:'Comedor Silla Oso',         cat:'comedores', sub:'mesa-comedor', precio:null,
-   foto:'https://i.ibb.co/GvFvDxZ4/IMG-20250426-WA0041.jpg', verificado:false},
-  {id:'comedor-oso-rayado', nombre:'Comedor Silla Oso Rayado',  cat:'comedores', sub:'mesa-comedor', precio:null,
-   foto:'https://i.ibb.co/v4Tx8tF8/IMG-20250426-WA0167.jpg', verificado:false},
-  {id:'comedor-tapa-barril',nombre:'Comedor Tapa Barril',       cat:'comedores', sub:'mesa-comedor', precio:null,
-   foto:'https://i.ibb.co/zWGjCLpb/IMG-20250711-WA0012.jpg', verificado:false},
+  {id:'comedor-silla-caracol', nombre:"Comedor silla caracol", cat:'comedores', sub:'mesa-comedor',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/zhzTDqpR/IMG-20250430-WA0007.jpg'},
+  {id:'comedor-natural-flor-morado', nombre:"Comedor natural flor morado", cat:'comedores', sub:'mesa-comedor',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/zTJhxh23/IMG-20250430-WA0008.jpg'},
+  {id:'comedor-diseno-rombos', nombre:"Comedor diseño rombos", cat:'comedores', sub:'mesa-comedor',
+   precio:null, destacado:true, verificado:true,
+   foto:'https://i.ibb.co/vCXJDCNm/IMG-20250427-WA0140.jpg'},
+  {id:'comedor-natural-silla-oso', nombre:"Comedor natural silla oso", cat:'comedores', sub:'mesa-comedor',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/zWGjCLpb/IMG-20250711-WA0012.jpg'},
+  {id:'comedor-champagne', nombre:"Comedor champagne", cat:'comedores', sub:'mesa-comedor',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/SXRC3MMM/IMG-20250427-WA0139.jpg'},
 
   /* ---------------- HABITACIONES ---------------- */
-  {id:'cama-natural',       nombre:'Cama Natural',              cat:'habitaciones', sub:'cama', precio:null, destacado:true,
-   foto:'https://i.ibb.co/Mkrk1WbY/76ac65f9c91f4f78bf65d89db3a90275.jpg', verificado:false},
-  {id:'cama-marmoleada',    nombre:'Cama Especial Marmoleada',  cat:'habitaciones', sub:'cama', precio:null,
-   foto:'https://i.ibb.co/Lz9xk75d/666af22b09b2cc488d2551db6e148d9b.jpg', verificado:false},
-  {id:'cama-aliston',       nombre:'Cama Alistonada',           cat:'habitaciones', sub:'cama', precio:null,
-   foto:'https://i.ibb.co/N24gxG9s/IMG-20250725-WA0011.jpg', verificado:false},
-  {id:'cama-aliston-bast',  nombre:'Cama Alistonada con Bastidores', cat:'habitaciones', sub:'cama', precio:null,
-   foto:'https://i.ibb.co/QFFgmys9/95fdce05df443b6b35890444e5c03039.jpg', verificado:false},
-  {id:'cama-elegan',        nombre:'Cama Especial Elegan',      cat:'habitaciones', sub:'cama', precio:null,
-   foto:'https://i.ibb.co/YBTk1TrS/3cab95c195e47d79f8920073247afbb6.jpg', verificado:false},
-  {id:'cama-caramelo',      nombre:'Cama Bastidor Liso Caramelo', cat:'habitaciones', sub:'cama', precio:null,
-   foto:'https://i.ibb.co/W46zGf9X/dc6b39db31ee0b6b1d853750953c77f4.jpg', verificado:false},
-  {id:'cama-caracol',       nombre:'Cama Caracol',              cat:'habitaciones', sub:'cama', precio:null,
-   foto:'https://i.ibb.co/SXRC3MMM/IMG-20250427-WA0139.jpg', verificado:false},
-  {id:'cama-chocolatina',   nombre:'Cama Chocolatina',          cat:'habitaciones', sub:'cama-tapizada', precio:null, destacado:true,
-   foto:'https://i.ibb.co/rRPQ90Fw/2e83d513f2d63677787cfc885168d8ac.jpg', verificado:false},
-  {id:'cama-tap-aliston',   nombre:'Cama Tapizada Alistonada',  cat:'habitaciones', sub:'cama-tapizada', precio:null,
-   foto:'https://i.ibb.co/1GF2Vymg/2bd424addce72301914256afaf82b4eb.jpg', verificado:false},
-  {id:'cama-aliston-inv',   nombre:'Cama Alistonado Inverso',   cat:'habitaciones', sub:'cama-tapizada', precio:null,
-   foto:'https://i.ibb.co/d43WMWwC/c2c5e93166261a2cc7a093d1e7ac8f4e.jpg', verificado:false},
-  {id:'cama-estil',         nombre:'Cama Diseño Estil',         cat:'habitaciones', sub:'cama-tapizada', precio:null,
-   foto:'https://i.ibb.co/rGgrj1qZ/cdcc6c243b329c53badc501c147a041d.jpg', verificado:false},
-  {id:'base-baul-abanico',  nombre:'Base Cama Baúl Abanico',    cat:'habitaciones', sub:'base-baul', precio:null,
-   foto:'https://i.ibb.co/PZfyKPY7/edbf4d59052c87a22db25e5df7487543.jpg', verificado:false},
+  {id:'cama-diseno-especial', nombre:"Cama diseño especial", cat:'habitaciones', sub:'cama',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/yc5cpFG3/IMG-20250427-WA0190.jpg'},
+  {id:'cama-diseno-exclusivo-1', nombre:"Cama diseño exclusivo 1", cat:'habitaciones', sub:'cama',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/bgTSkkGq/IMG-20250427-WA0136.jpg'},
+  {id:'cama-diseno-exclusivo-2', nombre:"Cama diseño exclusivo 2", cat:'habitaciones', sub:'cama',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/5gNybkKs/IMG-20250427-WA0128.jpg'},
+  {id:'cama-tapizada-diseno-cubo', nombre:"Cama tapizada diseño cubo", cat:'habitaciones', sub:'cama',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/R4ZYbQpD/IMG-20250427-WA0226.jpg'},
+  {id:'cama-diseno-exclusivo-3', nombre:"Cama diseño exclusivo 3", cat:'habitaciones', sub:'cama',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/pvJ38Jpq/IMG-20250427-WA0008.jpg'},
+  {id:'camas-en-madera-natural', nombre:"Camas en madera natural", cat:'habitaciones', sub:'cama',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/wZBMTBRW/IMG-20250426-WA0165.jpg'},
+  {id:'cama-natural-diseno-especial', nombre:"Cama natural diseño especial", cat:'habitaciones', sub:'cama',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/W46zGf9X/dc6b39db31ee0b6b1d853750953c77f4.jpg'},
+  {id:'cama-diseno-luxury-1', nombre:"Cama diseño luxury 1", cat:'habitaciones', sub:'cama-tapizada',
+   precio:null, destacado:true, verificado:true,
+   foto:'https://i.ibb.co/CpwwGgzN/IMG-20250426-WA0009.jpg'},
+  {id:'cama-diseno-luxury-2', nombre:"Cama diseño luxury 2", cat:'habitaciones', sub:'cama-tapizada',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/GvFvDxZ4/IMG-20250426-WA0041.jpg'},
+  {id:'mesas-de-noche-con-joyero-1', nombre:"Mesas de noche con joyero 1", cat:'habitaciones', sub:'mesa-noche',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/wmfjZhF/IMG-20250426-WA0169.jpg'},
+  {id:'mesas-de-noche-con-joyero-2', nombre:"Mesas de noche con joyero 2", cat:'habitaciones', sub:'mesa-noche',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/DPmWGk99/IMG-20250426-WA0170.jpg'},
+  {id:'mesas-de-noche-con-joyero-3', nombre:"Mesas de noche con joyero 3", cat:'habitaciones', sub:'mesa-noche',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/v4Tx8tF8/IMG-20250426-WA0167.jpg'},
+  {id:'comoda', nombre:"Cómoda", cat:'habitaciones', sub:'mesa-noche',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/rRPQ90Fw/2e83d513f2d63677787cfc885168d8ac.jpg'},
+  {id:'comoda-tocador', nombre:"Cómoda + tocador", cat:'habitaciones', sub:'tocador',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/j9H2Fnvq/970965ee06b1ca729e92b6de6d2ca5bf.jpg'},
 
-  /* ---------------- CLOSETS ---------------- */
-  {id:'closet-1',           nombre:'Closet a la Medida — Diseño 1', cat:'closets', sub:'closet', precio:null,
-   foto:'https://i.ibb.co/B533Z9Qw/a243ff2b03728584178dcb0bbdfa03e9.jpg', verificado:false},
-  {id:'closet-2',           nombre:'Closet a la Medida — Diseño 2', cat:'closets', sub:'closet', precio:null,
-   foto:'https://i.ibb.co/q8NcBf7/e10953ef2e8564912263f5caa421be5f.jpg', verificado:false},
-  {id:'closet-3',           nombre:'Closet a la Medida — Diseño 3', cat:'closets', sub:'closet', precio:null,
-   foto:'https://i.ibb.co/kpvxtJx/0b7ab9da7385194834e2d576d419f069.jpg', verificado:false},
+  /* ---------------- BUFFETS Y RECIBIDORES ---------------- */
+  {id:'buffet', nombre:"Buffet", cat:'buffets', sub:'buffet',
+   precio:null, destacado:true, verificado:true,
+   foto:'https://i.ibb.co/cSSB9nKV/c319b5be07fd906732f55bd606470544.jpg'},
+  {id:'mueble-recibidor-1', nombre:"Mueble recibidor 1", cat:'buffets', sub:'recibidor',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/F4Lq5XBm/bc18affeb98caf85cebb76ca8cf67dc5.jpg'},
+  {id:'mueble-recibidor-2', nombre:"Mueble recibidor 2", cat:'buffets', sub:'recibidor',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/Ldg0gQBC/IMG-20250711-WA0080.jpg'},
+  {id:'mueble-de-entrada', nombre:"Mueble de entrada", cat:'buffets', sub:'recibidor',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/d43WMWwC/c2c5e93166261a2cc7a093d1e7ac8f4e.jpg'},
 
-  /* ---------------- OFICINA ---------------- */
-  {id:'escritorio-aliston', nombre:'Escritorio Alistonado',     cat:'oficina', sub:'escritorio', precio:null,
-   foto:'https://i.ibb.co/j9H2Fnvq/970965ee06b1ca729e92b6de6d2ca5bf.jpg', verificado:false},
+  /* ---------------- CLOSETS Y VESTIER ---------------- */
+  {id:'closet-con-centro-de-entretenimiento', nombre:"Clóset con centro de entretenimiento", cat:'closets', sub:'closet',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/N24gxG9s/IMG-20250725-WA0011.jpg'},
 
   /* ---------------- COMPLEMENTOS ---------------- */
-  {id:'centro-luces',       nombre:'Centro de Entretenimiento con Luces', cat:'complementos', sub:'centro-entretenimiento', precio:null,
-   foto:'https://i.ibb.co/bjL1hYwK/IMG-20250710-WA0013.jpg', verificado:false}
+  {id:'mesas-auxiliares-de-centro', nombre:"Mesas auxiliares de centro", cat:'complementos', sub:'mesa-centro',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/Mkrk1WbY/76ac65f9c91f4f78bf65d89db3a90275.jpg'},
+  {id:'mesa-de-centro-alistonada', nombre:"Mesa de centro alistonada", cat:'complementos', sub:'mesa-centro',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/1GF2Vymg/2bd424addce72301914256afaf82b4eb.jpg'},
+  {id:'centro-de-entretenimiento-1', nombre:"Centro de entretenimiento 1", cat:'complementos', sub:'centro-entretenimiento',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/hF8wdTby/IMG-20250427-WA0138.jpg'},
+  {id:'centro-de-entretenimiento-2', nombre:"Centro de entretenimiento 2", cat:'complementos', sub:'centro-entretenimiento',
+   precio:null, verificado:true,
+   foto:'https://i.ibb.co/bjL1hYwK/IMG-20250710-WA0013.jpg'},
 ];
 
 /* --------------------------------------------------------------------------
@@ -263,11 +297,11 @@ const TESTIMONIOS = [
    No se inventan fichas con fotos de otros productos.
    -------------------------------------------------------------------------- */
 const SIN_FOTO = {
-  salas:        ['Poltronas y sillas de descanso', 'Salas en L a la medida'],
-  comedores:    ['Sillas de comedor tapizadas', 'Sillas de barra', 'Bares y barras'],
-  habitaciones: ['Mesas de noche', 'Tocadores y peinadores', 'Camarotes y camas nido'],
+  salas:        ['Sofá camas'],
+  comedores:    ['Sillas de comedor', 'Sillas de barra', 'Bares y barras'],
+  habitaciones: ['Bases y baúles', 'Camarotes y camas nido'],
   buffets:      ['Arrimos y consolas', 'Vitrinas', 'Zapateros y percheros'],
   closets:      ['Vestier abiertos', 'Puertas corredizas y divisiones'],
-  oficina:      ['Bibliotecas y repisas', 'Escritorios en L', 'Muebles para recepción'],
-  complementos: ['Mesas de centro y auxiliares', 'Puffs y butacos', 'Espejos decorativos']
+  oficina:      ['Escritorios', 'Bibliotecas y repisas', 'Muebles para recepción'],
+  complementos: ['Puffs y butacos', 'Espejos decorativos']
 };
