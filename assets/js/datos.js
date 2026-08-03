@@ -112,9 +112,9 @@ const CATEGORIAS = [
            {id:'base-baul',nombre:'Bases y baúles'}, {id:'mesa-noche',nombre:'Mesas de noche / nocheros'},
            {id:'tocador',nombre:'Tocadores / peinadores'}, {id:'camarote',nombre:'Camarotes y camas nido'} ] },
 
-  { id:'buffets',      nombre:'Buffets y Recibidores',desc:'Buffets, arrimos, consolas, vitrinas y muebles de entrada',
+  { id:'buffets',      nombre:'Buffets y Recibidores',desc:'Buffets, aparadores, consolas, vitrinas y muebles de entrada',
     icono:'🗄️', corto:'Buffet o mueble de entrada',
-    subs:[ {id:'buffet',nombre:'Buffets y bufeteras'}, {id:'arrimo',nombre:'Arrimos y consolas'},
+    subs:[ {id:'buffet',nombre:'Buffets y aparadores'}, {id:'consola',nombre:'Consolas'},
            {id:'recibidor',nombre:'Muebles de entrada'}, {id:'vitrina',nombre:'Vitrinas'},
            {id:'zapatero',nombre:'Zapateros y percheros'} ] },
 
@@ -300,7 +300,7 @@ const SIN_FOTO = {
   salas:        ['Sofá camas'],
   comedores:    ['Sillas de comedor', 'Sillas de barra', 'Bares y barras'],
   habitaciones: ['Bases y baúles', 'Camarotes y camas nido'],
-  buffets:      ['Arrimos y consolas', 'Vitrinas', 'Zapateros y percheros'],
+  buffets:      ['Consolas', 'Vitrinas', 'Zapateros y percheros'],
   closets:      ['Vestier abiertos', 'Puertas corredizas y divisiones'],
   oficina:      ['Escritorios', 'Bibliotecas y repisas', 'Muebles para recepción'],
   complementos: ['Puffs y butacos', 'Espejos decorativos']
