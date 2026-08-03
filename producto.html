@@ -60,8 +60,21 @@
 iniciarPagina('catalogo');
 
 const p = prodPorId(param('id'));
-if(!p){ location.replace('catalogo.html'); }
+if(!p) location.replace('catalogo.html');
+else pintarProducto();
 
+// cambiaCant y alCarrito se llaman desde los botones, así que van fuera.
+let cant = 1;
+function cambiaCant(d){
+  cant = Math.max(1, cant + d);
+  $('#cant').textContent = cant;
+}
+function alCarrito(){
+  agregarAlCarrito(p.id, cant);
+  location.href = 'carrito.html';
+}
+
+function pintarProducto(){
 const cat = catPorId(p.cat);
 const sub = cat?.subs.find(s => s.id === p.sub);
 
@@ -110,20 +123,11 @@ if(PAGOS.activo && tienePrecio){
 }
 $('#waProd').href = wa('¡Hola! Me interesa: ' + p.nombre + '. ¿Me pueden cotizar?');
 
-let cant = 1;
-function cambiaCant(d){
-  cant = Math.max(1, cant + d);
-  $('#cant').textContent = cant;
-}
-function alCarrito(){
-  agregarAlCarrito(p.id, cant);
-  location.href = 'carrito.html';
-}
-
 const relacionados = prodsDeCat(cat.id).filter(x => x.id !== p.id).slice(0, 4);
 $('#rel').innerHTML = relacionados.length
   ? relacionados.map(tarjetaProducto).join('')
   : `<p class="para">Pronto publicaremos más diseños de esta categoría.</p>`;
+}
 </script>
 </body>
 </html>

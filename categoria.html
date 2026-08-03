@@ -43,9 +43,13 @@
 iniciarPagina('catalogo');
 
 // Solo se puede entrar a categorías públicas que tengan productos.
+// location.replace no detiene el script, así que el resto va dentro del else:
+// sin eso, la página seguía ejecutándose con la categoría vacía y fallaba.
 const cat = categoriasVisibles().find(c => c.id === param('c'));
-if(!cat){ location.replace('catalogo.html'); }
+if(!cat) location.replace('catalogo.html');
+else pintarCategoria(cat);
 
+function pintarCategoria(cat){
 document.title = cat.nombre + ' | ' + NEGOCIO.nombre;
 $('#crumbCat').textContent = cat.nombre;
 $('#eyebrow').textContent  = 'Catálogo · ' + cat.nombre;
@@ -88,6 +92,7 @@ $('#extra').innerHTML = bloqueSinFoto(cat.id) + `
     finales. Todo esto queda por escrito en tu cotización antes de que pagues.
     <a href="terminos.html" style="color:var(--brown2);text-decoration:underline">Ver términos y condiciones</a>.
   </div>`;
+}
 </script>
 </body>
 </html>

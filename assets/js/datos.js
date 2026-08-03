@@ -123,15 +123,27 @@ const CATEGORIAS = [
     subs:[ {id:'closet',nombre:'Closets'}, {id:'vestier',nombre:'Vestier'},
            {id:'puerta',nombre:'Puertas y divisiones'} ] },
 
+  { id:'mesas-centro', nombre:'Mesas de Centro',      desc:'Mesas de centro y mesas auxiliares para la sala',
+    icono:'☕', corto:'Mesa de centro',
+    subs:[ {id:'mesa-centro',nombre:'Mesas de centro'}, {id:'mesa-auxiliar',nombre:'Mesas auxiliares'} ] },
+
+  { id:'centros-entretenimiento', nombre:'Centros de Entretenimiento',
+    desc:'Muebles para TV, paneles y centros de entretenimiento a la medida',
+    icono:'📺', corto:'Centro de entretenimiento',
+    subs:[ {id:'centro-entretenimiento',nombre:'Centros de entretenimiento'} ] },
+
   { id:'oficina',      nombre:'Oficina y Escritorios',desc:'Escritorios, bibliotecas y repisas',
     icono:'💼', corto:'Escritorio u oficina',
     subs:[ {id:'escritorio',nombre:'Escritorios'}, {id:'biblioteca',nombre:'Bibliotecas'},
            {id:'repisa',nombre:'Repisas y entrepaños'} ] },
 
-  { id:'complementos', nombre:'Complementos',         desc:'Mesas de centro, puffs, centros de entretenimiento y espejos',
-    icono:'✨', corto:'Otro complemento',
-    subs:[ {id:'mesa-centro',nombre:'Mesas de centro y auxiliares'}, {id:'puff',nombre:'Puffs y butacos'},
-           {id:'centro-entretenimiento',nombre:'Centros de entretenimiento'}, {id:'espejo',nombre:'Espejos'} ] },
+  { id:'puffs',        nombre:'Puffs y Butacos',      desc:'Puffs, butacos y asientos auxiliares',
+    icono:'🪑', corto:'Puff o butaco',
+    subs:[ {id:'puff',nombre:'Puffs y butacos'} ] },
+
+  { id:'espejos',      nombre:'Espejos',              desc:'Espejos decorativos y de pared',
+    icono:'🪞', corto:'Espejo',
+    subs:[ {id:'espejo',nombre:'Espejos'} ] },
 
   /* Salida de emergencia: si un mueble no encaja en nada, se marca aquí y se
      revisa aparte. Esta categoría nunca se muestra en la web. */
@@ -259,17 +271,19 @@ const PRODUCTOS = [
    precio:null, verificado:true,
    foto:'https://i.ibb.co/N24gxG9s/IMG-20250725-WA0011.jpg'},
 
-  /* ---------------- COMPLEMENTOS ---------------- */
-  {id:'mesas-auxiliares-de-centro', nombre:"Mesas auxiliares de centro", cat:'complementos', sub:'mesa-centro',
+  /* ---------------- MESAS DE CENTRO ---------------- */
+  {id:'mesas-auxiliares-de-centro', nombre:"Mesas auxiliares de centro", cat:'mesas-centro', sub:'mesa-centro',
    precio:null, verificado:true,
    foto:'https://i.ibb.co/Mkrk1WbY/76ac65f9c91f4f78bf65d89db3a90275.jpg'},
-  {id:'mesa-de-centro-alistonada', nombre:"Mesa de centro alistonada", cat:'complementos', sub:'mesa-centro',
+  {id:'mesa-de-centro-alistonada', nombre:"Mesa de centro alistonada", cat:'mesas-centro', sub:'mesa-centro',
    precio:null, verificado:true,
    foto:'https://i.ibb.co/1GF2Vymg/2bd424addce72301914256afaf82b4eb.jpg'},
-  {id:'centro-de-entretenimiento-1', nombre:"Centro de entretenimiento 1", cat:'complementos', sub:'centro-entretenimiento',
+
+  /* ---------------- CENTROS DE ENTRETENIMIENTO ---------------- */
+  {id:'centro-de-entretenimiento-1', nombre:"Centro de entretenimiento 1", cat:'centros-entretenimiento', sub:'centro-entretenimiento',
    precio:null, verificado:true,
    foto:'https://i.ibb.co/hF8wdTby/IMG-20250427-WA0138.jpg'},
-  {id:'centro-de-entretenimiento-2', nombre:"Centro de entretenimiento 2", cat:'complementos', sub:'centro-entretenimiento',
+  {id:'centro-de-entretenimiento-2', nombre:"Centro de entretenimiento 2", cat:'centros-entretenimiento', sub:'centro-entretenimiento',
    precio:null, verificado:true,
    foto:'https://i.ibb.co/bjL1hYwK/IMG-20250710-WA0013.jpg'},
 ];
@@ -303,5 +317,5 @@ const SIN_FOTO = {
   buffets:      ['Consolas', 'Vitrinas', 'Zapateros y percheros'],
   closets:      ['Vestier abiertos', 'Puertas corredizas y divisiones'],
   oficina:      ['Escritorios', 'Bibliotecas y repisas', 'Muebles para recepción'],
-  complementos: ['Puffs y butacos', 'Espejos decorativos']
+  'mesas-centro': ['Mesas auxiliares y esquineras']
 };
